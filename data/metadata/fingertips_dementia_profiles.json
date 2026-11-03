@@ -1,0 +1,927 @@
+[
+    {
+        "Id": 84,
+        "Name": "Dementia Profile",
+        "Key": "dementia",
+        "GroupIds": [
+            1938133443,
+            1938133444,
+            1938132811,
+            1938132897,
+            1938133445
+        ],
+        "GroupMetadata": [
+            {
+                "Id": 1938133443,
+                "Name": "Pathway on a page",
+                "Sequence": 1,
+                "ProfileId": 84,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 22
+                    },
+                    {
+                        "AreaTypeId": 66,
+                        "IndicatorCount": 22
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 22
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 22
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 12
+                    }
+                ]
+            },
+            {
+                "Id": 1938133444,
+                "Name": "Preventing well (risk factors)",
+                "Sequence": 2,
+                "ProfileId": 84,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 20
+                    },
+                    {
+                        "AreaTypeId": 66,
+                        "IndicatorCount": 14
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 20
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 16
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 10
+                    }
+                ]
+            },
+            {
+                "Id": 1938132811,
+                "Name": "Diagnosing well and Prevalence ",
+                "Sequence": 3,
+                "ProfileId": 84,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 66,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 5
+                    }
+                ]
+            },
+            {
+                "Id": 1938132897,
+                "Name": "Living well and Supporting well ",
+                "Sequence": 4,
+                "ProfileId": 84,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 14
+                    },
+                    {
+                        "AreaTypeId": 66,
+                        "IndicatorCount": 14
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 14
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 12
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 9
+                    }
+                ]
+            },
+            {
+                "Id": 1938133445,
+                "Name": "Dying well",
+                "Sequence": 5,
+                "ProfileId": 84,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 8
+                    },
+                    {
+                        "AreaTypeId": 66,
+                        "IndicatorCount": 8
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 8
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 8
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 4
+                    }
+                ]
+            }
+        ],
+        "Visualisations": [
+            "Overview",
+            "CompareAreas",
+            "Trends",
+            "Reports",
+            "AreaProfile",
+            "CompareIndicators",
+            "Population",
+            "Definitions",
+            "BoxPlots",
+            "Map",
+            "Download"
+        ],
+        "HasRecentTrends": true,
+        "StartValueAxisFromZero": false,
+        "IsChangeFromPreviousPeriodShown": false,
+        "DefaultAreaTypeId": 15,
+        "DefaultTabId": 1,
+        "IgnoredSpineChartAreas": [
+            "E06000053",
+            "E09000001"
+        ],
+        "OpenInequalitiesOnAreaData": false,
+        "HasAnyData": true,
+        "HasOwnFrontPage": true
+    },
+    {
+        "Id": 95,
+        "Name": "Palliative and End of Life Care Profiles",
+        "Key": "end-of-life",
+        "GroupIds": [
+            1938132883,
+            1938132901,
+            1938133060,
+            1938133338,
+            1938132951,
+            1938133387
+        ],
+        "GroupMetadata": [
+            {
+                "Id": 1938132883,
+                "Name": "Place of Death",
+                "Sequence": 1,
+                "ProfileId": 95,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 50
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 50
+                    },
+                    {
+                        "AreaTypeId": 66,
+                        "IndicatorCount": 50
+                    },
+                    {
+                        "AreaTypeId": 112,
+                        "IndicatorCount": 50
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 50
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 50
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 50
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 50
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 5
+                    }
+                ]
+            },
+            {
+                "Id": 1938132901,
+                "Name": "Mortality ",
+                "Sequence": 2,
+                "ProfileId": 95,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 24
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 24
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 24
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 24
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 12
+                    }
+                ]
+            },
+            {
+                "Id": 1938133060,
+                "Name": "Care Homes and Community",
+                "Sequence": 3,
+                "ProfileId": 95,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 6
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 66,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 112,
+                        "IndicatorCount": 2
+                    },
+                    {
+                        "AreaTypeId": 204,
+                        "IndicatorCount": 2
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 6
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 6
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 6
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 5
+                    }
+                ]
+            },
+            {
+                "Id": 1938133338,
+                "Name": "Hospital Care",
+                "Sequence": 4,
+                "ProfileId": 95,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 6
+                    },
+                    {
+                        "AreaTypeId": 66,
+                        "IndicatorCount": 6
+                    },
+                    {
+                        "AreaTypeId": 112,
+                        "IndicatorCount": 6
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 6
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 6
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 1
+                    }
+                ]
+            },
+            {
+                "Id": 1938132951,
+                "Name": "Dementia",
+                "Sequence": 5,
+                "ProfileId": 95,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 14
+                    },
+                    {
+                        "AreaTypeId": 66,
+                        "IndicatorCount": 14
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 14
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 14
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 7
+                    }
+                ]
+            },
+            {
+                "Id": 1938133387,
+                "Name": "Needs Assessment",
+                "Sequence": 6,
+                "ProfileId": 95,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 3,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 4
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 12
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 2
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 2
+                    },
+                    {
+                        "AreaTypeId": 401,
+                        "IndicatorCount": 2
+                    },
+                    {
+                        "AreaTypeId": 402,
+                        "IndicatorCount": 2
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 7
+                    }
+                ]
+            }
+        ],
+        "Visualisations": [
+            "Overview",
+            "CompareAreas",
+            "Trends",
+            "Reports",
+            "AreaProfile",
+            "CompareIndicators",
+            "Population",
+            "Definitions",
+            "Inequalities",
+            "BoxPlots",
+            "Map",
+            "Download"
+        ],
+        "HasRecentTrends": true,
+        "StartValueAxisFromZero": false,
+        "IsChangeFromPreviousPeriodShown": false,
+        "DefaultAreaTypeId": 15,
+        "DefaultTabId": 4,
+        "IgnoredSpineChartAreas": [
+            "E06000053",
+            "E09000001"
+        ],
+        "OpenInequalitiesOnAreaData": true,
+        "HasAnyData": true,
+        "HasOwnFrontPage": true
+    },
+    {
+        "Id": 125,
+        "Name": "Mortality Profile",
+        "Key": "mortality-profile",
+        "GroupIds": [
+            1938133009,
+            1938133413,
+            1938133056,
+            1938133436,
+            1938133421,
+            1938133422,
+            1938133423,
+            1938133425,
+            1938133424,
+            1938133426,
+            1938133058,
+            1938133462
+        ],
+        "GroupMetadata": [
+            {
+                "Id": 1938133009,
+                "Name": "Summary",
+                "Sequence": 1,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 148
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 148
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 148
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 148
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 148
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 148
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 13
+                    }
+                ]
+            },
+            {
+                "Id": 1938133413,
+                "Name": "Cancer",
+                "Sequence": 2,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 134
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 134
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 134
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 134
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 88
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 92
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 16
+                    }
+                ]
+            },
+            {
+                "Id": 1938133056,
+                "Name": "Cardiovascular disease",
+                "Sequence": 3,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 108
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 108
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 108
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 108
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 72
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 72
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 9
+                    }
+                ]
+            },
+            {
+                "Id": 1938133436,
+                "Name": "Child mortality",
+                "Sequence": 4,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 4
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 10
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 5
+                    }
+                ]
+            },
+            {
+                "Id": 1938133421,
+                "Name": "COVID-19",
+                "Sequence": 5,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 48
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 48
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 48
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 48
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 48
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 48
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 4
+                    }
+                ]
+            },
+            {
+                "Id": 1938133422,
+                "Name": "Dementia and Alzheimer's disease",
+                "Sequence": 6,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 24
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 24
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 24
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 24
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 24
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 24
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 2
+                    }
+                ]
+            },
+            {
+                "Id": 1938133423,
+                "Name": "Liver disease",
+                "Sequence": 7,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 38
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 42
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 5
+                    }
+                ]
+            },
+            {
+                "Id": 1938133425,
+                "Name": "Preventable mortality",
+                "Sequence": 8,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 36
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 36
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 5
+                    }
+                ]
+            },
+            {
+                "Id": 1938133424,
+                "Name": "Respiratory disease",
+                "Sequence": 9,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 108
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 108
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 108
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 108
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 62
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 66
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 9
+                    }
+                ]
+            },
+            {
+                "Id": 1938133426,
+                "Name": "Mentions of cause on death certificate",
+                "Sequence": 10,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 60
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 36
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 36
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 5
+                    }
+                ]
+            },
+            {
+                "Id": 1938133058,
+                "Name": "Other mortality",
+                "Sequence": 11,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 84
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 84
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 56
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 56
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 70
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 84
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 18
+                    }
+                ]
+            },
+            {
+                "Id": 1938133462,
+                "Name": "Life expectancy",
+                "Sequence": 12,
+                "ProfileId": 125,
+                "DataAvailable": [
+                    {
+                        "AreaTypeId": 6,
+                        "IndicatorCount": 16
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 16
+                    },
+                    {
+                        "AreaTypeId": 221,
+                        "IndicatorCount": 16
+                    },
+                    {
+                        "AreaTypeId": 223,
+                        "IndicatorCount": 16
+                    },
+                    {
+                        "AreaTypeId": 501,
+                        "IndicatorCount": 16
+                    },
+                    {
+                        "AreaTypeId": 502,
+                        "IndicatorCount": 16
+                    },
+                    {
+                        "AreaTypeId": 15,
+                        "IndicatorCount": 2
+                    }
+                ]
+            }
+        ],
+        "Visualisations": [
+            "Overview",
+            "CompareAreas",
+            "Trends",
+            "AreaProfile",
+            "CompareIndicators",
+            "Definitions",
+            "Inequalities",
+            "BoxPlots",
+            "Map",
+            "Download"
+        ],
+        "HasRecentTrends": true,
+        "StartValueAxisFromZero": false,
+        "IsChangeFromPreviousPeriodShown": true,
+        "DefaultAreaTypeId": 15,
+        "DefaultTabId": 1,
+        "IgnoredSpineChartAreas": [
+            "E06000053",
+            "E09000001"
+        ],
+        "OpenInequalitiesOnAreaData": false,
+        "HasAnyData": true,
+        "HasOwnFrontPage": true
+    }
+]
