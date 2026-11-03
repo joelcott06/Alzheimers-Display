@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,
+            #090b1a,
+            #171044,
+            #25115b);
+    overflow: hidden;
+    color: white;
+}
+
+/* Background glow */
+body::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: #7c3aed;
+    filter: blur(180px);
+    opacity: 0.4;
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: #06b6d4;
+    filter: blur(180px);
+    opacity: 0.25;
+    bottom: -100px;
+    right: -100px;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 550px;
+    padding: 60px 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    animation: appear 1s ease;
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+h1 span {
+    color: #a78bfa;
+}
+
+p {
+    color: #c4c3d5;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.proceed-btn {
+    display: inline-block;
+    padding: 16px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #7c3aed, #4f46e5);
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+    transition: 0.3s ease;
+}
+
+.proceed-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 35px rgba(124, 58, 237, 0.8);
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 12px;
+    color: #85839f;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 45px 25px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}

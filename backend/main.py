@@ -37,10 +37,14 @@ for route, directory_name in [
     if directory.exists():
         app.mount(route, StaticFiles(directory=directory), name=directory_name)
 
+# Serve the dashboard at /frontend/index.html, including its relative assets.
+app.mount("/frontend", StaticFiles(directory=FRONTEND_DIR), name="frontend")
+
 
 @app.get("/")
 def home():
-    return FileResponse(FRONTEND_DIR / "index.html")
+    return FileResponse(BASE_DIR / "index.html")
+
 
 
 @app.get("/api/health")
