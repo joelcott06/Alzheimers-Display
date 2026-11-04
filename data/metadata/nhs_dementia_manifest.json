@@ -1,0 +1,51 @@
+{
+    "source": "NHS England",
+    "dataset": "Primary Care Dementia Data",
+    "release": "September 2026",
+    "publication_date": "2026-10-22",
+    "downloaded_at": "2026-11-04T14:56:14.000733+00:00",
+    "files": [
+        {
+            "filename": "nhs_organisation_diagnosis_rates.csv",
+            "url": "https://files.digital.nhs.uk/7E/3A2846/pcdem-nhs-rate-sep-2026.csv",
+            "saved_to": "data\\raw\\nhs_organisation_diagnosis_rates.csv",
+            "size_bytes": 107067,
+            "status": "downloaded"
+        },
+        {
+            "filename": "local_authority_diagnosis_rates.csv",
+            "url": "https://files.digital.nhs.uk/90/9F3D69/pcdem-la-rate-sep-2026.csv",
+            "saved_to": "data\\raw\\local_authority_diagnosis_rates.csv",
+            "size_bytes": 244314,
+            "status": "downloaded"
+        },
+        {
+            "filename": "gp_practice_dementia_measures.csv",
+            "url": "https://files.digital.nhs.uk/32/754307/pcdem-practice-sep-2026.csv",
+            "saved_to": "data\\raw\\gp_practice_dementia_measures.csv",
+            "size_bytes": 3672970,
+            "status": "downloaded"
+        },
+        {
+            "filename": "sub_icb_dementia_measures.csv",
+            "url": "https://files.digital.nhs.uk/E7/DD3DCB/pcdem-sub-icb-sep-2026.csv",
+            "saved_to": "data\\raw\\sub_icb_dementia_measures.csv",
+            "size_bytes": 1442767,
+            "status": "downloaded"
+        },
+        {
+            "filename": "nhs_dementia_data_dictionary.xlsx",
+            "url": "https://files.digital.nhs.uk/B7/1EE1BA/PCDD-2627-data-dictionary.xlsx",
+            "saved_to": "data\\metadata\\nhs_dementia_data_dictionary.xlsx",
+            "size_bytes": 62363,
+            "status": "downloaded"
+        },
+        {
+            "filename": "nhs_dementia_geography_mapping.csv",
+            "url": "https://files.digital.nhs.uk/74/E26730/mapping-file-dementia-oct-2026.csv",
+            "saved_to": "data\\metadata\\nhs_dementia_geography_mapping.csv",
+            "size_bytes": 1296254,
+            "status": "downloaded"
+        }
+    ]
+}

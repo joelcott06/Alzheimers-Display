@@ -1,0 +1,991 @@
+﻿country,country_code,year,indicator_code,indicator,value,unit,official_name,region_code,region_name,income_level,lending_type,is_aggregate,record_type
+High income,,2025,SP.POP.TOTL,Total population,1423739902.0,,,,,,,,unclassified
+High income,,2024,SP.POP.TOTL,Total population,1417926222.0,,,,,,,,unclassified
+High income,,2023,SP.POP.TOTL,Total population,1408138595.0,,,,,,,,unclassified
+High income,,2022,SP.POP.TOTL,Total population,1398027812.0,,,,,,,,unclassified
+High income,,2021,SP.POP.TOTL,Total population,1391809845.0,,,,,,,,unclassified
+High income,,2020,SP.POP.TOTL,Total population,1393469256.0,,,,,,,,unclassified
+High income,,2019,SP.POP.TOTL,Total population,1389767299.0,,,,,,,,unclassified
+High income,,2018,SP.POP.TOTL,Total population,1384829843.0,,,,,,,,unclassified
+High income,,2017,SP.POP.TOTL,Total population,1380317891.0,,,,,,,,unclassified
+High income,,2016,SP.POP.TOTL,Total population,1374283414.0,,,,,,,,unclassified
+High income,,2015,SP.POP.TOTL,Total population,1366012613.0,,,,,,,,unclassified
+High income,,2014,SP.POP.TOTL,Total population,1357495262.0,,,,,,,,unclassified
+High income,,2013,SP.POP.TOTL,Total population,1350148878.0,,,,,,,,unclassified
+High income,,2012,SP.POP.TOTL,Total population,1342428399.0,,,,,,,,unclassified
+High income,,2011,SP.POP.TOTL,Total population,1334557662.0,,,,,,,,unclassified
+High income,,2010,SP.POP.TOTL,Total population,1328657753.0,,,,,,,,unclassified
+High income,,2009,SP.POP.TOTL,Total population,1322754051.0,,,,,,,,unclassified
+High income,,2008,SP.POP.TOTL,Total population,1314671040.0,,,,,,,,unclassified
+High income,,2007,SP.POP.TOTL,Total population,1305578110.0,,,,,,,,unclassified
+High income,,2006,SP.POP.TOTL,Total population,1296891494.0,,,,,,,,unclassified
+High income,,2005,SP.POP.TOTL,Total population,1289125857.0,,,,,,,,unclassified
+High income,,2004,SP.POP.TOTL,Total population,1282168195.0,,,,,,,,unclassified
+High income,,2003,SP.POP.TOTL,Total population,1275200577.0,,,,,,,,unclassified
+High income,,2002,SP.POP.TOTL,Total population,1268559564.0,,,,,,,,unclassified
+High income,,2001,SP.POP.TOTL,Total population,1262093741.0,,,,,,,,unclassified
+High income,,2000,SP.POP.TOTL,Total population,1255696330.0,,,,,,,,unclassified
+High income,,1999,SP.POP.TOTL,Total population,1249367360.0,,,,,,,,unclassified
+High income,,1998,SP.POP.TOTL,Total population,1242897726.0,,,,,,,,unclassified
+High income,,1997,SP.POP.TOTL,Total population,1236130405.0,,,,,,,,unclassified
+High income,,1996,SP.POP.TOTL,Total population,1229173348.0,,,,,,,,unclassified
+High income,,1995,SP.POP.TOTL,Total population,1222056186.0,,,,,,,,unclassified
+High income,,1994,SP.POP.TOTL,Total population,1214865411.0,,,,,,,,unclassified
+High income,,1993,SP.POP.TOTL,Total population,1207321942.0,,,,,,,,unclassified
+High income,,1992,SP.POP.TOTL,Total population,1199265190.0,,,,,,,,unclassified
+High income,,1991,SP.POP.TOTL,Total population,1190620652.0,,,,,,,,unclassified
+High income,,1990,SP.POP.TOTL,Total population,1182189939.0,,,,,,,,unclassified
+High income,,1989,SP.POP.TOTL,Total population,1174766408.0,,,,,,,,unclassified
+High income,,1988,SP.POP.TOTL,Total population,1166527685.0,,,,,,,,unclassified
+High income,,1987,SP.POP.TOTL,Total population,1158607401.0,,,,,,,,unclassified
+High income,,1986,SP.POP.TOTL,Total population,1150810380.0,,,,,,,,unclassified
+High income,,1985,SP.POP.TOTL,Total population,1143179467.0,,,,,,,,unclassified
+High income,,1984,SP.POP.TOTL,Total population,1135690050.0,,,,,,,,unclassified
+High income,,1983,SP.POP.TOTL,Total population,1128262810.0,,,,,,,,unclassified
+High income,,1982,SP.POP.TOTL,Total population,1120660141.0,,,,,,,,unclassified
+High income,,1981,SP.POP.TOTL,Total population,1112639701.0,,,,,,,,unclassified
+High income,,1980,SP.POP.TOTL,Total population,1104005914.0,,,,,,,,unclassified
+High income,,1979,SP.POP.TOTL,Total population,1095282220.0,,,,,,,,unclassified
+High income,,1978,SP.POP.TOTL,Total population,1086358633.0,,,,,,,,unclassified
+High income,,1977,SP.POP.TOTL,Total population,1077728159.0,,,,,,,,unclassified
+High income,,1976,SP.POP.TOTL,Total population,1069129380.0,,,,,,,,unclassified
+High income,,1975,SP.POP.TOTL,Total population,1060472674.0,,,,,,,,unclassified
+High income,,1974,SP.POP.TOTL,Total population,1051440406.0,,,,,,,,unclassified
+High income,,1973,SP.POP.TOTL,Total population,1042151537.0,,,,,,,,unclassified
+High income,,1972,SP.POP.TOTL,Total population,1032671994.0,,,,,,,,unclassified
+High income,,1971,SP.POP.TOTL,Total population,1022885127.0,,,,,,,,unclassified
+High income,,1970,SP.POP.TOTL,Total population,1011801481.0,,,,,,,,unclassified
+High income,,1969,SP.POP.TOTL,Total population,1002359669.0,,,,,,,,unclassified
+High income,,1968,SP.POP.TOTL,Total population,992893702.0,,,,,,,,unclassified
+High income,,1967,SP.POP.TOTL,Total population,983598764.0,,,,,,,,unclassified
+High income,,1966,SP.POP.TOTL,Total population,974216640.0,,,,,,,,unclassified
+High income,,1965,SP.POP.TOTL,Total population,964459737.0,,,,,,,,unclassified
+High income,,1964,SP.POP.TOTL,Total population,953477851.0,,,,,,,,unclassified
+High income,,1963,SP.POP.TOTL,Total population,942141564.0,,,,,,,,unclassified
+High income,,1962,SP.POP.TOTL,Total population,930832910.0,,,,,,,,unclassified
+High income,,1961,SP.POP.TOTL,Total population,919449343.0,,,,,,,,unclassified
+High income,,1960,SP.POP.TOTL,Total population,908257300.0,,,,,,,,unclassified
+Low income,,2025,SP.POP.TOTL,Total population,767490169.0,,,,,,,,unclassified
+Low income,,2024,SP.POP.TOTL,Total population,747152629.0,,,,,,,,unclassified
+Low income,,2023,SP.POP.TOTL,Total population,727162058.0,,,,,,,,unclassified
+Low income,,2022,SP.POP.TOTL,Total population,707776045.0,,,,,,,,unclassified
+Low income,,2021,SP.POP.TOTL,Total population,689336827.0,,,,,,,,unclassified
+Low income,,2020,SP.POP.TOTL,Total population,670891024.0,,,,,,,,unclassified
+Low income,,2019,SP.POP.TOTL,Total population,652255298.0,,,,,,,,unclassified
+Low income,,2018,SP.POP.TOTL,Total population,633927417.0,,,,,,,,unclassified
+Low income,,2017,SP.POP.TOTL,Total population,616499860.0,,,,,,,,unclassified
+Low income,,2016,SP.POP.TOTL,Total population,600009187.0,,,,,,,,unclassified
+Low income,,2015,SP.POP.TOTL,Total population,584512207.0,,,,,,,,unclassified
+Low income,,2014,SP.POP.TOTL,Total population,570113927.0,,,,,,,,unclassified
+Low income,,2013,SP.POP.TOTL,Total population,556241191.0,,,,,,,,unclassified
+Low income,,2012,SP.POP.TOTL,Total population,542350920.0,,,,,,,,unclassified
+Low income,,2011,SP.POP.TOTL,Total population,527892250.0,,,,,,,,unclassified
+Low income,,2010,SP.POP.TOTL,Total population,513321520.0,,,,,,,,unclassified
+Low income,,2009,SP.POP.TOTL,Total population,499033157.0,,,,,,,,unclassified
+Low income,,2008,SP.POP.TOTL,Total population,485037568.0,,,,,,,,unclassified
+Low income,,2007,SP.POP.TOTL,Total population,471363220.0,,,,,,,,unclassified
+Low income,,2006,SP.POP.TOTL,Total population,457733823.0,,,,,,,,unclassified
+Low income,,2005,SP.POP.TOTL,Total population,444311036.0,,,,,,,,unclassified
+Low income,,2004,SP.POP.TOTL,Total population,431686343.0,,,,,,,,unclassified
+Low income,,2003,SP.POP.TOTL,Total population,419524938.0,,,,,,,,unclassified
+Low income,,2002,SP.POP.TOTL,Total population,407257571.0,,,,,,,,unclassified
+Low income,,2001,SP.POP.TOTL,Total population,395479907.0,,,,,,,,unclassified
+Low income,,2000,SP.POP.TOTL,Total population,384939694.0,,,,,,,,unclassified
+Low income,,1999,SP.POP.TOTL,Total population,374700262.0,,,,,,,,unclassified
+Low income,,1998,SP.POP.TOTL,Total population,364220998.0,,,,,,,,unclassified
+Low income,,1997,SP.POP.TOTL,Total population,354096506.0,,,,,,,,unclassified
+Low income,,1996,SP.POP.TOTL,Total population,344222271.0,,,,,,,,unclassified
+Low income,,1995,SP.POP.TOTL,Total population,334295649.0,,,,,,,,unclassified
+Low income,,1994,SP.POP.TOTL,Total population,324897112.0,,,,,,,,unclassified
+Low income,,1993,SP.POP.TOTL,Total population,315389686.0,,,,,,,,unclassified
+Low income,,1992,SP.POP.TOTL,Total population,305437236.0,,,,,,,,unclassified
+Low income,,1991,SP.POP.TOTL,Total population,296537361.0,,,,,,,,unclassified
+Low income,,1990,SP.POP.TOTL,Total population,288949479.0,,,,,,,,unclassified
+Low income,,1989,SP.POP.TOTL,Total population,281516990.0,,,,,,,,unclassified
+Low income,,1988,SP.POP.TOTL,Total population,274037671.0,,,,,,,,unclassified
+Low income,,1987,SP.POP.TOTL,Total population,266881625.0,,,,,,,,unclassified
+Low income,,1986,SP.POP.TOTL,Total population,259934182.0,,,,,,,,unclassified
+Low income,,1985,SP.POP.TOTL,Total population,253278316.0,,,,,,,,unclassified
+Low income,,1984,SP.POP.TOTL,Total population,246658220.0,,,,,,,,unclassified
+Low income,,1983,SP.POP.TOTL,Total population,240163911.0,,,,,,,,unclassified
+Low income,,1982,SP.POP.TOTL,Total population,233825735.0,,,,,,,,unclassified
+Low income,,1981,SP.POP.TOTL,Total population,228321642.0,,,,,,,,unclassified
+Low income,,1980,SP.POP.TOTL,Total population,223932037.0,,,,,,,,unclassified
+Low income,,1979,SP.POP.TOTL,Total population,219055116.0,,,,,,,,unclassified
+Low income,,1978,SP.POP.TOTL,Total population,213101315.0,,,,,,,,unclassified
+Low income,,1977,SP.POP.TOTL,Total population,207422518.0,,,,,,,,unclassified
+Low income,,1976,SP.POP.TOTL,Total population,202289903.0,,,,,,,,unclassified
+Low income,,1975,SP.POP.TOTL,Total population,197112817.0,,,,,,,,unclassified
+Low income,,1974,SP.POP.TOTL,Total population,192050905.0,,,,,,,,unclassified
+Low income,,1973,SP.POP.TOTL,Total population,187022551.0,,,,,,,,unclassified
+Low income,,1972,SP.POP.TOTL,Total population,182196590.0,,,,,,,,unclassified
+Low income,,1971,SP.POP.TOTL,Total population,177595385.0,,,,,,,,unclassified
+Low income,,1970,SP.POP.TOTL,Total population,173001652.0,,,,,,,,unclassified
+Low income,,1969,SP.POP.TOTL,Total population,168501378.0,,,,,,,,unclassified
+Low income,,1968,SP.POP.TOTL,Total population,164120038.0,,,,,,,,unclassified
+Low income,,1967,SP.POP.TOTL,Total population,159833587.0,,,,,,,,unclassified
+Low income,,1966,SP.POP.TOTL,Total population,155741468.0,,,,,,,,unclassified
+Low income,,1965,SP.POP.TOTL,Total population,151845067.0,,,,,,,,unclassified
+Low income,,1964,SP.POP.TOTL,Total population,148066642.0,,,,,,,,unclassified
+Low income,,1963,SP.POP.TOTL,Total population,144440410.0,,,,,,,,unclassified
+Low income,,1962,SP.POP.TOTL,Total population,140979674.0,,,,,,,,unclassified
+Low income,,1961,SP.POP.TOTL,Total population,137652607.0,,,,,,,,unclassified
+Low income,,1960,SP.POP.TOTL,Total population,134452621.0,,,,,,,,unclassified
+Lower middle income,,2025,SP.POP.TOTL,Total population,2945282634.0,,,,,,,,unclassified
+Lower middle income,,2024,SP.POP.TOTL,Total population,2907379621.0,,,,,,,,unclassified
+Lower middle income,,2023,SP.POP.TOTL,Total population,2869695351.0,,,,,,,,unclassified
+Lower middle income,,2022,SP.POP.TOTL,Total population,2832445640.0,,,,,,,,unclassified
+Lower middle income,,2021,SP.POP.TOTL,Total population,2797047001.0,,,,,,,,unclassified
+Lower middle income,,2020,SP.POP.TOTL,Total population,2761575388.0,,,,,,,,unclassified
+Lower middle income,,2019,SP.POP.TOTL,Total population,2724611683.0,,,,,,,,unclassified
+Lower middle income,,2018,SP.POP.TOTL,Total population,2687882795.0,,,,,,,,unclassified
+Lower middle income,,2017,SP.POP.TOTL,Total population,2650727446.0,,,,,,,,unclassified
+Lower middle income,,2016,SP.POP.TOTL,Total population,2612496538.0,,,,,,,,unclassified
+Lower middle income,,2015,SP.POP.TOTL,Total population,2573897309.0,,,,,,,,unclassified
+Lower middle income,,2014,SP.POP.TOTL,Total population,2535128764.0,,,,,,,,unclassified
+Lower middle income,,2013,SP.POP.TOTL,Total population,2495192785.0,,,,,,,,unclassified
+Lower middle income,,2012,SP.POP.TOTL,Total population,2454758533.0,,,,,,,,unclassified
+Lower middle income,,2011,SP.POP.TOTL,Total population,2414186781.0,,,,,,,,unclassified
+Lower middle income,,2010,SP.POP.TOTL,Total population,2373327552.0,,,,,,,,unclassified
+Lower middle income,,2009,SP.POP.TOTL,Total population,2332514413.0,,,,,,,,unclassified
+Lower middle income,,2008,SP.POP.TOTL,Total population,2292423648.0,,,,,,,,unclassified
+Lower middle income,,2007,SP.POP.TOTL,Total population,2252804798.0,,,,,,,,unclassified
+Lower middle income,,2006,SP.POP.TOTL,Total population,2213010272.0,,,,,,,,unclassified
+Lower middle income,,2005,SP.POP.TOTL,Total population,2173648512.0,,,,,,,,unclassified
+Lower middle income,,2004,SP.POP.TOTL,Total population,2134083088.0,,,,,,,,unclassified
+Lower middle income,,2003,SP.POP.TOTL,Total population,2094151717.0,,,,,,,,unclassified
+Lower middle income,,2002,SP.POP.TOTL,Total population,2054637039.0,,,,,,,,unclassified
+Lower middle income,,2001,SP.POP.TOTL,Total population,2014775934.0,,,,,,,,unclassified
+Lower middle income,,2000,SP.POP.TOTL,Total population,1974298738.0,,,,,,,,unclassified
+Lower middle income,,1999,SP.POP.TOTL,Total population,1934354545.0,,,,,,,,unclassified
+Lower middle income,,1998,SP.POP.TOTL,Total population,1894943125.0,,,,,,,,unclassified
+Lower middle income,,1997,SP.POP.TOTL,Total population,1855458321.0,,,,,,,,unclassified
+Lower middle income,,1996,SP.POP.TOTL,Total population,1816214193.0,,,,,,,,unclassified
+Lower middle income,,1995,SP.POP.TOTL,Total population,1777225375.0,,,,,,,,unclassified
+Lower middle income,,1994,SP.POP.TOTL,Total population,1738446718.0,,,,,,,,unclassified
+Lower middle income,,1993,SP.POP.TOTL,Total population,1700209813.0,,,,,,,,unclassified
+Lower middle income,,1992,SP.POP.TOTL,Total population,1662376396.0,,,,,,,,unclassified
+Lower middle income,,1991,SP.POP.TOTL,Total population,1624739978.0,,,,,,,,unclassified
+Lower middle income,,1990,SP.POP.TOTL,Total population,1586741428.0,,,,,,,,unclassified
+Lower middle income,,1989,SP.POP.TOTL,Total population,1546984766.0,,,,,,,,unclassified
+Lower middle income,,1988,SP.POP.TOTL,Total population,1510076601.0,,,,,,,,unclassified
+Lower middle income,,1987,SP.POP.TOTL,Total population,1473589757.0,,,,,,,,unclassified
+Lower middle income,,1986,SP.POP.TOTL,Total population,1437418214.0,,,,,,,,unclassified
+Lower middle income,,1985,SP.POP.TOTL,Total population,1401664187.0,,,,,,,,unclassified
+Lower middle income,,1984,SP.POP.TOTL,Total population,1366593845.0,,,,,,,,unclassified
+Lower middle income,,1983,SP.POP.TOTL,Total population,1332340302.0,,,,,,,,unclassified
+Lower middle income,,1982,SP.POP.TOTL,Total population,1298674378.0,,,,,,,,unclassified
+Lower middle income,,1981,SP.POP.TOTL,Total population,1265502117.0,,,,,,,,unclassified
+Lower middle income,,1980,SP.POP.TOTL,Total population,1232653725.0,,,,,,,,unclassified
+Lower middle income,,1979,SP.POP.TOTL,Total population,1200704165.0,,,,,,,,unclassified
+Lower middle income,,1978,SP.POP.TOTL,Total population,1171065358.0,,,,,,,,unclassified
+Lower middle income,,1977,SP.POP.TOTL,Total population,1142829327.0,,,,,,,,unclassified
+Lower middle income,,1976,SP.POP.TOTL,Total population,1115040930.0,,,,,,,,unclassified
+Lower middle income,,1975,SP.POP.TOTL,Total population,1088027758.0,,,,,,,,unclassified
+Lower middle income,,1974,SP.POP.TOTL,Total population,1061326601.0,,,,,,,,unclassified
+Lower middle income,,1973,SP.POP.TOTL,Total population,1035371402.0,,,,,,,,unclassified
+Lower middle income,,1972,SP.POP.TOTL,Total population,1010362470.0,,,,,,,,unclassified
+Lower middle income,,1971,SP.POP.TOTL,Total population,987092489.0,,,,,,,,unclassified
+Lower middle income,,1970,SP.POP.TOTL,Total population,964506609.0,,,,,,,,unclassified
+Lower middle income,,1969,SP.POP.TOTL,Total population,941708582.0,,,,,,,,unclassified
+Lower middle income,,1968,SP.POP.TOTL,Total population,919776153.0,,,,,,,,unclassified
+Lower middle income,,1967,SP.POP.TOTL,Total population,898211555.0,,,,,,,,unclassified
+Lower middle income,,1966,SP.POP.TOTL,Total population,877221685.0,,,,,,,,unclassified
+Lower middle income,,1965,SP.POP.TOTL,Total population,856813564.0,,,,,,,,unclassified
+Lower middle income,,1964,SP.POP.TOTL,Total population,836405725.0,,,,,,,,unclassified
+Lower middle income,,1963,SP.POP.TOTL,Total population,816128186.0,,,,,,,,unclassified
+Lower middle income,,1962,SP.POP.TOTL,Total population,796362764.0,,,,,,,,unclassified
+Lower middle income,,1961,SP.POP.TOTL,Total population,777036946.0,,,,,,,,unclassified
+Lower middle income,,1960,SP.POP.TOTL,Total population,758167554.0,,,,,,,,unclassified
+Not classified,,2025,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2024,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2023,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2022,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2021,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2020,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2019,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2018,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2017,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2016,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2015,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2014,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2013,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2012,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2011,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2010,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2009,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2008,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2007,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2006,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2005,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2004,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2003,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2002,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2001,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,2000,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1999,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1998,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1997,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1996,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1995,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1994,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1993,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1992,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1991,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1990,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1989,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1988,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1987,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1986,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1985,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1984,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1983,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1982,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1981,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1980,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1979,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1978,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1977,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1976,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1975,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1974,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1973,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1972,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1971,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1970,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1969,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1968,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1967,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1966,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1965,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1964,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1963,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1962,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1961,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Not classified,,1960,SP.POP.TOTL,Total population,,,,,,,,,unclassified
+Upper middle income,,2025,SP.POP.TOTL,Total population,3078912188.0,,,,,,,,unclassified
+Upper middle income,,2024,SP.POP.TOTL,Total population,3068439051.0,,,,,,,,unclassified
+Upper middle income,,2023,SP.POP.TOTL,Total population,3057927413.0,,,,,,,,unclassified
+Upper middle income,,2022,SP.POP.TOTL,Total population,3050300704.0,,,,,,,,unclassified
+Upper middle income,,2021,SP.POP.TOTL,Total population,3041374322.0,,,,,,,,unclassified
+Upper middle income,,2020,SP.POP.TOTL,Total population,3027927471.0,,,,,,,,unclassified
+Upper middle income,,2019,SP.POP.TOTL,Total population,3010528196.0,,,,,,,,unclassified
+Upper middle income,,2018,SP.POP.TOTL,Total population,2989519673.0,,,,,,,,unclassified
+Upper middle income,,2017,SP.POP.TOTL,Total population,2966243458.0,,,,,,,,unclassified
+Upper middle income,,2016,SP.POP.TOTL,Total population,2941432440.0,,,,,,,,unclassified
+Upper middle income,,2015,SP.POP.TOTL,Total population,2916662642.0,,,,,,,,unclassified
+Upper middle income,,2014,SP.POP.TOTL,Total population,2890794270.0,,,,,,,,unclassified
+Upper middle income,,2013,SP.POP.TOTL,Total population,2863821883.0,,,,,,,,unclassified
+Upper middle income,,2012,SP.POP.TOTL,Total population,2836944313.0,,,,,,,,unclassified
+Upper middle income,,2011,SP.POP.TOTL,Total population,2810067448.0,,,,,,,,unclassified
+Upper middle income,,2010,SP.POP.TOTL,Total population,2785553248.0,,,,,,,,unclassified
+Upper middle income,,2009,SP.POP.TOTL,Total population,2761866575.0,,,,,,,,unclassified
+Upper middle income,,2008,SP.POP.TOTL,Total population,2737948611.0,,,,,,,,unclassified
+Upper middle income,,2007,SP.POP.TOTL,Total population,2714303370.0,,,,,,,,unclassified
+Upper middle income,,2006,SP.POP.TOTL,Total population,2691900432.0,,,,,,,,unclassified
+Upper middle income,,2005,SP.POP.TOTL,Total population,2668324624.0,,,,,,,,unclassified
+Upper middle income,,2004,SP.POP.TOTL,Total population,2644417001.0,,,,,,,,unclassified
+Upper middle income,,2003,SP.POP.TOTL,Total population,2620475154.0,,,,,,,,unclassified
+Upper middle income,,2002,SP.POP.TOTL,Total population,2596717081.0,,,,,,,,unclassified
+Upper middle income,,2001,SP.POP.TOTL,Total population,2572390086.0,,,,,,,,unclassified
+Upper middle income,,2000,SP.POP.TOTL,Total population,2546593734.0,,,,,,,,unclassified
+Upper middle income,,1999,SP.POP.TOTL,Total population,2519647655.0,,,,,,,,unclassified
+Upper middle income,,1998,SP.POP.TOTL,Total population,2491668937.0,,,,,,,,unclassified
+Upper middle income,,1997,SP.POP.TOTL,Total population,2462495090.0,,,,,,,,unclassified
+Upper middle income,,1996,SP.POP.TOTL,Total population,2432718091.0,,,,,,,,unclassified
+Upper middle income,,1995,SP.POP.TOTL,Total population,2402627925.0,,,,,,,,unclassified
+Upper middle income,,1994,SP.POP.TOTL,Total population,2372325180.0,,,,,,,,unclassified
+Upper middle income,,1993,SP.POP.TOTL,Total population,2341537701.0,,,,,,,,unclassified
+Upper middle income,,1992,SP.POP.TOTL,Total population,2309744108.0,,,,,,,,unclassified
+Upper middle income,,1991,SP.POP.TOTL,Total population,2276305314.0,,,,,,,,unclassified
+Upper middle income,,1990,SP.POP.TOTL,Total population,2241081172.0,,,,,,,,unclassified
+Upper middle income,,1989,SP.POP.TOTL,Total population,2204110210.0,,,,,,,,unclassified
+Upper middle income,,1988,SP.POP.TOTL,Total population,2166256853.0,,,,,,,,unclassified
+Upper middle income,,1987,SP.POP.TOTL,Total population,2127691602.0,,,,,,,,unclassified
+Upper middle income,,1986,SP.POP.TOTL,Total population,2089297175.0,,,,,,,,unclassified
+Upper middle income,,1985,SP.POP.TOTL,Total population,2052372268.0,,,,,,,,unclassified
+Upper middle income,,1984,SP.POP.TOTL,Total population,2016871091.0,,,,,,,,unclassified
+Upper middle income,,1983,SP.POP.TOTL,Total population,1981967691.0,,,,,,,,unclassified
+Upper middle income,,1982,SP.POP.TOTL,Total population,1946225597.0,,,,,,,,unclassified
+Upper middle income,,1981,SP.POP.TOTL,Total population,1910329127.0,,,,,,,,unclassified
+Upper middle income,,1980,SP.POP.TOTL,Total population,1876881730.0,,,,,,,,unclassified
+Upper middle income,,1979,SP.POP.TOTL,Total population,1844889395.0,,,,,,,,unclassified
+Upper middle income,,1978,SP.POP.TOTL,Total population,1812784090.0,,,,,,,,unclassified
+Upper middle income,,1977,SP.POP.TOTL,Total population,1780860890.0,,,,,,,,unclassified
+Upper middle income,,1976,SP.POP.TOTL,Total population,1749184018.0,,,,,,,,unclassified
+Upper middle income,,1975,SP.POP.TOTL,Total population,1716346696.0,,,,,,,,unclassified
+Upper middle income,,1974,SP.POP.TOTL,Total population,1682368860.0,,,,,,,,unclassified
+Upper middle income,,1973,SP.POP.TOTL,Total population,1646418729.0,,,,,,,,unclassified
+Upper middle income,,1972,SP.POP.TOTL,Total population,1609114137.0,,,,,,,,unclassified
+Upper middle income,,1971,SP.POP.TOTL,Total population,1570942395.0,,,,,,,,unclassified
+Upper middle income,,1970,SP.POP.TOTL,Total population,1531184008.0,,,,,,,,unclassified
+Upper middle income,,1969,SP.POP.TOTL,Total population,1492124525.0,,,,,,,,unclassified
+Upper middle income,,1968,SP.POP.TOTL,Total population,1453786965.0,,,,,,,,unclassified
+Upper middle income,,1967,SP.POP.TOTL,Total population,1417288324.0,,,,,,,,unclassified
+Upper middle income,,1966,SP.POP.TOTL,Total population,1381862372.0,,,,,,,,unclassified
+Upper middle income,,1965,SP.POP.TOTL,Total population,1345860971.0,,,,,,,,unclassified
+Upper middle income,,1964,SP.POP.TOTL,Total population,1313298952.0,,,,,,,,unclassified
+Upper middle income,,1963,SP.POP.TOTL,Total population,1281352889.0,,,,,,,,unclassified
+Upper middle income,,1962,SP.POP.TOTL,Total population,1249196839.0,,,,,,,,unclassified
+Upper middle income,,1961,SP.POP.TOTL,Total population,1228629220.0,,,,,,,,unclassified
+Upper middle income,,1960,SP.POP.TOTL,Total population,1220635123.0,,,,,,,,unclassified
+High income,,2025,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),19.9993877025009,,,,,,,,unclassified
+High income,,2024,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),19.5956451436662,,,,,,,,unclassified
+High income,,2023,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),19.1994472750199,,,,,,,,unclassified
+High income,,2022,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),18.8344831618254,,,,,,,,unclassified
+High income,,2021,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),18.5204496350934,,,,,,,,unclassified
+High income,,2020,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),18.1734750242783,,,,,,,,unclassified
+High income,,2019,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),17.8438788251734,,,,,,,,unclassified
+High income,,2018,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),17.5096041602067,,,,,,,,unclassified
+High income,,2017,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),17.1821385575107,,,,,,,,unclassified
+High income,,2016,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),16.8702035432259,,,,,,,,unclassified
+High income,,2015,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),16.5766961863301,,,,,,,,unclassified
+High income,,2014,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),16.2651942270848,,,,,,,,unclassified
+High income,,2013,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),15.9299989365666,,,,,,,,unclassified
+High income,,2012,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),15.6026603508725,,,,,,,,unclassified
+High income,,2011,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),15.298760992821,,,,,,,,unclassified
+High income,,2010,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),15.1160747595279,,,,,,,,unclassified
+High income,,2009,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),14.9934372091623,,,,,,,,unclassified
+High income,,2008,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),14.8762025412694,,,,,,,,unclassified
+High income,,2007,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),14.7544903989885,,,,,,,,unclassified
+High income,,2006,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),14.6003068822777,,,,,,,,unclassified
+High income,,2005,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),14.4119063723071,,,,,,,,unclassified
+High income,,2004,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),14.2146302189646,,,,,,,,unclassified
+High income,,2003,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),14.0311398650341,,,,,,,,unclassified
+High income,,2002,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),13.8621941446404,,,,,,,,unclassified
+High income,,2001,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),13.6925090833109,,,,,,,,unclassified
+High income,,2000,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),13.5335154173353,,,,,,,,unclassified
+High income,,1999,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),13.398845515866,,,,,,,,unclassified
+High income,,1998,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),13.2813479427381,,,,,,,,unclassified
+High income,,1997,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),13.1491767195604,,,,,,,,unclassified
+High income,,1996,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),12.9964825038085,,,,,,,,unclassified
+High income,,1995,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),12.8434187004494,,,,,,,,unclassified
+High income,,1994,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),12.6619650613409,,,,,,,,unclassified
+High income,,1993,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),12.4606426260316,,,,,,,,unclassified
+High income,,1992,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),12.2636079725748,,,,,,,,unclassified
+High income,,1991,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),12.0643294518984,,,,,,,,unclassified
+High income,,1990,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),11.8693762825576,,,,,,,,unclassified
+High income,,1989,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),11.6817576824422,,,,,,,,unclassified
+High income,,1988,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),11.5095507027108,,,,,,,,unclassified
+High income,,1987,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),11.3481065081744,,,,,,,,unclassified
+High income,,1986,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),11.198945840066,,,,,,,,unclassified
+High income,,1985,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),11.0634248823301,,,,,,,,unclassified
+High income,,1984,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.9701683609253,,,,,,,,unclassified
+High income,,1983,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.9597616680699,,,,,,,,unclassified
+High income,,1982,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.999683897565,,,,,,,,unclassified
+High income,,1981,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),11.0372197631717,,,,,,,,unclassified
+High income,,1980,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),11.0294683350426,,,,,,,,unclassified
+High income,,1979,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.9296826022752,,,,,,,,unclassified
+High income,,1978,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.7709444503191,,,,,,,,unclassified
+High income,,1977,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.5941173322649,,,,,,,,unclassified
+High income,,1976,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.4201800029299,,,,,,,,unclassified
+High income,,1975,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.2547802204372,,,,,,,,unclassified
+High income,,1974,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.0867609157346,,,,,,,,unclassified
+High income,,1973,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),9.92643782692792,,,,,,,,unclassified
+High income,,1972,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),9.77116472291302,,,,,,,,unclassified
+High income,,1971,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),9.61917562087605,,,,,,,,unclassified
+High income,,1970,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),9.47666380832688,,,,,,,,unclassified
+High income,,1969,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),9.3310681963531,,,,,,,,unclassified
+High income,,1968,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),9.19461183350106,,,,,,,,unclassified
+High income,,1967,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),9.04676253154186,,,,,,,,unclassified
+High income,,1966,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),8.89318800869054,,,,,,,,unclassified
+High income,,1965,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),8.73748272106701,,,,,,,,unclassified
+High income,,1964,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),8.59155423085698,,,,,,,,unclassified
+High income,,1963,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),8.48340368085968,,,,,,,,unclassified
+High income,,1962,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),8.39137156692738,,,,,,,,unclassified
+High income,,1961,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),8.29126719659685,,,,,,,,unclassified
+High income,,1960,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),8.17983326902791,,,,,,,,unclassified
+Low income,,2025,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.31567602070181,,,,,,,,unclassified
+Low income,,2024,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.27613830903084,,,,,,,,unclassified
+Low income,,2023,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.23697897863677,,,,,,,,unclassified
+Low income,,2022,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.20066583331694,,,,,,,,unclassified
+Low income,,2021,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.17833511840365,,,,,,,,unclassified
+Low income,,2020,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.16643012118289,,,,,,,,unclassified
+Low income,,2019,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.15100682080204,,,,,,,,unclassified
+Low income,,2018,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.13565392963617,,,,,,,,unclassified
+Low income,,2017,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.12770591155814,,,,,,,,unclassified
+Low income,,2016,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.12632561652244,,,,,,,,unclassified
+Low income,,2015,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.1217516514258,,,,,,,,unclassified
+Low income,,2014,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.11107723071048,,,,,,,,unclassified
+Low income,,2013,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.10013977416337,,,,,,,,unclassified
+Low income,,2012,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.08741708247764,,,,,,,,unclassified
+Low income,,2011,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.0755758385798,,,,,,,,unclassified
+Low income,,2010,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.06741483476736,,,,,,,,unclassified
+Low income,,2009,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.06343764314527,,,,,,,,unclassified
+Low income,,2008,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.06227424715474,,,,,,,,unclassified
+Low income,,2007,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.05934358893644,,,,,,,,unclassified
+Low income,,2006,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.05390880806338,,,,,,,,unclassified
+Low income,,2005,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.04666119595669,,,,,,,,unclassified
+Low income,,2004,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.03695629805138,,,,,,,,unclassified
+Low income,,2003,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.02456203481062,,,,,,,,unclassified
+Low income,,2002,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.01212509160233,,,,,,,,unclassified
+Low income,,2001,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.00035811401879,,,,,,,,unclassified
+Low income,,2000,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.98781829105064,,,,,,,,unclassified
+Low income,,1999,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.97769033662607,,,,,,,,unclassified
+Low income,,1998,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.97459830558712,,,,,,,,unclassified
+Low income,,1997,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.97802797731372,,,,,,,,unclassified
+Low income,,1996,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.98675213720985,,,,,,,,unclassified
+Low income,,1995,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.00101543869013,,,,,,,,unclassified
+Low income,,1994,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.01469854483845,,,,,,,,unclassified
+Low income,,1993,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.02461016352111,,,,,,,,unclassified
+Low income,,1992,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.03406801680665,,,,,,,,unclassified
+Low income,,1991,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.0394546044174,,,,,,,,unclassified
+Low income,,1990,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.03954623051043,,,,,,,,unclassified
+Low income,,1989,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.03959058010616,,,,,,,,unclassified
+Low income,,1988,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.04044544945392,,,,,,,,unclassified
+Low income,,1987,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.03011081436178,,,,,,,,unclassified
+Low income,,1986,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.01607947181412,,,,,,,,unclassified
+Low income,,1985,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.01121771030507,,,,,,,,unclassified
+Low income,,1984,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.00866863393775,,,,,,,,unclassified
+Low income,,1983,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.00864101423446,,,,,,,,unclassified
+Low income,,1982,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.00841031206845,,,,,,,,unclassified
+Low income,,1981,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.00459297262696,,,,,,,,unclassified
+Low income,,1980,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.99846222883648,,,,,,,,unclassified
+Low income,,1979,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.99382510920094,,,,,,,,unclassified
+Low income,,1978,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.99134379957864,,,,,,,,unclassified
+Low income,,1977,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.98897316703963,,,,,,,,unclassified
+Low income,,1976,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.98501976663325,,,,,,,,unclassified
+Low income,,1975,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.98087465650176,,,,,,,,unclassified
+Low income,,1974,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.97815098268694,,,,,,,,unclassified
+Low income,,1973,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.97807432044085,,,,,,,,unclassified
+Low income,,1972,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.97988128980358,,,,,,,,unclassified
+Low income,,1971,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.98118756289652,,,,,,,,unclassified
+Low income,,1970,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.98197527976592,,,,,,,,unclassified
+Low income,,1969,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.98265538708265,,,,,,,,unclassified
+Low income,,1968,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.98303065797654,,,,,,,,unclassified
+Low income,,1967,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.98388727219672,,,,,,,,unclassified
+Low income,,1966,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.98669784347932,,,,,,,,unclassified
+Low income,,1965,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.99135038121728,,,,,,,,unclassified
+Low income,,1964,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),2.99726593968391,,,,,,,,unclassified
+Low income,,1963,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.00523763212311,,,,,,,,unclassified
+Low income,,1962,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.01454060889419,,,,,,,,unclassified
+Low income,,1961,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.02305214288441,,,,,,,,unclassified
+Low income,,1960,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.03029911722289,,,,,,,,unclassified
+Lower middle income,,2025,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),6.03731408888535,,,,,,,,unclassified
+Lower middle income,,2024,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.88092024148145,,,,,,,,unclassified
+Lower middle income,,2023,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.72668115934261,,,,,,,,unclassified
+Lower middle income,,2022,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.57282187339153,,,,,,,,unclassified
+Lower middle income,,2021,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.46468309803984,,,,,,,,unclassified
+Lower middle income,,2020,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.37885714161753,,,,,,,,unclassified
+Lower middle income,,2019,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.25174343106707,,,,,,,,unclassified
+Lower middle income,,2018,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.11040116246681,,,,,,,,unclassified
+Lower middle income,,2017,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.97615735146051,,,,,,,,unclassified
+Lower middle income,,2016,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.85244769696869,,,,,,,,unclassified
+Lower middle income,,2015,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.73753324058549,,,,,,,,unclassified
+Lower middle income,,2014,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.63237925527953,,,,,,,,unclassified
+Lower middle income,,2013,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.54984022375356,,,,,,,,unclassified
+Lower middle income,,2012,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.48450664242082,,,,,,,,unclassified
+Lower middle income,,2011,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.42328468357437,,,,,,,,unclassified
+Lower middle income,,2010,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.36956105502367,,,,,,,,unclassified
+Lower middle income,,2009,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.32406449907849,,,,,,,,unclassified
+Lower middle income,,2008,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.28446781748432,,,,,,,,unclassified
+Lower middle income,,2007,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.2490078416784,,,,,,,,unclassified
+Lower middle income,,2006,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.2163736627667,,,,,,,,unclassified
+Lower middle income,,2005,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.18426235494395,,,,,,,,unclassified
+Lower middle income,,2004,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.15146069706324,,,,,,,,unclassified
+Lower middle income,,2003,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.11582160073893,,,,,,,,unclassified
+Lower middle income,,2002,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.0768058990848,,,,,,,,unclassified
+Lower middle income,,2001,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.03921487300432,,,,,,,,unclassified
+Lower middle income,,2000,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.00494503146812,,,,,,,,unclassified
+Lower middle income,,1999,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.9713414668478,,,,,,,,unclassified
+Lower middle income,,1998,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.93807880111403,,,,,,,,unclassified
+Lower middle income,,1997,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.90659211868592,,,,,,,,unclassified
+Lower middle income,,1996,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.87656401881623,,,,,,,,unclassified
+Lower middle income,,1995,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.84823733517323,,,,,,,,unclassified
+Lower middle income,,1994,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.8222470838869,,,,,,,,unclassified
+Lower middle income,,1993,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.79781974559177,,,,,,,,unclassified
+Lower middle income,,1992,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.77586636122591,,,,,,,,unclassified
+Lower middle income,,1991,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.75756505336859,,,,,,,,unclassified
+Lower middle income,,1990,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.7431777795728,,,,,,,,unclassified
+Lower middle income,,1989,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.73395644304665,,,,,,,,unclassified
+Lower middle income,,1988,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.72472147442172,,,,,,,,unclassified
+Lower middle income,,1987,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.71767887693986,,,,,,,,unclassified
+Lower middle income,,1986,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.71231756788866,,,,,,,,unclassified
+Lower middle income,,1985,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.7078062920152,,,,,,,,unclassified
+Lower middle income,,1984,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.70367679061926,,,,,,,,unclassified
+Lower middle income,,1983,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.69931646505678,,,,,,,,unclassified
+Lower middle income,,1982,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.69438576878515,,,,,,,,unclassified
+Lower middle income,,1981,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.68934680293813,,,,,,,,unclassified
+Lower middle income,,1980,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.68438050899008,,,,,,,,unclassified
+Lower middle income,,1979,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.67585680188635,,,,,,,,unclassified
+Lower middle income,,1978,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.66135731133208,,,,,,,,unclassified
+Lower middle income,,1977,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.64457103104856,,,,,,,,unclassified
+Lower middle income,,1976,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.6273776095477,,,,,,,,unclassified
+Lower middle income,,1975,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.60805505594033,,,,,,,,unclassified
+Lower middle income,,1974,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.58688610858441,,,,,,,,unclassified
+Lower middle income,,1973,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.56330009853752,,,,,,,,unclassified
+Lower middle income,,1972,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.53785552789369,,,,,,,,unclassified
+Lower middle income,,1971,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.51845219971344,,,,,,,,unclassified
+Lower middle income,,1970,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.5021746905676,,,,,,,,unclassified
+Lower middle income,,1969,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.48226243245047,,,,,,,,unclassified
+Lower middle income,,1968,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.46334629561003,,,,,,,,unclassified
+Lower middle income,,1967,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.44894194544914,,,,,,,,unclassified
+Lower middle income,,1966,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.43424298299561,,,,,,,,unclassified
+Lower middle income,,1965,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.41381249379906,,,,,,,,unclassified
+Lower middle income,,1964,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.3866486271024,,,,,,,,unclassified
+Lower middle income,,1963,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.35112348184572,,,,,,,,unclassified
+Lower middle income,,1962,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.31123291156969,,,,,,,,unclassified
+Lower middle income,,1961,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.27578499326231,,,,,,,,unclassified
+Lower middle income,,1960,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.25210280102735,,,,,,,,unclassified
+Not classified,,2025,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2024,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2023,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2022,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2021,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2020,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2019,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2018,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2017,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2016,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2015,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2014,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2013,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2012,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2011,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2010,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2009,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2008,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2007,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2006,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2005,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2004,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2003,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2002,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2001,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,2000,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1999,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1998,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1997,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1996,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1995,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1994,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1993,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1992,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1991,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1990,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1989,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1988,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1987,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1986,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1985,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1984,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1983,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1982,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1981,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1980,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1979,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1978,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1977,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1976,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1975,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1974,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1973,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1972,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1971,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1970,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1969,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1968,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1967,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1966,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1965,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1964,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1963,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1962,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1961,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Not classified,,1960,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),,,,,,,,,unclassified
+Upper middle income,,2025,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),11.906845130018,,,,,,,,unclassified
+Upper middle income,,2024,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),11.6413891352615,,,,,,,,unclassified
+Upper middle income,,2023,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),11.3333635893342,,,,,,,,unclassified
+Upper middle income,,2022,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.9566791398871,,,,,,,,unclassified
+Upper middle income,,2021,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.5884260339308,,,,,,,,unclassified
+Upper middle income,,2020,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),10.2342771922757,,,,,,,,unclassified
+Upper middle income,,2019,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),9.85012469966056,,,,,,,,unclassified
+Upper middle income,,2018,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),9.48011390027231,,,,,,,,unclassified
+Upper middle income,,2017,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),9.12395054491947,,,,,,,,unclassified
+Upper middle income,,2016,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),8.79476071933236,,,,,,,,unclassified
+Upper middle income,,2015,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),8.49906771316838,,,,,,,,unclassified
+Upper middle income,,2014,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),8.23546511330019,,,,,,,,unclassified
+Upper middle income,,2013,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),8.02194023407635,,,,,,,,unclassified
+Upper middle income,,2012,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),7.83946521533137,,,,,,,,unclassified
+Upper middle income,,2011,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),7.68227145903551,,,,,,,,unclassified
+Upper middle income,,2010,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),7.55303115854099,,,,,,,,unclassified
+Upper middle income,,2009,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),7.44593182755096,,,,,,,,unclassified
+Upper middle income,,2008,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),7.35239397912369,,,,,,,,unclassified
+Upper middle income,,2007,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),7.25455269546094,,,,,,,,unclassified
+Upper middle income,,2006,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),7.1366172368255,,,,,,,,unclassified
+Upper middle income,,2005,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),7.01107194869327,,,,,,,,unclassified
+Upper middle income,,2004,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),6.88693408742703,,,,,,,,unclassified
+Upper middle income,,2003,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),6.75487091246719,,,,,,,,unclassified
+Upper middle income,,2002,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),6.60799953046133,,,,,,,,unclassified
+Upper middle income,,2001,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),6.45709557282257,,,,,,,,unclassified
+Upper middle income,,2000,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),6.30966623545977,,,,,,,,unclassified
+Upper middle income,,1999,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),6.16556913194004,,,,,,,,unclassified
+Upper middle income,,1998,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),6.02075521694896,,,,,,,,unclassified
+Upper middle income,,1997,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.8771972137265,,,,,,,,unclassified
+Upper middle income,,1996,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.74272889290572,,,,,,,,unclassified
+Upper middle income,,1995,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.61313610444794,,,,,,,,unclassified
+Upper middle income,,1994,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.48341912118985,,,,,,,,unclassified
+Upper middle income,,1993,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.35684364535823,,,,,,,,unclassified
+Upper middle income,,1992,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.24040610316428,,,,,,,,unclassified
+Upper middle income,,1991,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.14116257154945,,,,,,,,unclassified
+Upper middle income,,1990,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),5.05646720618034,,,,,,,,unclassified
+Upper middle income,,1989,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.97048793085537,,,,,,,,unclassified
+Upper middle income,,1988,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.8873836017114,,,,,,,,unclassified
+Upper middle income,,1987,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.81825086644237,,,,,,,,unclassified
+Upper middle income,,1986,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.75741141938868,,,,,,,,unclassified
+Upper middle income,,1985,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.697439251763,,,,,,,,unclassified
+Upper middle income,,1984,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.64137317917269,,,,,,,,unclassified
+Upper middle income,,1983,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.59276212782036,,,,,,,,unclassified
+Upper middle income,,1982,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.55143958175366,,,,,,,,unclassified
+Upper middle income,,1981,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.51196488669721,,,,,,,,unclassified
+Upper middle income,,1980,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.46528603484908,,,,,,,,unclassified
+Upper middle income,,1979,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.3973579415659,,,,,,,,unclassified
+Upper middle income,,1978,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.3175039057714,,,,,,,,unclassified
+Upper middle income,,1977,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.2461404077556,,,,,,,,unclassified
+Upper middle income,,1976,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.18369290588884,,,,,,,,unclassified
+Upper middle income,,1975,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.12416602873339,,,,,,,,unclassified
+Upper middle income,,1974,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.06244920066226,,,,,,,,unclassified
+Upper middle income,,1973,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),4.006583844069,,,,,,,,unclassified
+Upper middle income,,1972,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.96219926147223,,,,,,,,unclassified
+Upper middle income,,1971,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.92214980828297,,,,,,,,unclassified
+Upper middle income,,1970,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.88635180023245,,,,,,,,unclassified
+Upper middle income,,1969,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.85446864232457,,,,,,,,unclassified
+Upper middle income,,1968,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.82094651832314,,,,,,,,unclassified
+Upper middle income,,1967,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.78795895210693,,,,,,,,unclassified
+Upper middle income,,1966,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.76359763974785,,,,,,,,unclassified
+Upper middle income,,1965,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.74986029318811,,,,,,,,unclassified
+Upper middle income,,1964,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.75223483284769,,,,,,,,unclassified
+Upper middle income,,1963,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.77441155325899,,,,,,,,unclassified
+Upper middle income,,1962,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.79984470741721,,,,,,,,unclassified
+Upper middle income,,1961,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.8229703684589,,,,,,,,unclassified
+Upper middle income,,1960,SP.POP.65UP.TO.ZS,Population aged 65 and above (%),3.8622422640406,,,,,,,,unclassified
+High income,,2025,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+High income,,2024,SP.DYN.LE00.IN,Life expectancy at birth (years),80.3938747881043,,,,,,,,unclassified
+High income,,2023,SP.DYN.LE00.IN,Life expectancy at birth (years),80.1496802618874,,,,,,,,unclassified
+High income,,2022,SP.DYN.LE00.IN,Life expectancy at birth (years),79.4268609745508,,,,,,,,unclassified
+High income,,2021,SP.DYN.LE00.IN,Life expectancy at birth (years),78.7981548654152,,,,,,,,unclassified
+High income,,2020,SP.DYN.LE00.IN,Life expectancy at birth (years),79.2041410409855,,,,,,,,unclassified
+High income,,2019,SP.DYN.LE00.IN,Life expectancy at birth (years),80.1992615325159,,,,,,,,unclassified
+High income,,2018,SP.DYN.LE00.IN,Life expectancy at birth (years),79.9659745020771,,,,,,,,unclassified
+High income,,2017,SP.DYN.LE00.IN,Life expectancy at birth (years),79.8536233801599,,,,,,,,unclassified
+High income,,2016,SP.DYN.LE00.IN,Life expectancy at birth (years),79.7243110737375,,,,,,,,unclassified
+High income,,2015,SP.DYN.LE00.IN,Life expectancy at birth (years),79.5243179141672,,,,,,,,unclassified
+High income,,2014,SP.DYN.LE00.IN,Life expectancy at birth (years),79.5653520772765,,,,,,,,unclassified
+High income,,2013,SP.DYN.LE00.IN,Life expectancy at birth (years),79.3127011755769,,,,,,,,unclassified
+High income,,2012,SP.DYN.LE00.IN,Life expectancy at birth (years),79.0753405199988,,,,,,,,unclassified
+High income,,2011,SP.DYN.LE00.IN,Life expectancy at birth (years),78.9211245686884,,,,,,,,unclassified
+High income,,2010,SP.DYN.LE00.IN,Life expectancy at birth (years),78.595666415872,,,,,,,,unclassified
+High income,,2009,SP.DYN.LE00.IN,Life expectancy at birth (years),78.4049799603676,,,,,,,,unclassified
+High income,,2008,SP.DYN.LE00.IN,Life expectancy at birth (years),78.0528402965478,,,,,,,,unclassified
+High income,,2007,SP.DYN.LE00.IN,Life expectancy at birth (years),77.8631136411291,,,,,,,,unclassified
+High income,,2006,SP.DYN.LE00.IN,Life expectancy at birth (years),77.5422883584084,,,,,,,,unclassified
+High income,,2005,SP.DYN.LE00.IN,Life expectancy at birth (years),77.1096843955119,,,,,,,,unclassified
+High income,,2004,SP.DYN.LE00.IN,Life expectancy at birth (years),76.989926505118,,,,,,,,unclassified
+High income,,2003,SP.DYN.LE00.IN,Life expectancy at birth (years),76.5483183567683,,,,,,,,unclassified
+High income,,2002,SP.DYN.LE00.IN,Life expectancy at birth (years),76.4394038716135,,,,,,,,unclassified
+High income,,2001,SP.DYN.LE00.IN,Life expectancy at birth (years),76.314713845043,,,,,,,,unclassified
+High income,,2000,SP.DYN.LE00.IN,Life expectancy at birth (years),76.0417568742861,,,,,,,,unclassified
+High income,,1999,SP.DYN.LE00.IN,Life expectancy at birth (years),75.8191988235073,,,,,,,,unclassified
+High income,,1998,SP.DYN.LE00.IN,Life expectancy at birth (years),75.7983574377294,,,,,,,,unclassified
+High income,,1997,SP.DYN.LE00.IN,Life expectancy at birth (years),75.5716826806155,,,,,,,,unclassified
+High income,,1996,SP.DYN.LE00.IN,Life expectancy at birth (years),75.1829587616181,,,,,,,,unclassified
+High income,,1995,SP.DYN.LE00.IN,Life expectancy at birth (years),74.7188271862662,,,,,,,,unclassified
+High income,,1994,SP.DYN.LE00.IN,Life expectancy at birth (years),74.6300261641323,,,,,,,,unclassified
+High income,,1993,SP.DYN.LE00.IN,Life expectancy at birth (years),74.4382433543947,,,,,,,,unclassified
+High income,,1992,SP.DYN.LE00.IN,Life expectancy at birth (years),74.609194678425,,,,,,,,unclassified
+High income,,1991,SP.DYN.LE00.IN,Life expectancy at birth (years),74.5823867899884,,,,,,,,unclassified
+High income,,1990,SP.DYN.LE00.IN,Life expectancy at birth (years),74.4738732589655,,,,,,,,unclassified
+High income,,1989,SP.DYN.LE00.IN,Life expectancy at birth (years),74.3779153004281,,,,,,,,unclassified
+High income,,1988,SP.DYN.LE00.IN,Life expectancy at birth (years),74.2136007508787,,,,,,,,unclassified
+High income,,1987,SP.DYN.LE00.IN,Life expectancy at birth (years),74.1086951215392,,,,,,,,unclassified
+High income,,1986,SP.DYN.LE00.IN,Life expectancy at birth (years),73.8722482996234,,,,,,,,unclassified
+High income,,1985,SP.DYN.LE00.IN,Life expectancy at birth (years),73.4666520942995,,,,,,,,unclassified
+High income,,1984,SP.DYN.LE00.IN,Life expectancy at birth (years),73.2969534674168,,,,,,,,unclassified
+High income,,1983,SP.DYN.LE00.IN,Life expectancy at birth (years),73.1077737690462,,,,,,,,unclassified
+High income,,1982,SP.DYN.LE00.IN,Life expectancy at birth (years),73.0320881330442,,,,,,,,unclassified
+High income,,1981,SP.DYN.LE00.IN,Life expectancy at birth (years),72.6873913868102,,,,,,,,unclassified
+High income,,1980,SP.DYN.LE00.IN,Life expectancy at birth (years),72.3412335069384,,,,,,,,unclassified
+High income,,1979,SP.DYN.LE00.IN,Life expectancy at birth (years),72.3255214299234,,,,,,,,unclassified
+High income,,1978,SP.DYN.LE00.IN,Life expectancy at birth (years),72.0599279118154,,,,,,,,unclassified
+High income,,1977,SP.DYN.LE00.IN,Life expectancy at birth (years),71.9279764507936,,,,,,,,unclassified
+High income,,1976,SP.DYN.LE00.IN,Life expectancy at birth (years),71.6104409755825,,,,,,,,unclassified
+High income,,1975,SP.DYN.LE00.IN,Life expectancy at birth (years),71.3925512081426,,,,,,,,unclassified
+High income,,1974,SP.DYN.LE00.IN,Life expectancy at birth (years),71.2009158454006,,,,,,,,unclassified
+High income,,1973,SP.DYN.LE00.IN,Life expectancy at birth (years),70.8639483288875,,,,,,,,unclassified
+High income,,1972,SP.DYN.LE00.IN,Life expectancy at birth (years),70.7109006762053,,,,,,,,unclassified
+High income,,1971,SP.DYN.LE00.IN,Life expectancy at birth (years),70.5045250936212,,,,,,,,unclassified
+High income,,1970,SP.DYN.LE00.IN,Life expectancy at birth (years),70.2025451000168,,,,,,,,unclassified
+High income,,1969,SP.DYN.LE00.IN,Life expectancy at birth (years),69.8974669478808,,,,,,,,unclassified
+High income,,1968,SP.DYN.LE00.IN,Life expectancy at birth (years),69.8364946449777,,,,,,,,unclassified
+High income,,1967,SP.DYN.LE00.IN,Life expectancy at birth (years),69.9729220485392,,,,,,,,unclassified
+High income,,1966,SP.DYN.LE00.IN,Life expectancy at birth (years),69.6532091940527,,,,,,,,unclassified
+High income,,1965,SP.DYN.LE00.IN,Life expectancy at birth (years),69.448311956366,,,,,,,,unclassified
+High income,,1964,SP.DYN.LE00.IN,Life expectancy at birth (years),69.3851618394867,,,,,,,,unclassified
+High income,,1963,SP.DYN.LE00.IN,Life expectancy at birth (years),68.9450322909141,,,,,,,,unclassified
+High income,,1962,SP.DYN.LE00.IN,Life expectancy at birth (years),68.6639079666601,,,,,,,,unclassified
+High income,,1961,SP.DYN.LE00.IN,Life expectancy at birth (years),68.709259808653,,,,,,,,unclassified
+High income,,1960,SP.DYN.LE00.IN,Life expectancy at birth (years),68.336473312021,,,,,,,,unclassified
+Low income,,2025,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Low income,,2024,SP.DYN.LE00.IN,Life expectancy at birth (years),65.236848074161,,,,,,,,unclassified
+Low income,,2023,SP.DYN.LE00.IN,Life expectancy at birth (years),65.0356834241329,,,,,,,,unclassified
+Low income,,2022,SP.DYN.LE00.IN,Life expectancy at birth (years),64.0824869475372,,,,,,,,unclassified
+Low income,,2021,SP.DYN.LE00.IN,Life expectancy at birth (years),62.9162289932422,,,,,,,,unclassified
+Low income,,2020,SP.DYN.LE00.IN,Life expectancy at birth (years),63.3985123751127,,,,,,,,unclassified
+Low income,,2019,SP.DYN.LE00.IN,Life expectancy at birth (years),63.3423644700836,,,,,,,,unclassified
+Low income,,2018,SP.DYN.LE00.IN,Life expectancy at birth (years),62.8810663634809,,,,,,,,unclassified
+Low income,,2017,SP.DYN.LE00.IN,Life expectancy at birth (years),62.1652180538127,,,,,,,,unclassified
+Low income,,2016,SP.DYN.LE00.IN,Life expectancy at birth (years),61.9153373144368,,,,,,,,unclassified
+Low income,,2015,SP.DYN.LE00.IN,Life expectancy at birth (years),61.4773611355614,,,,,,,,unclassified
+Low income,,2014,SP.DYN.LE00.IN,Life expectancy at birth (years),61.2355124632344,,,,,,,,unclassified
+Low income,,2013,SP.DYN.LE00.IN,Life expectancy at birth (years),61.1278756447435,,,,,,,,unclassified
+Low income,,2012,SP.DYN.LE00.IN,Life expectancy at birth (years),60.645343297395,,,,,,,,unclassified
+Low income,,2011,SP.DYN.LE00.IN,Life expectancy at birth (years),60.0234280143609,,,,,,,,unclassified
+Low income,,2010,SP.DYN.LE00.IN,Life expectancy at birth (years),59.9228440660563,,,,,,,,unclassified
+Low income,,2009,SP.DYN.LE00.IN,Life expectancy at birth (years),59.137335167122,,,,,,,,unclassified
+Low income,,2008,SP.DYN.LE00.IN,Life expectancy at birth (years),58.8124314098635,,,,,,,,unclassified
+Low income,,2007,SP.DYN.LE00.IN,Life expectancy at birth (years),58.1967760446753,,,,,,,,unclassified
+Low income,,2006,SP.DYN.LE00.IN,Life expectancy at birth (years),57.5164128657126,,,,,,,,unclassified
+Low income,,2005,SP.DYN.LE00.IN,Life expectancy at birth (years),56.7098937328984,,,,,,,,unclassified
+Low income,,2004,SP.DYN.LE00.IN,Life expectancy at birth (years),56.1525263948714,,,,,,,,unclassified
+Low income,,2003,SP.DYN.LE00.IN,Life expectancy at birth (years),55.6467903296323,,,,,,,,unclassified
+Low income,,2002,SP.DYN.LE00.IN,Life expectancy at birth (years),54.5883733134626,,,,,,,,unclassified
+Low income,,2001,SP.DYN.LE00.IN,Life expectancy at birth (years),54.0977622538533,,,,,,,,unclassified
+Low income,,2000,SP.DYN.LE00.IN,Life expectancy at birth (years),53.5658266787602,,,,,,,,unclassified
+Low income,,1999,SP.DYN.LE00.IN,Life expectancy at birth (years),52.6242722851045,,,,,,,,unclassified
+Low income,,1998,SP.DYN.LE00.IN,Life expectancy at birth (years),51.8610242205421,,,,,,,,unclassified
+Low income,,1997,SP.DYN.LE00.IN,Life expectancy at birth (years),51.9508732681988,,,,,,,,unclassified
+Low income,,1996,SP.DYN.LE00.IN,Life expectancy at birth (years),51.5132848085562,,,,,,,,unclassified
+Low income,,1995,SP.DYN.LE00.IN,Life expectancy at birth (years),51.3661182847911,,,,,,,,unclassified
+Low income,,1994,SP.DYN.LE00.IN,Life expectancy at birth (years),51.2584214192153,,,,,,,,unclassified
+Low income,,1993,SP.DYN.LE00.IN,Life expectancy at birth (years),51.2021485836509,,,,,,,,unclassified
+Low income,,1992,SP.DYN.LE00.IN,Life expectancy at birth (years),50.4077154207256,,,,,,,,unclassified
+Low income,,1991,SP.DYN.LE00.IN,Life expectancy at birth (years),50.1915093788098,,,,,,,,unclassified
+Low income,,1990,SP.DYN.LE00.IN,Life expectancy at birth (years),50.2243120665118,,,,,,,,unclassified
+Low income,,1989,SP.DYN.LE00.IN,Life expectancy at birth (years),50.1707269038931,,,,,,,,unclassified
+Low income,,1988,SP.DYN.LE00.IN,Life expectancy at birth (years),49.5714538365822,,,,,,,,unclassified
+Low income,,1987,SP.DYN.LE00.IN,Life expectancy at birth (years),49.4305140549598,,,,,,,,unclassified
+Low income,,1986,SP.DYN.LE00.IN,Life expectancy at birth (years),48.0691817653555,,,,,,,,unclassified
+Low income,,1985,SP.DYN.LE00.IN,Life expectancy at birth (years),47.1440084491441,,,,,,,,unclassified
+Low income,,1984,SP.DYN.LE00.IN,Life expectancy at birth (years),46.6745785489938,,,,,,,,unclassified
+Low income,,1983,SP.DYN.LE00.IN,Life expectancy at birth (years),46.8023483514057,,,,,,,,unclassified
+Low income,,1982,SP.DYN.LE00.IN,Life expectancy at birth (years),47.9045294107297,,,,,,,,unclassified
+Low income,,1981,SP.DYN.LE00.IN,Life expectancy at birth (years),47.907481320518,,,,,,,,unclassified
+Low income,,1980,SP.DYN.LE00.IN,Life expectancy at birth (years),47.7585677921244,,,,,,,,unclassified
+Low income,,1979,SP.DYN.LE00.IN,Life expectancy at birth (years),47.4073374405462,,,,,,,,unclassified
+Low income,,1978,SP.DYN.LE00.IN,Life expectancy at birth (years),47.0211043528802,,,,,,,,unclassified
+Low income,,1977,SP.DYN.LE00.IN,Life expectancy at birth (years),46.874348112971,,,,,,,,unclassified
+Low income,,1976,SP.DYN.LE00.IN,Life expectancy at birth (years),46.5170946353808,,,,,,,,unclassified
+Low income,,1975,SP.DYN.LE00.IN,Life expectancy at birth (years),45.8328233032558,,,,,,,,unclassified
+Low income,,1974,SP.DYN.LE00.IN,Life expectancy at birth (years),45.5388574446655,,,,,,,,unclassified
+Low income,,1973,SP.DYN.LE00.IN,Life expectancy at birth (years),45.4096061532547,,,,,,,,unclassified
+Low income,,1972,SP.DYN.LE00.IN,Life expectancy at birth (years),44.8320330250692,,,,,,,,unclassified
+Low income,,1971,SP.DYN.LE00.IN,Life expectancy at birth (years),45.0356158216668,,,,,,,,unclassified
+Low income,,1970,SP.DYN.LE00.IN,Life expectancy at birth (years),44.7885759868813,,,,,,,,unclassified
+Low income,,1969,SP.DYN.LE00.IN,Life expectancy at birth (years),44.4390421257623,,,,,,,,unclassified
+Low income,,1968,SP.DYN.LE00.IN,Life expectancy at birth (years),44.1118012879938,,,,,,,,unclassified
+Low income,,1967,SP.DYN.LE00.IN,Life expectancy at birth (years),43.7383067405726,,,,,,,,unclassified
+Low income,,1966,SP.DYN.LE00.IN,Life expectancy at birth (years),42.9868003882627,,,,,,,,unclassified
+Low income,,1965,SP.DYN.LE00.IN,Life expectancy at birth (years),42.9486575152488,,,,,,,,unclassified
+Low income,,1964,SP.DYN.LE00.IN,Life expectancy at birth (years),42.6920525084779,,,,,,,,unclassified
+Low income,,1963,SP.DYN.LE00.IN,Life expectancy at birth (years),42.243852545863,,,,,,,,unclassified
+Low income,,1962,SP.DYN.LE00.IN,Life expectancy at birth (years),41.9850969799661,,,,,,,,unclassified
+Low income,,1961,SP.DYN.LE00.IN,Life expectancy at birth (years),41.6270736023982,,,,,,,,unclassified
+Low income,,1960,SP.DYN.LE00.IN,Life expectancy at birth (years),41.2762378759206,,,,,,,,unclassified
+Lower middle income,,2025,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Lower middle income,,2024,SP.DYN.LE00.IN,Life expectancy at birth (years),69.5243427458333,,,,,,,,unclassified
+Lower middle income,,2023,SP.DYN.LE00.IN,Life expectancy at birth (years),69.3282445149932,,,,,,,,unclassified
+Lower middle income,,2022,SP.DYN.LE00.IN,Life expectancy at birth (years),69.0302473093761,,,,,,,,unclassified
+Lower middle income,,2021,SP.DYN.LE00.IN,Life expectancy at birth (years),66.0070723287166,,,,,,,,unclassified
+Lower middle income,,2020,SP.DYN.LE00.IN,Life expectancy at birth (years),67.6210996997917,,,,,,,,unclassified
+Lower middle income,,2019,SP.DYN.LE00.IN,Life expectancy at birth (years),68.2362841633293,,,,,,,,unclassified
+Lower middle income,,2018,SP.DYN.LE00.IN,Life expectancy at birth (years),67.9414432210583,,,,,,,,unclassified
+Lower middle income,,2017,SP.DYN.LE00.IN,Life expectancy at birth (years),67.6239325402262,,,,,,,,unclassified
+Lower middle income,,2016,SP.DYN.LE00.IN,Life expectancy at birth (years),67.3084956145481,,,,,,,,unclassified
+Lower middle income,,2015,SP.DYN.LE00.IN,Life expectancy at birth (years),66.9713052944827,,,,,,,,unclassified
+Lower middle income,,2014,SP.DYN.LE00.IN,Life expectancy at birth (years),66.6478228672882,,,,,,,,unclassified
+Lower middle income,,2013,SP.DYN.LE00.IN,Life expectancy at birth (years),66.2887596631171,,,,,,,,unclassified
+Lower middle income,,2012,SP.DYN.LE00.IN,Life expectancy at birth (years),65.9312132098425,,,,,,,,unclassified
+Lower middle income,,2011,SP.DYN.LE00.IN,Life expectancy at birth (years),65.5448113702143,,,,,,,,unclassified
+Lower middle income,,2010,SP.DYN.LE00.IN,Life expectancy at birth (years),65.0880690485672,,,,,,,,unclassified
+Lower middle income,,2009,SP.DYN.LE00.IN,Life expectancy at birth (years),64.7622113931181,,,,,,,,unclassified
+Lower middle income,,2008,SP.DYN.LE00.IN,Life expectancy at birth (years),64.2324104108652,,,,,,,,unclassified
+Lower middle income,,2007,SP.DYN.LE00.IN,Life expectancy at birth (years),63.9765127251389,,,,,,,,unclassified
+Lower middle income,,2006,SP.DYN.LE00.IN,Life expectancy at birth (years),63.5808285753849,,,,,,,,unclassified
+Lower middle income,,2005,SP.DYN.LE00.IN,Life expectancy at birth (years),63.1102278346515,,,,,,,,unclassified
+Lower middle income,,2004,SP.DYN.LE00.IN,Life expectancy at birth (years),62.7587875522039,,,,,,,,unclassified
+Lower middle income,,2003,SP.DYN.LE00.IN,Life expectancy at birth (years),62.3568599660003,,,,,,,,unclassified
+Lower middle income,,2002,SP.DYN.LE00.IN,Life expectancy at birth (years),61.926798189265,,,,,,,,unclassified
+Lower middle income,,2001,SP.DYN.LE00.IN,Life expectancy at birth (years),61.4468342858288,,,,,,,,unclassified
+Lower middle income,,2000,SP.DYN.LE00.IN,Life expectancy at birth (years),61.067603976086,,,,,,,,unclassified
+Lower middle income,,1999,SP.DYN.LE00.IN,Life expectancy at birth (years),60.6210042154135,,,,,,,,unclassified
+Lower middle income,,1998,SP.DYN.LE00.IN,Life expectancy at birth (years),60.1913165918428,,,,,,,,unclassified
+Lower middle income,,1997,SP.DYN.LE00.IN,Life expectancy at birth (years),59.8466071901191,,,,,,,,unclassified
+Lower middle income,,1996,SP.DYN.LE00.IN,Life expectancy at birth (years),59.5011867536144,,,,,,,,unclassified
+Lower middle income,,1995,SP.DYN.LE00.IN,Life expectancy at birth (years),59.1844829554281,,,,,,,,unclassified
+Lower middle income,,1994,SP.DYN.LE00.IN,Life expectancy at birth (years),58.8539989914489,,,,,,,,unclassified
+Lower middle income,,1993,SP.DYN.LE00.IN,Life expectancy at birth (years),58.5419340241499,,,,,,,,unclassified
+Lower middle income,,1992,SP.DYN.LE00.IN,Life expectancy at birth (years),58.2600722016632,,,,,,,,unclassified
+Lower middle income,,1991,SP.DYN.LE00.IN,Life expectancy at birth (years),57.8272733418135,,,,,,,,unclassified
+Lower middle income,,1990,SP.DYN.LE00.IN,Life expectancy at birth (years),57.6860707154854,,,,,,,,unclassified
+Lower middle income,,1989,SP.DYN.LE00.IN,Life expectancy at birth (years),57.380728806273,,,,,,,,unclassified
+Lower middle income,,1988,SP.DYN.LE00.IN,Life expectancy at birth (years),57.0163536573204,,,,,,,,unclassified
+Lower middle income,,1987,SP.DYN.LE00.IN,Life expectancy at birth (years),56.6615053823708,,,,,,,,unclassified
+Lower middle income,,1986,SP.DYN.LE00.IN,Life expectancy at birth (years),56.2988639436645,,,,,,,,unclassified
+Lower middle income,,1985,SP.DYN.LE00.IN,Life expectancy at birth (years),55.8834267222389,,,,,,,,unclassified
+Lower middle income,,1984,SP.DYN.LE00.IN,Life expectancy at birth (years),55.4881599792977,,,,,,,,unclassified
+Lower middle income,,1983,SP.DYN.LE00.IN,Life expectancy at birth (years),55.0529623445565,,,,,,,,unclassified
+Lower middle income,,1982,SP.DYN.LE00.IN,Life expectancy at birth (years),54.5652845925198,,,,,,,,unclassified
+Lower middle income,,1981,SP.DYN.LE00.IN,Life expectancy at birth (years),54.0999419773902,,,,,,,,unclassified
+Lower middle income,,1980,SP.DYN.LE00.IN,Life expectancy at birth (years),53.575842214138,,,,,,,,unclassified
+Lower middle income,,1979,SP.DYN.LE00.IN,Life expectancy at birth (years),52.9962268919599,,,,,,,,unclassified
+Lower middle income,,1978,SP.DYN.LE00.IN,Life expectancy at birth (years),52.3361486673795,,,,,,,,unclassified
+Lower middle income,,1977,SP.DYN.LE00.IN,Life expectancy at birth (years),51.7943717133637,,,,,,,,unclassified
+Lower middle income,,1976,SP.DYN.LE00.IN,Life expectancy at birth (years),51.2203657494032,,,,,,,,unclassified
+Lower middle income,,1975,SP.DYN.LE00.IN,Life expectancy at birth (years),50.7247203555394,,,,,,,,unclassified
+Lower middle income,,1974,SP.DYN.LE00.IN,Life expectancy at birth (years),50.3646634182628,,,,,,,,unclassified
+Lower middle income,,1973,SP.DYN.LE00.IN,Life expectancy at birth (years),49.8711261565909,,,,,,,,unclassified
+Lower middle income,,1972,SP.DYN.LE00.IN,Life expectancy at birth (years),49.4534791071855,,,,,,,,unclassified
+Lower middle income,,1971,SP.DYN.LE00.IN,Life expectancy at birth (years),47.1972046064746,,,,,,,,unclassified
+Lower middle income,,1970,SP.DYN.LE00.IN,Life expectancy at birth (years),48.2641854957323,,,,,,,,unclassified
+Lower middle income,,1969,SP.DYN.LE00.IN,Life expectancy at birth (years),48.3489590433754,,,,,,,,unclassified
+Lower middle income,,1968,SP.DYN.LE00.IN,Life expectancy at birth (years),47.9770987895335,,,,,,,,unclassified
+Lower middle income,,1967,SP.DYN.LE00.IN,Life expectancy at birth (years),46.7234473032505,,,,,,,,unclassified
+Lower middle income,,1966,SP.DYN.LE00.IN,Life expectancy at birth (years),46.4010633296755,,,,,,,,unclassified
+Lower middle income,,1965,SP.DYN.LE00.IN,Life expectancy at birth (years),45.8876212373289,,,,,,,,unclassified
+Lower middle income,,1964,SP.DYN.LE00.IN,Life expectancy at birth (years),46.4285488342371,,,,,,,,unclassified
+Lower middle income,,1963,SP.DYN.LE00.IN,Life expectancy at birth (years),45.9828412386232,,,,,,,,unclassified
+Lower middle income,,1962,SP.DYN.LE00.IN,Life expectancy at birth (years),45.6152199438861,,,,,,,,unclassified
+Lower middle income,,1961,SP.DYN.LE00.IN,Life expectancy at birth (years),45.1333461043058,,,,,,,,unclassified
+Lower middle income,,1960,SP.DYN.LE00.IN,Life expectancy at birth (years),44.7486324417679,,,,,,,,unclassified
+Not classified,,2025,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2024,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2023,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2022,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2021,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2020,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2019,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2018,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2017,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2016,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2015,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2014,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2013,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2012,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2011,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2010,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2009,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2008,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2007,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2006,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2005,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2004,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2003,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2002,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2001,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,2000,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1999,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1998,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1997,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1996,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1995,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1994,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1993,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1992,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1991,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1990,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1989,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1988,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1987,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1986,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1985,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1984,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1983,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1982,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1981,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1980,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1979,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1978,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1977,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1976,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1975,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1974,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1973,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1972,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1971,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1970,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1969,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1968,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1967,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1966,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1965,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1964,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1963,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1962,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1961,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Not classified,,1960,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Upper middle income,,2025,SP.DYN.LE00.IN,Life expectancy at birth (years),,,,,,,,,unclassified
+Upper middle income,,2024,SP.DYN.LE00.IN,Life expectancy at birth (years),76.0451247995029,,,,,,,,unclassified
+Upper middle income,,2023,SP.DYN.LE00.IN,Life expectancy at birth (years),75.9179864449912,,,,,,,,unclassified
+Upper middle income,,2022,SP.DYN.LE00.IN,Life expectancy at birth (years),75.7285192648647,,,,,,,,unclassified
+Upper middle income,,2021,SP.DYN.LE00.IN,Life expectancy at birth (years),74.4180568484505,,,,,,,,unclassified
+Upper middle income,,2020,SP.DYN.LE00.IN,Life expectancy at birth (years),75.0593316548277,,,,,,,,unclassified
+Upper middle income,,2019,SP.DYN.LE00.IN,Life expectancy at birth (years),75.7442027654668,,,,,,,,unclassified
+Upper middle income,,2018,SP.DYN.LE00.IN,Life expectancy at birth (years),75.5511819443353,,,,,,,,unclassified
+Upper middle income,,2017,SP.DYN.LE00.IN,Life expectancy at birth (years),75.2402306964393,,,,,,,,unclassified
+Upper middle income,,2016,SP.DYN.LE00.IN,Life expectancy at birth (years),75.0906548982392,,,,,,,,unclassified
+Upper middle income,,2015,SP.DYN.LE00.IN,Life expectancy at birth (years),74.934843438781,,,,,,,,unclassified
+Upper middle income,,2014,SP.DYN.LE00.IN,Life expectancy at birth (years),74.6951643017581,,,,,,,,unclassified
+Upper middle income,,2013,SP.DYN.LE00.IN,Life expectancy at birth (years),74.4566962922526,,,,,,,,unclassified
+Upper middle income,,2012,SP.DYN.LE00.IN,Life expectancy at birth (years),74.2134955628204,,,,,,,,unclassified
+Upper middle income,,2011,SP.DYN.LE00.IN,Life expectancy at birth (years),73.908118420453,,,,,,,,unclassified
+Upper middle income,,2010,SP.DYN.LE00.IN,Life expectancy at birth (years),73.6577099377767,,,,,,,,unclassified
+Upper middle income,,2009,SP.DYN.LE00.IN,Life expectancy at birth (years),73.3132971210626,,,,,,,,unclassified
+Upper middle income,,2008,SP.DYN.LE00.IN,Life expectancy at birth (years),72.9550753875567,,,,,,,,unclassified
+Upper middle income,,2007,SP.DYN.LE00.IN,Life expectancy at birth (years),72.7823708143533,,,,,,,,unclassified
+Upper middle income,,2006,SP.DYN.LE00.IN,Life expectancy at birth (years),72.4525884801853,,,,,,,,unclassified
+Upper middle income,,2005,SP.DYN.LE00.IN,Life expectancy at birth (years),72.2010061107617,,,,,,,,unclassified
+Upper middle income,,2004,SP.DYN.LE00.IN,Life expectancy at birth (years),71.6980637522242,,,,,,,,unclassified
+Upper middle income,,2003,SP.DYN.LE00.IN,Life expectancy at birth (years),71.5890770162384,,,,,,,,unclassified
+Upper middle income,,2002,SP.DYN.LE00.IN,Life expectancy at birth (years),71.3497029374728,,,,,,,,unclassified
+Upper middle income,,2001,SP.DYN.LE00.IN,Life expectancy at birth (years),71.0574540062592,,,,,,,,unclassified
+Upper middle income,,2000,SP.DYN.LE00.IN,Life expectancy at birth (years),70.7453581446278,,,,,,,,unclassified
+Upper middle income,,1999,SP.DYN.LE00.IN,Life expectancy at birth (years),70.4151393873342,,,,,,,,unclassified
+Upper middle income,,1998,SP.DYN.LE00.IN,Life expectancy at birth (years),70.1625135545756,,,,,,,,unclassified
+Upper middle income,,1997,SP.DYN.LE00.IN,Life expectancy at birth (years),69.8455108060847,,,,,,,,unclassified
+Upper middle income,,1996,SP.DYN.LE00.IN,Life expectancy at birth (years),69.4954549282103,,,,,,,,unclassified
+Upper middle income,,1995,SP.DYN.LE00.IN,Life expectancy at birth (years),69.1225163673167,,,,,,,,unclassified
+Upper middle income,,1994,SP.DYN.LE00.IN,Life expectancy at birth (years),68.7375283128079,,,,,,,,unclassified
+Upper middle income,,1993,SP.DYN.LE00.IN,Life expectancy at birth (years),68.4463235827412,,,,,,,,unclassified
+Upper middle income,,1992,SP.DYN.LE00.IN,Life expectancy at birth (years),68.0899256799998,,,,,,,,unclassified
+Upper middle income,,1991,SP.DYN.LE00.IN,Life expectancy at birth (years),67.7559766489313,,,,,,,,unclassified
+Upper middle income,,1990,SP.DYN.LE00.IN,Life expectancy at birth (years),67.3426463450044,,,,,,,,unclassified
+Upper middle income,,1989,SP.DYN.LE00.IN,Life expectancy at birth (years),67.1431724830696,,,,,,,,unclassified
+Upper middle income,,1988,SP.DYN.LE00.IN,Life expectancy at birth (years),66.7675283622194,,,,,,,,unclassified
+Upper middle income,,1987,SP.DYN.LE00.IN,Life expectancy at birth (years),66.4866878892291,,,,,,,,unclassified
+Upper middle income,,1986,SP.DYN.LE00.IN,Life expectancy at birth (years),66.1178341066319,,,,,,,,unclassified
+Upper middle income,,1985,SP.DYN.LE00.IN,Life expectancy at birth (years),65.7013515947685,,,,,,,,unclassified
+Upper middle income,,1984,SP.DYN.LE00.IN,Life expectancy at birth (years),65.3182250219422,,,,,,,,unclassified
+Upper middle income,,1983,SP.DYN.LE00.IN,Life expectancy at birth (years),64.861693900818,,,,,,,,unclassified
+Upper middle income,,1982,SP.DYN.LE00.IN,Life expectancy at birth (years),64.3685554164945,,,,,,,,unclassified
+Upper middle income,,1981,SP.DYN.LE00.IN,Life expectancy at birth (years),63.9150100521325,,,,,,,,unclassified
+Upper middle income,,1980,SP.DYN.LE00.IN,Life expectancy at birth (years),63.5071152038239,,,,,,,,unclassified
+Upper middle income,,1979,SP.DYN.LE00.IN,Life expectancy at birth (years),63.0867532700353,,,,,,,,unclassified
+Upper middle income,,1978,SP.DYN.LE00.IN,Life expectancy at birth (years),62.5440781977319,,,,,,,,unclassified
+Upper middle income,,1977,SP.DYN.LE00.IN,Life expectancy at birth (years),62.0374984622355,,,,,,,,unclassified
+Upper middle income,,1976,SP.DYN.LE00.IN,Life expectancy at birth (years),61.1334995636086,,,,,,,,unclassified
+Upper middle income,,1975,SP.DYN.LE00.IN,Life expectancy at birth (years),60.7772775171441,,,,,,,,unclassified
+Upper middle income,,1974,SP.DYN.LE00.IN,Life expectancy at birth (years),60.0176626729963,,,,,,,,unclassified
+Upper middle income,,1973,SP.DYN.LE00.IN,Life expectancy at birth (years),59.478958288086,,,,,,,,unclassified
+Upper middle income,,1972,SP.DYN.LE00.IN,Life expectancy at birth (years),58.7120881121964,,,,,,,,unclassified
+Upper middle income,,1971,SP.DYN.LE00.IN,Life expectancy at birth (years),58.1706609833559,,,,,,,,unclassified
+Upper middle income,,1970,SP.DYN.LE00.IN,Life expectancy at birth (years),57.4112503742443,,,,,,,,unclassified
+Upper middle income,,1969,SP.DYN.LE00.IN,Life expectancy at birth (years),56.8580866981506,,,,,,,,unclassified
+Upper middle income,,1968,SP.DYN.LE00.IN,Life expectancy at birth (years),56.2118607450082,,,,,,,,unclassified
+Upper middle income,,1967,SP.DYN.LE00.IN,Life expectancy at birth (years),55.7709329456989,,,,,,,,unclassified
+Upper middle income,,1966,SP.DYN.LE00.IN,Life expectancy at birth (years),55.0361698070567,,,,,,,,unclassified
+Upper middle income,,1965,SP.DYN.LE00.IN,Life expectancy at birth (years),54.1176271308463,,,,,,,,unclassified
+Upper middle income,,1964,SP.DYN.LE00.IN,Life expectancy at birth (years),54.1428057847693,,,,,,,,unclassified
+Upper middle income,,1963,SP.DYN.LE00.IN,Life expectancy at birth (years),53.573247409763,,,,,,,,unclassified
+Upper middle income,,1962,SP.DYN.LE00.IN,Life expectancy at birth (years),52.9839111842475,,,,,,,,unclassified
+Upper middle income,,1961,SP.DYN.LE00.IN,Life expectancy at birth (years),46.9878441760176,,,,,,,,unclassified
+Upper middle income,,1960,SP.DYN.LE00.IN,Life expectancy at birth (years),42.9404018819516,,,,,,,,unclassified

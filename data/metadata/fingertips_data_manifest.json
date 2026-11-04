@@ -1,0 +1,39 @@
+{
+    "source": "OHID Fingertips",
+    "retrieved_at": "2026-11-04T14:40:52.028802+00:00",
+    "requested_indicators": [
+        247,
+        91891,
+        92949,
+        93026,
+        91884,
+        93027
+    ],
+    "successful_indicators": [
+        247
+    ],
+    "failed_indicators": [
+        {
+            "indicator_id": 91891,
+            "error": "Error tokenizing data. C error: Expected 1 fields in line 14, saw 2\n"
+        },
+        {
+            "indicator_id": 92949,
+            "error": "Error tokenizing data. C error: Expected 1 fields in line 14, saw 2\n"
+        },
+        {
+            "indicator_id": 93026,
+            "error": "Error tokenizing data. C error: Expected 1 fields in line 14, saw 2\n"
+        },
+        {
+            "indicator_id": 91884,
+            "error": "Error tokenizing data. C error: Expected 1 fields in line 14, saw 2\n"
+        },
+        {
+            "indicator_id": 93027,
+            "error": "Error tokenizing data. C error: Expected 1 fields in line 14, saw 2\n"
+        }
+    ],
+    "total_rows": 125084,
+    "combined_file": "data\\raw\\fingertips_dementia_data.csv"
+}

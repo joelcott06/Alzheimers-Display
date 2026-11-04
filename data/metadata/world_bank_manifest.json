@@ -1,0 +1,25 @@
+{
+    "source": "World Bank",
+    "api": "https://api.worldbank.org/v2",
+    "downloaded_at": "2026-11-04T15:10:36.922145+00:00",
+    "indicators": {
+        "SP.POP.TOTL": {
+            "name": "Total population",
+            "records": 17556,
+            "file": "data\\raw\\world_bank_sp_pop_totl.csv",
+            "status": "downloaded"
+        },
+        "SP.POP.65UP.TO.ZS": {
+            "name": "Population aged 65 and above (%)",
+            "records": 17556,
+            "file": "data\\raw\\world_bank_sp_pop_65up_to_zs.csv",
+            "status": "downloaded"
+        },
+        "SP.DYN.LE00.IN": {
+            "name": "Life expectancy at birth (years)",
+            "records": 17556,
+            "file": "data\\raw\\world_bank_sp_dyn_le00_in.csv",
+            "status": "downloaded"
+        }
+    }
+}

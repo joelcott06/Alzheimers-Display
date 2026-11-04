@@ -1,0 +1,297 @@
+﻿country_code,official_name,region_code,region_name,income_level,lending_type,is_aggregate
+ABW,Aruba,LCN,Latin America & Caribbean ,High income,Not classified,False
+AFE,Africa Eastern and Southern,NA,Aggregates,Aggregates,Aggregates,True
+AFG,Afghanistan,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Low income,IDA,False
+AFR,Africa,NA,Aggregates,Aggregates,Aggregates,True
+AFW,Africa Western and Central,NA,Aggregates,Aggregates,Aggregates,True
+AGO,Angola,SSF,Sub-Saharan Africa ,Lower middle income,IBRD,False
+ALB,Albania,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+AND,Andorra,ECS,Europe & Central Asia,High income,Not classified,False
+ARB,Arab World,NA,Aggregates,Aggregates,Aggregates,True
+ARE,United Arab Emirates,MEA,"Middle East, North Africa, Afghanistan & Pakistan",High income,Not classified,False
+ARG,Argentina,LCN,Latin America & Caribbean ,Upper middle income,IBRD,False
+ARM,Armenia,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+ASM,American Samoa,EAS,East Asia & Pacific,High income,Not classified,False
+ATG,Antigua and Barbuda,LCN,Latin America & Caribbean ,High income,IBRD,False
+AUS,Australia,EAS,East Asia & Pacific,High income,Not classified,False
+AUT,Austria,ECS,Europe & Central Asia,High income,Not classified,False
+AZE,Azerbaijan,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+BDI,Burundi,SSF,Sub-Saharan Africa ,Low income,IDA,False
+BEA,East Asia & Pacific (IBRD-only countries),NA,Aggregates,Aggregates,Aggregates,True
+BEC,Europe & Central Asia (IBRD-only countries),NA,Aggregates,Aggregates,Aggregates,True
+BEL,Belgium,ECS,Europe & Central Asia,High income,Not classified,False
+BEN,Benin,SSF,Sub-Saharan Africa ,Lower middle income,IDA,False
+BFA,Burkina Faso,SSF,Sub-Saharan Africa ,Low income,IDA,False
+BGD,Bangladesh,SAS,South Asia,Lower middle income,IDA,False
+BGR,Bulgaria,ECS,Europe & Central Asia,High income,IBRD,False
+BHI,IBRD countries classified as high income,NA,Aggregates,Aggregates,Aggregates,True
+BHR,Bahrain,MEA,"Middle East, North Africa, Afghanistan & Pakistan",High income,Not classified,False
+BHS,"Bahamas, The",LCN,Latin America & Caribbean ,High income,Not classified,False
+BIH,Bosnia and Herzegovina,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+BLA,Latin America & the Caribbean (IBRD-only countries),NA,Aggregates,Aggregates,Aggregates,True
+BLR,Belarus,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+BLZ,Belize,LCN,Latin America & Caribbean ,Upper middle income,Blend,False
+BMN,"Middle East, North Africa, Afghanistan & Pakistan (IBRD only)",NA,Aggregates,Aggregates,Aggregates,True
+BMU,Bermuda,NAC,North America,High income,Not classified,False
+BOL,Bolivia,LCN,Latin America & Caribbean ,Lower middle income,IBRD,False
+BRA,Brazil,LCN,Latin America & Caribbean ,Upper middle income,IBRD,False
+BRB,Barbados,LCN,Latin America & Caribbean ,High income,IBRD,False
+BRN,Brunei Darussalam,EAS,East Asia & Pacific,High income,Not classified,False
+BSS,Sub-Saharan Africa (IBRD-only countries),NA,Aggregates,Aggregates,Aggregates,True
+BTN,Bhutan,SAS,South Asia,Lower middle income,IDA,False
+BWA,Botswana,SSF,Sub-Saharan Africa ,Upper middle income,IBRD,False
+CAA,Sub-Saharan Africa (IFC classification),NA,Aggregates,Aggregates,Aggregates,True
+CAF,Central African Republic,SSF,Sub-Saharan Africa ,Low income,IDA,False
+CAN,Canada,NAC,North America,High income,Not classified,False
+CEA,East Asia and the Pacific (IFC classification),NA,Aggregates,Aggregates,Aggregates,True
+CEB,Central Europe and the Baltics,NA,Aggregates,Aggregates,Aggregates,True
+CEU,Europe and Central Asia (IFC classification),NA,Aggregates,Aggregates,Aggregates,True
+CHE,Switzerland,ECS,Europe & Central Asia,High income,Not classified,False
+CHI,Channel Islands,ECS,Europe & Central Asia,High income,Not classified,False
+CHL,Chile,LCN,Latin America & Caribbean ,High income,IBRD,False
+CHN,China,EAS,East Asia & Pacific,Upper middle income,IBRD,False
+CIV,Cote d'Ivoire,SSF,Sub-Saharan Africa ,Lower middle income,Blend,False
+CLA,Latin America and the Caribbean (IFC classification),NA,Aggregates,Aggregates,Aggregates,True
+CME,Middle East and North Africa (IFC classification),NA,Aggregates,Aggregates,Aggregates,True
+CMR,Cameroon,SSF,Sub-Saharan Africa ,Lower middle income,Blend,False
+COD,"Congo, Dem. Rep.",SSF,Sub-Saharan Africa ,Low income,IDA,False
+COG,"Congo, Rep.",SSF,Sub-Saharan Africa ,Lower middle income,Blend,False
+COL,Colombia,LCN,Latin America & Caribbean ,Upper middle income,IBRD,False
+COM,Comoros,SSF,Sub-Saharan Africa ,Lower middle income,IDA,False
+CPV,Cabo Verde,SSF,Sub-Saharan Africa ,Upper middle income,Blend,False
+CRI,Costa Rica,LCN,Latin America & Caribbean ,High income,IBRD,False
+CSA,South Asia (IFC classification),NA,Aggregates,Aggregates,Aggregates,True
+CSS,Caribbean small states,NA,Aggregates,Aggregates,Aggregates,True
+CUB,Cuba,LCN,Latin America & Caribbean ,Upper middle income,Not classified,False
+CUW,Curacao,LCN,Latin America & Caribbean ,High income,Not classified,False
+CYM,Cayman Islands,LCN,Latin America & Caribbean ,High income,Not classified,False
+CYP,Cyprus,ECS,Europe & Central Asia,High income,Not classified,False
+CZE,Czechia,ECS,Europe & Central Asia,High income,Not classified,False
+DEA,East Asia & Pacific (IDA-eligible countries),NA,Aggregates,Aggregates,Aggregates,True
+DEC,Europe & Central Asia (IDA-eligible countries),NA,Aggregates,Aggregates,Aggregates,True
+DEU,Germany,ECS,Europe & Central Asia,High income,Not classified,False
+DJI,Djibouti,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,IDA,False
+DLA,Latin America & the Caribbean (IDA-eligible countries),NA,Aggregates,Aggregates,Aggregates,True
+DMA,Dominica,LCN,Latin America & Caribbean ,Upper middle income,Blend,False
+DMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA total)",NA,Aggregates,Aggregates,Aggregates,True
+DNK,Denmark,ECS,Europe & Central Asia,High income,Not classified,False
+DNS,IDA countries in Sub-Saharan Africa not classified as fragile situations ,NA,Aggregates,Aggregates,Aggregates,True
+DOM,Dominican Republic,LCN,Latin America & Caribbean ,Upper middle income,IBRD,False
+DSA,South Asia (IDA-eligible countries),NA,Aggregates,Aggregates,Aggregates,True
+DSF,IDA countries in Sub-Saharan Africa classified as fragile situations ,NA,Aggregates,Aggregates,Aggregates,True
+DSS,Sub-Saharan Africa (IDA-eligible countries),NA,Aggregates,Aggregates,Aggregates,True
+DZA,Algeria,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,IBRD,False
+EAP,East Asia & Pacific (excluding high income),NA,Aggregates,Aggregates,Aggregates,True
+EAR,Early-demographic dividend,NA,Aggregates,Aggregates,Aggregates,True
+EAS,East Asia & Pacific,NA,Aggregates,Aggregates,Aggregates,True
+ECA,Europe & Central Asia (excluding high income),NA,Aggregates,Aggregates,Aggregates,True
+ECS,Europe & Central Asia,NA,Aggregates,Aggregates,Aggregates,True
+ECU,Ecuador,LCN,Latin America & Caribbean ,Upper middle income,IBRD,False
+EGY,"Egypt, Arab Rep.",MEA,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,IBRD,False
+EMU,Euro area,NA,Aggregates,Aggregates,Aggregates,True
+ERI,Eritrea,SSF,Sub-Saharan Africa ,Low income,IDA,False
+ESP,Spain,ECS,Europe & Central Asia,High income,Not classified,False
+EST,Estonia,ECS,Europe & Central Asia,High income,Not classified,False
+ETH,Ethiopia,SSF,Sub-Saharan Africa ,Low income,IDA,False
+EUU,European Union,NA,Aggregates,Aggregates,Aggregates,True
+FCV,"Fragility, Conflict, and Violence (FCV) situations",NA,Aggregates,Aggregates,Aggregates,True
+FIN,Finland,ECS,Europe & Central Asia,High income,Not classified,False
+FJI,Fiji,EAS,East Asia & Pacific,Upper middle income,Blend,False
+FRA,France,ECS,Europe & Central Asia,High income,Not classified,False
+FRO,Faroe Islands,ECS,Europe & Central Asia,High income,Not classified,False
+FSM,"Micronesia, Fed. Sts.",EAS,East Asia & Pacific,Upper middle income,IDA,False
+FXS,"IDA countries classified as fragile situations, excluding Sub-Saharan Africa",NA,Aggregates,Aggregates,Aggregates,True
+GAB,Gabon,SSF,Sub-Saharan Africa ,Upper middle income,IBRD,False
+GBR,United Kingdom,ECS,Europe & Central Asia,High income,Not classified,False
+GEO,Georgia,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+GHA,Ghana,SSF,Sub-Saharan Africa ,Lower middle income,IDA,False
+GIB,Gibraltar,ECS,Europe & Central Asia,High income,Not classified,False
+GIN,Guinea,SSF,Sub-Saharan Africa ,Lower middle income,IDA,False
+GMB,"Gambia, The",SSF,Sub-Saharan Africa ,Low income,IDA,False
+GNB,Guinea-Bissau,SSF,Sub-Saharan Africa ,Low income,IDA,False
+GNQ,Equatorial Guinea,SSF,Sub-Saharan Africa ,Upper middle income,IBRD,False
+GRC,Greece,ECS,Europe & Central Asia,High income,Not classified,False
+GRD,Grenada,LCN,Latin America & Caribbean ,Upper middle income,Blend,False
+GRL,Greenland,ECS,Europe & Central Asia,High income,Not classified,False
+GTM,Guatemala,LCN,Latin America & Caribbean ,Upper middle income,IBRD,False
+GUM,Guam,EAS,East Asia & Pacific,High income,Not classified,False
+GUY,Guyana,LCN,Latin America & Caribbean ,High income,IDA,False
+HIC,High income,NA,Aggregates,Aggregates,Aggregates,True
+HKG,"Hong Kong SAR, China",EAS,East Asia & Pacific,High income,Not classified,False
+HND,Honduras,LCN,Latin America & Caribbean ,Lower middle income,IDA,False
+HPC,Heavily indebted poor countries (HIPC),NA,Aggregates,Aggregates,Aggregates,True
+HRV,Croatia,ECS,Europe & Central Asia,High income,IBRD,False
+HTI,Haiti,LCN,Latin America & Caribbean ,Lower middle income,IDA,False
+HUN,Hungary,ECS,Europe & Central Asia,High income,Not classified,False
+IBB,"IBRD, including blend",NA,Aggregates,Aggregates,Aggregates,True
+IBD,IBRD only,NA,Aggregates,Aggregates,Aggregates,True
+IBT,IDA & IBRD total,NA,Aggregates,Aggregates,Aggregates,True
+IDA,IDA total,NA,Aggregates,Aggregates,Aggregates,True
+IDB,IDA blend,NA,Aggregates,Aggregates,Aggregates,True
+IDN,Indonesia,EAS,East Asia & Pacific,Upper middle income,IBRD,False
+IDX,IDA only,NA,Aggregates,Aggregates,Aggregates,True
+IMN,Isle of Man,ECS,Europe & Central Asia,High income,Not classified,False
+IND,India,SAS,South Asia,Lower middle income,IBRD,False
+INX,Not classified,NA,Aggregates,Aggregates,Aggregates,True
+IRL,Ireland,ECS,Europe & Central Asia,High income,Not classified,False
+IRN,"Iran, Islamic Rep.",MEA,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,IBRD,False
+IRQ,Iraq,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,IBRD,False
+ISL,Iceland,ECS,Europe & Central Asia,High income,Not classified,False
+ISR,Israel,MEA,"Middle East, North Africa, Afghanistan & Pakistan",High income,Not classified,False
+ITA,Italy,ECS,Europe & Central Asia,High income,Not classified,False
+JAM,Jamaica,LCN,Latin America & Caribbean ,Upper middle income,IBRD,False
+JOR,Jordan,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,IBRD,False
+JPN,Japan,EAS,East Asia & Pacific,High income,Not classified,False
+KAZ,Kazakhstan,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+KEN,Kenya,SSF,Sub-Saharan Africa ,Lower middle income,Blend,False
+KGZ,Kyrgyz Republic,ECS,Europe & Central Asia,Lower middle income,IDA,False
+KHM,Cambodia,EAS,East Asia & Pacific,Lower middle income,IDA,False
+KIR,Kiribati,EAS,East Asia & Pacific,Lower middle income,IDA,False
+KNA,St. Kitts and Nevis,LCN,Latin America & Caribbean ,High income,IBRD,False
+KOR,"Korea, Rep.",EAS,East Asia & Pacific,High income,Not classified,False
+KWT,Kuwait,MEA,"Middle East, North Africa, Afghanistan & Pakistan",High income,Not classified,False
+LAC,Latin America & Caribbean (excluding high income),NA,Aggregates,Aggregates,Aggregates,True
+LAO,Lao PDR,EAS,East Asia & Pacific,Lower middle income,IDA,False
+LBN,Lebanon,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,IBRD,False
+LBR,Liberia,SSF,Sub-Saharan Africa ,Low income,IDA,False
+LBY,Libya,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,IBRD,False
+LCA,St. Lucia,LCN,Latin America & Caribbean ,Upper middle income,Blend,False
+LCN,Latin America & Caribbean ,NA,Aggregates,Aggregates,Aggregates,True
+LDC,Least developed countries: UN classification,NA,Aggregates,Aggregates,Aggregates,True
+LIC,Low income,NA,Aggregates,Aggregates,Aggregates,True
+LIE,Liechtenstein,ECS,Europe & Central Asia,High income,Not classified,False
+LKA,Sri Lanka,SAS,South Asia,Upper middle income,IDA,False
+LMC,Lower middle income,NA,Aggregates,Aggregates,Aggregates,True
+LMY,Low & middle income,NA,Aggregates,Aggregates,Aggregates,True
+LSO,Lesotho,SSF,Sub-Saharan Africa ,Lower middle income,IDA,False
+LTE,Late-demographic dividend,NA,Aggregates,Aggregates,Aggregates,True
+LTU,Lithuania,ECS,Europe & Central Asia,High income,Not classified,False
+LUX,Luxembourg,ECS,Europe & Central Asia,High income,Not classified,False
+LVA,Latvia,ECS,Europe & Central Asia,High income,Not classified,False
+MAC,"Macao SAR, China",EAS,East Asia & Pacific,High income,Not classified,False
+MAF,St. Martin (French part),LCN,Latin America & Caribbean ,High income,Not classified,False
+MAR,Morocco,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,IBRD,False
+MCO,Monaco,ECS,Europe & Central Asia,High income,Not classified,False
+MDA,Moldova,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+MDE,Middle East (developing only),NA,Aggregates,Aggregates,Aggregates,True
+MDG,Madagascar,SSF,Sub-Saharan Africa ,Low income,IDA,False
+MDV,Maldives,SAS,South Asia,Upper middle income,IDA,False
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",NA,Aggregates,Aggregates,Aggregates,True
+MEX,Mexico,LCN,Latin America & Caribbean ,Upper middle income,IBRD,False
+MHL,Marshall Islands,EAS,East Asia & Pacific,Upper middle income,IDA,False
+MIC,Middle income,NA,Aggregates,Aggregates,Aggregates,True
+MKD,North Macedonia,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+MLI,Mali,SSF,Sub-Saharan Africa ,Low income,IDA,False
+MLT,Malta,MEA,"Middle East, North Africa, Afghanistan & Pakistan",High income,Not classified,False
+MMR,Myanmar,EAS,East Asia & Pacific,Lower middle income,IDA,False
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",NA,Aggregates,Aggregates,Aggregates,True
+MNE,Montenegro,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+MNG,Mongolia,EAS,East Asia & Pacific,Upper middle income,IBRD,False
+MNP,Northern Mariana Islands,EAS,East Asia & Pacific,High income,Not classified,False
+MOZ,Mozambique,SSF,Sub-Saharan Africa ,Low income,IDA,False
+MRT,Mauritania,SSF,Sub-Saharan Africa ,Lower middle income,IDA,False
+MUS,Mauritius,SSF,Sub-Saharan Africa ,Upper middle income,IBRD,False
+MWI,Malawi,SSF,Sub-Saharan Africa ,Low income,IDA,False
+MYS,Malaysia,EAS,East Asia & Pacific,Upper middle income,IBRD,False
+NAC,North America,NA,Aggregates,Aggregates,Aggregates,True
+NAF,North Africa,NA,Aggregates,Aggregates,Aggregates,True
+NAM,Namibia,SSF,Sub-Saharan Africa ,Lower middle income,IBRD,False
+NCL,New Caledonia,EAS,East Asia & Pacific,High income,Not classified,False
+NER,Niger,SSF,Sub-Saharan Africa ,Low income,IDA,False
+NGA,Nigeria,SSF,Sub-Saharan Africa ,Lower middle income,Blend,False
+NIC,Nicaragua,LCN,Latin America & Caribbean ,Lower middle income,IDA,False
+NLD,Netherlands,ECS,Europe & Central Asia,High income,Not classified,False
+NOR,Norway,ECS,Europe & Central Asia,High income,Not classified,False
+NPL,Nepal,SAS,South Asia,Lower middle income,IDA,False
+NRS,Non-resource rich Sub-Saharan Africa countries,NA,Aggregates,Aggregates,Aggregates,True
+NRU,Naoero,EAS,East Asia & Pacific,High income,IBRD,False
+NXS,"IDA countries not classified as fragile situations, excluding Sub-Saharan Africa",NA,Aggregates,Aggregates,Aggregates,True
+NZL,New Zealand,EAS,East Asia & Pacific,High income,Not classified,False
+OED,OECD members,NA,Aggregates,Aggregates,Aggregates,True
+OMN,Oman,MEA,"Middle East, North Africa, Afghanistan & Pakistan",High income,Not classified,False
+OSS,Other small states,NA,Aggregates,Aggregates,Aggregates,True
+PAK,Pakistan,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,Blend,False
+PAN,Panama,LCN,Latin America & Caribbean ,High income,IBRD,False
+PER,Peru,LCN,Latin America & Caribbean ,Upper middle income,IBRD,False
+PHL,Philippines,EAS,East Asia & Pacific,Upper middle income,IBRD,False
+PLW,Palau,EAS,East Asia & Pacific,High income,IBRD,False
+PNG,Papua New Guinea,EAS,East Asia & Pacific,Lower middle income,Blend,False
+POL,Poland,ECS,Europe & Central Asia,High income,IBRD,False
+PRE,Pre-demographic dividend,NA,Aggregates,Aggregates,Aggregates,True
+PRI,Puerto Rico (US),LCN,Latin America & Caribbean ,High income,Not classified,False
+PRK,"Korea, Dem. People's Rep.",EAS,East Asia & Pacific,Low income,Not classified,False
+PRT,Portugal,ECS,Europe & Central Asia,High income,Not classified,False
+PRY,Paraguay,LCN,Latin America & Caribbean ,Upper middle income,IBRD,False
+PSE,West Bank and Gaza,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,Not classified,False
+PSS,Pacific island small states,NA,Aggregates,Aggregates,Aggregates,True
+PST,Post-demographic dividend,NA,Aggregates,Aggregates,Aggregates,True
+PYF,French Polynesia,EAS,East Asia & Pacific,High income,Not classified,False
+QAT,Qatar,MEA,"Middle East, North Africa, Afghanistan & Pakistan",High income,Not classified,False
+ROU,Romania,ECS,Europe & Central Asia,High income,IBRD,False
+RRS,Resource rich Sub-Saharan Africa countries,NA,Aggregates,Aggregates,Aggregates,True
+RUS,Russian Federation,ECS,Europe & Central Asia,High income,IBRD,False
+RWA,Rwanda,SSF,Sub-Saharan Africa ,Low income,IDA,False
+SAS,South Asia,NA,Aggregates,Aggregates,Aggregates,True
+SAU,Saudi Arabia,MEA,"Middle East, North Africa, Afghanistan & Pakistan",High income,Not classified,False
+SDN,Sudan,SSF,Sub-Saharan Africa ,Low income,IDA,False
+SEN,Senegal,SSF,Sub-Saharan Africa ,Lower middle income,IDA,False
+SGP,Singapore,EAS,East Asia & Pacific,High income,Not classified,False
+SLB,Solomon Islands,EAS,East Asia & Pacific,Lower middle income,IDA,False
+SLE,Sierra Leone,SSF,Sub-Saharan Africa ,Low income,IDA,False
+SLV,El Salvador,LCN,Latin America & Caribbean ,Upper middle income,IBRD,False
+SMR,San Marino,ECS,Europe & Central Asia,High income,Not classified,False
+SOM,"Somalia, Fed. Rep.",SSF,Sub-Saharan Africa ,Low income,IDA,False
+SRB,Serbia,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+SSA,Sub-Saharan Africa (excluding high income),NA,Aggregates,Aggregates,Aggregates,True
+SSD,South Sudan,SSF,Sub-Saharan Africa ,Low income,IDA,False
+SSF,Sub-Saharan Africa ,NA,Aggregates,Aggregates,Aggregates,True
+SST,Small states,NA,Aggregates,Aggregates,Aggregates,True
+STP,Sao Tome and Principe,SSF,Sub-Saharan Africa ,Lower middle income,IDA,False
+SUR,Suriname,LCN,Latin America & Caribbean ,Upper middle income,Blend,False
+SVK,Slovak Republic,ECS,Europe & Central Asia,High income,Not classified,False
+SVN,Slovenia,ECS,Europe & Central Asia,High income,Not classified,False
+SWE,Sweden,ECS,Europe & Central Asia,High income,Not classified,False
+SWZ,Eswatini,SSF,Sub-Saharan Africa ,Lower middle income,Blend,False
+SXM,Sint Maarten (Dutch part),LCN,Latin America & Caribbean ,High income,Not classified,False
+SXZ,Sub-Saharan Africa excluding South Africa,NA,Aggregates,Aggregates,Aggregates,True
+SYC,Seychelles,SSF,Sub-Saharan Africa ,High income,IBRD,False
+SYR,Syrian Arab Republic,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Low income,IDA,False
+TCA,Turks and Caicos Islands,LCN,Latin America & Caribbean ,High income,Not classified,False
+TCD,Chad,SSF,Sub-Saharan Africa ,Low income,IDA,False
+TEA,East Asia & Pacific (IDA & IBRD countries),NA,Aggregates,Aggregates,Aggregates,True
+TEC,Europe & Central Asia (IDA & IBRD countries),NA,Aggregates,Aggregates,Aggregates,True
+TGO,Togo,SSF,Sub-Saharan Africa ,Lower middle income,IDA,False
+THA,Thailand,EAS,East Asia & Pacific,Upper middle income,IBRD,False
+TJK,Tajikistan,ECS,Europe & Central Asia,Lower middle income,IDA,False
+TKM,Turkmenistan,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+TLA,Latin America & the Caribbean (IDA & IBRD countries),NA,Aggregates,Aggregates,Aggregates,True
+TLS,Timor-Leste,EAS,East Asia & Pacific,Lower middle income,Blend,False
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",NA,Aggregates,Aggregates,Aggregates,True
+TON,Tonga,EAS,East Asia & Pacific,Upper middle income,IDA,False
+TSA,South Asia (IDA & IBRD),NA,Aggregates,Aggregates,Aggregates,True
+TSS,Sub-Saharan Africa (IDA & IBRD countries),NA,Aggregates,Aggregates,Aggregates,True
+TTO,Trinidad and Tobago,LCN,Latin America & Caribbean ,High income,IBRD,False
+TUN,Tunisia,MEA,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,IBRD,False
+TUR,Turkiye,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+TUV,Tuvalu,EAS,East Asia & Pacific,Upper middle income,IDA,False
+TZA,Tanzania,SSF,Sub-Saharan Africa ,Lower middle income,IDA,False
+UGA,Uganda,SSF,Sub-Saharan Africa ,Low income,IDA,False
+UKR,Ukraine,ECS,Europe & Central Asia,Upper middle income,IBRD,False
+UMC,Upper middle income,NA,Aggregates,Aggregates,Aggregates,True
+URY,Uruguay,LCN,Latin America & Caribbean ,High income,IBRD,False
+USA,United States,NAC,North America,High income,Not classified,False
+UZB,Uzbekistan,ECS,Europe & Central Asia,Lower middle income,Blend,False
+VCT,St. Vincent and the Grenadines,LCN,Latin America & Caribbean ,Upper middle income,Blend,False
+VEN,"Venezuela, RB",LCN,Latin America & Caribbean ,Lower middle income,IBRD,False
+VGB,British Virgin Islands,LCN,Latin America & Caribbean ,High income,Not classified,False
+VIR,Virgin Islands (U.S.),LCN,Latin America & Caribbean ,High income,Not classified,False
+VNM,Viet Nam,EAS,East Asia & Pacific,Upper middle income,IBRD,False
+VUT,Vanuatu,EAS,East Asia & Pacific,Lower middle income,IDA,False
+WLD,World,NA,Aggregates,Aggregates,Aggregates,True
+WSM,Samoa,EAS,East Asia & Pacific,Upper middle income,IDA,False
+XKX,Kosovo,ECS,Europe & Central Asia,Upper middle income,IDA,False
+XZN,Sub-Saharan Africa excluding South Africa and Nigeria,NA,Aggregates,Aggregates,Aggregates,True
+YEM,"Yemen, Rep.",MEA,"Middle East, North Africa, Afghanistan & Pakistan",Low income,IDA,False
+ZAF,South Africa,SSF,Sub-Saharan Africa ,Upper middle income,IBRD,False
+ZMB,Zambia,SSF,Sub-Saharan Africa ,Lower middle income,IDA,False
+ZWE,Zimbabwe,SSF,Sub-Saharan Africa ,Lower middle income,Blend,False
