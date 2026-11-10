@@ -9,9 +9,9 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 
-# --------------------------------------------------
+ 
 # PROJECT PATHS
-# --------------------------------------------------
+ 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -24,9 +24,9 @@ DATABASE_FILE = (
 )
 
 
-# --------------------------------------------------
+ 
 # DATABASE TABLES
-# --------------------------------------------------
+ 
 
 DATASET_TABLES = {
     "fingertips_dementia": "Fingertips dementia",
@@ -37,9 +37,9 @@ DATASET_TABLES = {
 }
 
 
-# --------------------------------------------------
+ 
 # FASTAPI APPLICATION
-# --------------------------------------------------
+ 
 
 app = FastAPI(
     title="Alzheimer's Research Platform",
@@ -51,9 +51,9 @@ app = FastAPI(
 )
 
 
-# --------------------------------------------------
+ 
 # CORS
-# --------------------------------------------------
+ 
 
 app.add_middleware(
     CORSMiddleware,
@@ -67,9 +67,9 @@ app.add_middleware(
 )
 
 
-# --------------------------------------------------
+ 
 # FRONTEND FILES
-# --------------------------------------------------
+ 
 
 for route, directory_name in [
     ("/css", "css"),
@@ -100,9 +100,9 @@ def home():
     )
 
 
-# --------------------------------------------------
+ 
 # DATABASE CONNECTION
-# --------------------------------------------------
+ 
 
 def get_database():
     if not DATABASE_FILE.exists():
@@ -124,9 +124,9 @@ def get_database():
         )
 
 
-# --------------------------------------------------
+ 
 # HEALTH CHECK
-# --------------------------------------------------
+ 
 
 @app.get("/api/health")
 def health_check():
@@ -136,9 +136,9 @@ def health_check():
     }
 
 
-# --------------------------------------------------
+ 
 # DATABASE STATUS
-# --------------------------------------------------
+ 
 
 @app.get("/api/data/status")
 def data_status():
@@ -197,9 +197,9 @@ def data_status():
         connection.close()
 
 
-# --------------------------------------------------
+ 
 # DASHBOARD OVERVIEW
-# --------------------------------------------------
+ 
 
 @app.get("/api/overview")
 def overview():
@@ -244,9 +244,9 @@ def overview():
         connection.close()
 
 
-# --------------------------------------------------
+ 
 # IHME COUNTRY LIST
-# --------------------------------------------------
+ 
 
 @app.get("/api/data/ihme/countries")
 def ihme_countries(
@@ -292,9 +292,9 @@ def ihme_countries(
         connection.close()
 
 
-# --------------------------------------------------
+ 
 # IHME HISTORICAL TRENDS
-# --------------------------------------------------
+ 
 
 @app.get("/api/data/ihme/trends")
 def ihme_trends(

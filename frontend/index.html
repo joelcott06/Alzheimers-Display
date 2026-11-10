@@ -5,13 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alzheimer's Research Platform</title>
-    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/style.css?v=3">
+
+    <!-- Plotly chart library -->
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
+
 <body>
 
 <div class="app-layout">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <div class="brand">
             <div class="brand-icon">A</div>
             <div>
@@ -21,6 +28,7 @@
         </div>
 
         <div class="nav-label">RESEARCH</div>
+
         <nav>
             <a href="#overview" class="nav-link active">◈ Overview</a>
             <a href="#demographics" class="nav-link">◉ Demographics</a>
@@ -31,6 +39,7 @@
         </nav>
 
         <div class="nav-label">INTELLIGENCE</div>
+
         <nav>
             <a href="#assistant" class="nav-link">✧ AI research assistant</a>
             <a href="#data" class="nav-link">▤ Data explorer</a>
@@ -40,142 +49,265 @@
             <span class="status-dot"></span>
             Local research environment
         </div>
+
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- HEADER -->
         <header class="topbar">
             <div>
                 <span class="eyebrow">RESEARCH & ANALYTICS</span>
                 <h1>Research overview</h1>
             </div>
+
             <div class="system-status">
                 <span class="status-dot"></span>
                 <span id="connection-status">Checking backend...</span>
             </div>
         </header>
 
+        <!-- WELCOME PANEL -->
         <section class="welcome-panel" id="overview">
+
             <div>
                 <span class="eyebrow">ALZHEIMER'S & DEMENTIA RESEARCH</span>
+
                 <h2>Understanding the global picture.</h2>
-                <h3>Why are Alzheimer's cases increasing worldwide, and how much of the increase is associated with population ageing?</h3>
-                <p></p>
+
+                <h3>
+                    Why are Alzheimer's cases increasing worldwide, and how
+                    much of the increase is associated with population ageing?
+                </h3>
+
                 <p>
                     Explore prevalence, demographics, associated risk factors,
                     geographic differences, mortality and future projections.
                 </p>
+
                 <div class="coverage-tags">
                     <span>United Kingdom</span>
                     <span>Global comparisons</span>
                 </div>
             </div>
+
             <div class="welcome-symbol">A</div>
+
         </section>
 
+        <!-- PLATFORM SNAPSHOT -->
         <section class="section-heading">
+
             <div>
                 <span class="eyebrow">PLATFORM SNAPSHOT</span>
                 <h2>Research indicators</h2>
             </div>
-            <span class="data-label">Awaiting data integration</span>
+
+            <span class="data-label" id="data-integration-status">
+                Connecting to research database
+            </span>
+
         </section>
 
         <section class="kpi-grid">
+
             <article class="kpi-card">
                 <span class="card-label">GLOBAL PREVALENCE</span>
-                <strong>—</strong>
-                <p>Dataset not connected</p>
+                <strong id="global-prevalence">—</strong>
+                <p id="global-prevalence-description">
+                    Awaiting verified data
+                </p>
             </article>
+
             <article class="kpi-card">
                 <span class="card-label">UK INDICATORS</span>
-                <strong>—</strong>
-                <p>Fingertips integration pending</p>
+                <strong id="uk-indicators">—</strong>
+                <p id="uk-indicators-description">
+                    Awaiting data integration
+                </p>
             </article>
+
             <article class="kpi-card">
                 <span class="card-label">COUNTRIES COVERED</span>
-                <strong>—</strong>
-                <p>International data pending</p>
+                <strong id="countries-covered">—</strong>
+                <p id="countries-covered-description">
+                    Awaiting international data
+                </p>
             </article>
+
             <article class="kpi-card">
                 <span class="card-label">DATASETS CONNECTED</span>
                 <strong id="dataset-count">0</strong>
-                <p>Sources to be integrated</p>
+                <p id="total-records">Sources to be integrated</p>
             </article>
+
         </section>
 
+        <!-- RESEARCH CHART -->
+        <section class="research-chart-section" id="prevalence-research">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">IHME GLOBAL BURDEN OF DISEASE</span>
+                    <h2>Dementia prevalence trends</h2>
+                    <p>
+                        Explore estimated dementia prevalence and other
+                        measures over time.
+                    </p>
+                </div>
+            </div>
+
+            <div class="chart-controls">
+
+                <div>
+                    <label for="trend-country">Country</label>
+                    <select id="trend-country">
+                        <option value="United Kingdom">United Kingdom</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="trend-measure">Measure</label>
+                    <select id="trend-measure">
+                        <option value="Prevalence">Prevalence</option>
+                        <option value="Incidence">Incidence</option>
+                        <option value="Deaths">Deaths</option>
+                        <option value="DALYs (Disability-Adjusted Life Years)">
+                            DALYs
+                        </option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="trend-metric">Metric</label>
+                    <select id="trend-metric">
+                        <option value="Number">Number</option>
+                        <option value="Rate">Rate</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="chart-card">
+
+                <div id="prevalence-chart"
+                     style="width:100%; min-height:420px;">
+                </div>
+
+                <p id="chart-status">Waiting for research data...</p>
+
+            </div>
+
+            <p class="data-methodology">
+                Source: Institute for Health Metrics and Evaluation (IHME),
+                Global Burden of Disease. Cause: Alzheimer's disease and
+                other dementias. Estimates include lower and upper
+                uncertainty bounds. The combined cause should not be
+                interpreted as Alzheimer's disease alone.
+            </p>
+
+        </section>
+
+        <!-- RESEARCH WORKSPACE -->
         <section class="section-heading">
+
             <div>
                 <span class="eyebrow">RESEARCH WORKSPACE</span>
                 <h2>Explore the research areas</h2>
             </div>
+
         </section>
 
         <section class="module-grid">
+
             <article class="module-card" id="demographics">
                 <span class="module-icon">◉</span>
                 <h3>Demographics</h3>
-                <p>Age, sex, population structure and demographic patterns.</p>
+                <p>
+                    Age, sex, population structure and demographic patterns.
+                </p>
                 <span class="module-status">In development</span>
             </article>
 
             <article class="module-card" id="risk-factors">
                 <span class="module-icon">⌁</span>
                 <h3>Risk factors</h3>
-                <p>Explore associations between health, lifestyle and dementia.</p>
+                <p>
+                    Explore associations between health, lifestyle and dementia.
+                </p>
                 <span class="module-status">In development</span>
             </article>
 
             <article class="module-card" id="geography">
                 <span class="module-icon">◎</span>
                 <h3>Geographic analysis</h3>
-                <p>Compare countries, UK regions and geographic patterns.</p>
+                <p>
+                    Compare countries, UK regions and geographic patterns.
+                </p>
                 <span class="module-status">In development</span>
             </article>
 
             <article class="module-card" id="mortality">
                 <span class="module-icon">♡</span>
                 <h3>Mortality & impact</h3>
-                <p>Investigate mortality, healthcare and wider impact.</p>
+                <p>
+                    Investigate mortality, healthcare and wider impact.
+                </p>
                 <span class="module-status">In development</span>
             </article>
 
             <article class="module-card" id="projections">
                 <span class="module-icon">↗</span>
                 <h3>Future projections</h3>
-                <p>Explore population trends and future scenarios.</p>
+                <p>
+                    Explore population trends and future scenarios.
+                </p>
                 <span class="module-status">In development</span>
             </article>
 
             <article class="module-card" id="data">
                 <span class="module-icon">▤</span>
                 <h3>Data explorer</h3>
-                <p>Inspect datasets, definitions, sources and methodology.</p>
+                <p>
+                    Inspect datasets, definitions, sources and methodology.
+                </p>
                 <span class="module-status">In development</span>
             </article>
+
         </section>
 
+        <!-- AI ASSISTANT -->
         <section class="assistant-panel" id="assistant">
+
             <div class="assistant-icon">✧</div>
+
             <div>
                 <span class="eyebrow">RESEARCH INTELLIGENCE</span>
+
                 <h2>AI research assistant</h2>
+
                 <p>
                     A research assistant for interpreting charts, explaining
                     statistical findings and exploring connected datasets.
                 </p>
+
                 <span class="module-status">Planned integration</span>
             </div>
+
         </section>
 
+        <!-- FOOTER -->
         <footer>
             <span>Alzheimer's Research Platform</span>
             <span>Local development environment</span>
         </footer>
 
     </main>
+
 </div>
 
-<script src="js/app.js"></script>
+<script src="js/app.js?v=3"></script>
+
 </body>
 </html>
