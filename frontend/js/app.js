@@ -3034,12 +3034,28 @@ function initialiseResearchAssistant() {
                     projection_window: projectionWindow,
                     projection_horizon: projectionHorizon,
                     chart_context: assistantVisualContext,
-                    history: assistantConversation.slice(-8)
+                    history: assistantConversation.slice(-8).map(message => ({
+                        role: message.role,
+                        content: String(message.content || "").slice(0, 1500)
+                    }))
                 })
             });
             const result = await response.json();
             if (!response.ok) {
-                throw new Error(result.detail || `Request failed (${response.status})`);
+                const detail = result.detail;
+                const readableDetail = typeof detail === "string"
+                    ? detail
+                    : Array.isArray(detail)
+                        ? detail.map(issue => {
+                            const location = Array.isArray(issue.loc)
+                                ? issue.loc.filter(part => part !== "body").join(" → ")
+                                : "request";
+                            return `${location || "request"}: ${issue.msg || "invalid value"}`;
+                        }).join("; ")
+                        : detail && typeof detail === "object"
+                            ? JSON.stringify(detail)
+                            : "";
+                throw new Error(readableDetail || `Request failed (${response.status})`);
             }
 
             assistantConversation.push(
