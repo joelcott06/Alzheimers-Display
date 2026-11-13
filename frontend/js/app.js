@@ -1,4 +1,11 @@
 
+"use strict";
+
+// ALZHEIMER'S RESEARCH PLATFORM
+// Main frontend application
+// Version: 2.5.0 — Broaden assistant data context and explorer
+console.info("Alzheimer's Research Platform app.js v2.5.0 loaded.");
+
 const API_BASE_URL = window.location.port === "5500"
     ? "http://127.0.0.1:8000"
     : "";
@@ -42,6 +49,10 @@ const RISK_INDICATORS = {
 };
 
 let riskRequestNumber = 0;
+let geographyRequestNumber = 0;
+let geographyCountries = [];
+const geographyCache = new Map();
+let assistantVisualContext = "";
 
 
 // GENERAL HELPERS
@@ -58,7 +69,7 @@ async function fetchJSON(endpoint) {
             const errorBody = await response.json();
             detail = errorBody.detail || "";
         } catch {
-            // Use the HTTP status if the response is not JSON.
+            // Use HTTP status when response is not JSON.
         }
 
         throw new Error(
@@ -75,6 +86,102 @@ function setText(id, value) {
     if (element) {
         element.textContent = value;
     }
+}
+
+function setActiveSection(sectionId) {
+    document.querySelectorAll("[data-section-link]").forEach(link => {
+        const active = link.getAttribute("href") === `#${sectionId}`;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+    });
+}
+
+function initialiseSectionNavigation() {
+    const links = [...document.querySelectorAll("[data-section-link]")];
+    const sections = links
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+    const currentHash = window.location.hash.slice(1);
+    const initialSection = sections.some(section => section.id === currentHash)
+        ? currentHash
+        : "overview";
+    setActiveSection(initialSection);
+
+    links.forEach(link => link.addEventListener("click", () => {
+        setActiveSection(link.getAttribute("href").slice(1));
+    }));
+
+    window.addEventListener("hashchange", () => {
+        const sectionId = window.location.hash.slice(1);
+        if (sections.some(section => section.id === sectionId)) {
+            setActiveSection(sectionId);
+        }
+    });
+
+    if ("IntersectionObserver" in window) {
+        const visibleSections = new Map();
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    visibleSections.set(entry.target.id, entry.intersectionRatio);
+                } else {
+                    visibleSections.delete(entry.target.id);
+                }
+            });
+            const mostVisible = [...visibleSections.entries()]
+                .sort((left, right) => right[1] - left[1])[0];
+            if (mostVisible) setActiveSection(mostVisible[0]);
+        }, { rootMargin: "-15% 0px -65% 0px", threshold: [0, 0.1, 0.25, 0.5] });
+        sections.forEach(section => observer.observe(section));
+    }
+}
+
+function initialiseThemeToggle() {
+    const button = document.getElementById("theme-toggle");
+    const label = document.getElementById("theme-toggle-label");
+    if (!button) return;
+
+    const savedTheme = localStorage.getItem("research-dashboard-theme-v2");
+    const theme = savedTheme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+
+    const updateButton = currentTheme => {
+        const dark = currentTheme === "dark";
+        button.setAttribute("aria-pressed", String(dark));
+        button.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
+        if (label) label.textContent = `${dark ? "Light" : "Dark"} mode`;
+    };
+
+    updateButton(theme);
+    button.addEventListener("click", () => {
+        const nextTheme = document.documentElement.dataset.theme === "dark"
+            ? "light"
+            : "dark";
+        document.documentElement.dataset.theme = nextTheme;
+        localStorage.setItem("research-dashboard-theme-v2", nextTheme);
+        updatePlotTheme();
+        updateButton(nextTheme);
+    });
+}
+
+function updatePlotTheme() {
+    if (typeof Plotly === "undefined") return;
+    const dark = document.documentElement.dataset.theme === "dark";
+    const textColor = dark ? "#c6cfd8" : "#657386";
+    const titleColor = dark ? "#edf1f4" : "#1f2937";
+    const gridColor = dark ? "rgba(185,198,210,0.12)" : "rgba(71,85,105,0.14)";
+    document.querySelectorAll(".js-plotly-plot").forEach(chart => {
+        Plotly.relayout(chart, {
+            "font.color": textColor,
+            "title.font.color": titleColor,
+            "legend.font.color": textColor,
+            "xaxis.color": textColor,
+            "xaxis.gridcolor": gridColor,
+            "yaxis.color": textColor,
+            "yaxis.gridcolor": gridColor
+        });
+    });
 }
 
 function setCardLabel(id, label) {
@@ -132,7 +239,7 @@ function getPlotlyLayout(title, yAxisTitle) {
         title: {
             text: title,
             font: {
-                color: "#e8eef7",
+                color: "#1f2937",
                 size: 18
             },
             x: 0.03,
@@ -141,17 +248,17 @@ function getPlotlyLayout(title, yAxisTitle) {
         paper_bgcolor: "rgba(0,0,0,0)",
         plot_bgcolor: "rgba(0,0,0,0)",
         font: {
-            color: "#94a3b8",
+            color: "#657386",
             family: "Arial, sans-serif"
         },
         xaxis: {
             title: "Year",
-            gridcolor: "rgba(148,163,184,0.12)",
+            gridcolor: "rgba(71,85,105,0.14)",
             zeroline: false
         },
         yaxis: {
             title: yAxisTitle,
-            gridcolor: "rgba(148,163,184,0.12)",
+            gridcolor: "rgba(71,85,105,0.14)",
             zeroline: false,
             separatethousands: true
         },
@@ -159,7 +266,7 @@ function getPlotlyLayout(title, yAxisTitle) {
             orientation: "h",
             y: -0.22,
             font: {
-                color: "#cbd5e1"
+                color: "#475569"
             }
         },
         margin: {
@@ -184,20 +291,19 @@ function getPlotlyConfig() {
 }
 
 function showChartMessage(chartElement, message) {
-    if (typeof Plotly !== "undefined" && chartElement) {
+    if (!chartElement) return;
+
+    if (typeof Plotly !== "undefined") {
         Plotly.purge(chartElement);
     }
 
-    if (chartElement) {
-        chartElement.innerHTML = `
-            <div class="no-data-state">
-                ${message}
-            </div>
-        `;
-    }
+    chartElement.innerHTML = `
+        <div class="no-data-state">
+            ${message}
+        </div>
+    `;
 }
 
-// Clear messages or placeholders before Plotly draws a chart.
 function clearChartContainer(chartElement) {
     if (!chartElement) return;
 
@@ -215,7 +321,6 @@ async function loadConnectionStatus() {
     try {
         await fetchJSON("/api/health");
         setText("connection-status", "Backend connected");
-
     } catch (error) {
         setText("connection-status", "Backend unavailable");
         console.error("Backend connection error:", error);
@@ -404,7 +509,7 @@ async function loadTrendChart() {
             return;
         }
 
-        const rows = result.data.sort(
+        const rows = [...result.data].sort(
             (a, b) => Number(a.year) - Number(b.year)
         );
 
@@ -427,7 +532,7 @@ async function loadTrendChart() {
                 mode: "lines",
                 line: { width: 0 },
                 fill: "tonexty",
-                fillcolor: "rgba(45, 212, 191, 0.16)",
+                fillcolor: "rgba(23, 125, 131, 0.14)",
                 name: "95% uncertainty interval",
                 hoverinfo: "skip"
             },
@@ -438,7 +543,7 @@ async function loadTrendChart() {
                 mode: "lines+markers",
                 name: "IHME estimate",
                 line: {
-                    color: "#2dd4bf",
+                    color: "#177d83",
                     width: 3
                 },
                 marker: {
@@ -485,9 +590,6 @@ async function loadTrendChart() {
         );
     }
 }
-
-
-// IHME CHART EVENT LISTENERS
 
 function initialiseChartControls() {
     document.getElementById("trend-country")
@@ -620,18 +722,10 @@ async function loadDemographicChart() {
                         indicator
                     );
 
-                    return {
-                        country,
-                        result,
-                        error: null
-                    };
+                    return { country, result, error: null };
 
                 } catch (error) {
-                    return {
-                        country,
-                        result: null,
-                        error
-                    };
+                    return { country, result: null, error };
                 }
             })
         );
@@ -740,9 +834,6 @@ async function loadDemographicChart() {
     }
 }
 
-
-// DEMOGRAPHICS EVENT LISTENERS
-
 function initialiseDemographicControls() {
     document.getElementById("demographic-country")
         ?.addEventListener("change", loadDemographicChart);
@@ -752,739 +843,2375 @@ function initialiseDemographicControls() {
 }
 
 
-// RISK FACTOR HELPERS
-
-function getRiskIndicatorInfo(indicator) {
-    return RISK_INDICATORS[indicator] || {
-        title: indicator,
-        unit: "",
-        decimals: 2
-    };
-}
+// ============================================================
+// RISK FACTORS — WORLD BANK DATA
+// ============================================================
 
 function getRiskRows(result) {
-    return Array.isArray(result?.data) ? result.data : [];
-}
-
-function getCountryName(item) {
-    return item.country || item.name || item.country_name || "";
-}
-
-function getAggregateName(item) {
-    return item.aggregate || item.country || item.name || "";
-}
-
-function populateSelect(select, items, getName, placeholder) {
-    if (!select) return;
-
-    const previousValue = select.value;
-
-    select.innerHTML = "";
-
-    if (placeholder) {
-        const placeholderOption = document.createElement("option");
-
-        placeholderOption.value = "";
-        placeholderOption.textContent = placeholder;
-
-        select.appendChild(placeholderOption);
+    if (Array.isArray(result)) {
+        return result;
     }
 
-    items.forEach(item => {
-        const name = getName(item);
-
-        if (!name) return;
-
-        const option = document.createElement("option");
-
-        option.value = name;
-        option.textContent = name;
-
-        select.appendChild(option);
-    });
-
-    if (
-        previousValue &&
-        Array.from(select.options).some(
-            option => option.value === previousValue
-        )
-    ) {
-        select.value = previousValue;
+    if (Array.isArray(result?.data)) {
+        return result.data;
     }
+
+    if (Array.isArray(result?.aggregates)) {
+        return result.aggregates;
+    }
+
+    if (Array.isArray(result?.indicators)) {
+        return result.indicators;
+    }
+
+    if (Array.isArray(result?.countries)) {
+        return result.countries;
+    }
+
+    return [];
 }
 
 
-// RISK FACTOR INDICATOR LIST
+// LOAD RISK FACTOR INDICATORS
 
-async function loadRiskIndicators() {
+async function loadRiskFactorIndicators() {
     const result = await fetchJSON(
         "/api/data/risk-factors/indicators"
     );
 
+    const indicators = getRiskRows(result);
+
     const select = document.getElementById("risk-indicator");
 
-    if (!select) return;
+    if (!select) return indicators;
 
-    const indicators = result.indicators || [];
+    select.innerHTML = "";
 
-    if (indicators.length === 0) {
-        setText(
-            "risk-trend-status",
-            "No risk factor indicators are currently available."
-        );
-        return;
-    }
+    indicators.forEach(indicator => {
+        const option = document.createElement("option");
 
-    const availableCodes = new Set(
-        indicators.map(item =>
-            item.indicator_code || item.code
-        )
-    );
+        option.value =
+            indicator.indicator_code ||
+            indicator.code ||
+            indicator.id;
 
-    Array.from(select.options).forEach(option => {
-        if (option.value && !availableCodes.has(option.value)) {
-            option.remove();
-        }
+        option.textContent =
+            indicator.indicator ||
+            indicator.title ||
+            indicator.name ||
+            option.value;
+
+        select.appendChild(option);
     });
 
-    if (select.options.length === 0) {
-        indicators.forEach(item => {
-            const code = item.indicator_code || item.code;
+    // Prefer diabetes as the initial selection.
+    const diabetesOption = Array.from(select.options).find(
+        option => option.value === "SH.STA.DIAB.ZS"
+    );
 
-            if (!code) return;
-
-            const option = document.createElement("option");
-
-            option.value = code;
-            option.textContent =
-                getRiskIndicatorInfo(code).title;
-
-            select.appendChild(option);
-        });
+    if (diabetesOption) {
+        select.value = diabetesOption.value;
     }
 
     return indicators;
 }
 
 
-// RISK FACTOR COUNTRY LIST
+// LOAD COUNTRIES FOR A RISK FACTOR
 
-async function loadRiskCountries(indicator, search = "") {
+async function loadRiskFactorCountries(indicator, search = "") {
     const endpoint =
         `/api/data/risk-factors/countries?indicator=${encodeURIComponent(indicator)}` +
         `&search=${encodeURIComponent(search)}`;
 
     const result = await fetchJSON(endpoint);
 
-    return result.countries || [];
+    return getRiskRows(result);
 }
 
 
-// RISK FACTOR COUNTRY DROPDOWN
+// POPULATE RISK FACTOR COUNTRY SELECT
 
-async function populateRiskCountryDropdown() {
-    const indicator = document.getElementById("risk-indicator")?.value;
+async function populateRiskFactorCountries() {
+    const indicator =
+        document.getElementById("risk-indicator")?.value;
 
-    const select = document.getElementById("risk-country");
-    const search = document.getElementById("risk-country-search")?.value || "";
+    const countrySelect =
+        document.getElementById("risk-country");
 
-    if (!select || !indicator) return;
+    if (!indicator || !countrySelect) return;
 
-    setText("risk-trend-status", "Loading country coverage...");
+    const countries = await loadRiskFactorCountries(indicator);
 
-    const countries = await loadRiskCountries(indicator, search);
+    countrySelect.innerHTML = "";
 
-    populateSelect(
-        select,
-        countries,
-        getCountryName,
-        countries.length === 0
-            ? "No countries available"
-            : "Select a country"
-    );
+    countries.forEach(item => {
+        const countryName =
+            item.country ||
+            item.name ||
+            item.country_name;
 
-    const ukOption = Array.from(select.options).find(
+        if (!countryName) return;
+
+        const option = document.createElement("option");
+
+        option.value = countryName;
+        option.textContent = countryName;
+
+        countrySelect.appendChild(option);
+    });
+
+    const ukOption = Array.from(countrySelect.options).find(
         option => option.value === "United Kingdom"
     );
 
     if (ukOption) {
-        select.value = "United Kingdom";
-    } else if (countries.length > 0) {
-        select.selectedIndex = 1;
-    }
-
-    if (countries.length === 0) {
-        setText(
-            "risk-trend-status",
-            "No country observations are available for this indicator."
-        );
+        countrySelect.value = "United Kingdom";
+    } else if (countrySelect.options.length > 0) {
+        countrySelect.selectedIndex = 0;
     }
 
     return countries;
 }
 
 
-// RISK FACTOR COUNTRY TREND
+// SEARCH RISK FACTOR COUNTRIES
 
-async function loadRiskTrend() {
-    const requestNumber = ++riskRequestNumber;
+async function searchRiskFactorCountries() {
+    const indicator =
+        document.getElementById("risk-indicator")?.value;
 
-    const indicator = document.getElementById("risk-indicator")?.value;
-    const country = document.getElementById("risk-country")?.value;
+    const search =
+        document.getElementById("risk-country-search")?.value.trim() || "";
 
-    const chartElement = document.getElementById("risk-trend-chart");
+    const countrySelect =
+        document.getElementById("risk-country");
 
-    if (!chartElement || !indicator) return;
-
-    if (typeof Plotly === "undefined") {
-        setText(
-            "risk-trend-status",
-            "Chart library unavailable. Check your internet connection."
-        );
-        return;
-    }
-
-    if (!country) {
-        showChartMessage(
-            chartElement,
-            "Select a country to view its historical observations."
-        );
-
-        setText("risk-trend-status", "No country selected.");
-        return;
-    }
-
-    const info = getRiskIndicatorInfo(indicator);
-
-    setText(
-        "risk-chart-title",
-        `${info.title} — ${country}`
-    );
-
-    setText(
-        "risk-chart-description",
-        `Historical observations for ${country}. Source: World Bank.`
-    );
-
-    setText(
-        "risk-trend-status",
-        `Loading ${info.title} for ${country}...`
-    );
+    if (!indicator || !countrySelect) return;
 
     try {
-        const endpoint =
-            `/api/data/risk-factors/trends?country=${encodeURIComponent(country)}` +
-            `&indicator=${encodeURIComponent(indicator)}`;
-
-        const result = await fetchJSON(endpoint);
-
-        if (requestNumber !== riskRequestNumber) return;
-
-        const rows = getRiskRows(result)
-            .filter(row =>
-                Number.isFinite(Number(row.year)) &&
-                Number.isFinite(Number(row.value))
-            )
-            .sort((a, b) =>
-                Number(a.year) - Number(b.year)
-            );
-
-        if (rows.length === 0) {
-            showChartMessage(
-                chartElement,
-                `No observations are available for ${country} for this indicator.`
-            );
-
-            setText("risk-latest-value", "—");
-            setText("risk-latest-year", "No latest observation");
-            setText("risk-observation-count", "0");
-            setText("risk-year-coverage", "—");
-            setText("risk-coverage-description", "No available records");
-
-            setText(
-                "risk-trend-status",
-                `No observations available for ${country}.`
-            );
-
-            return;
-        }
-
-        const latest = getLatestRow(rows);
-
-        const years = rows.map(row => Number(row.year));
-        const values = rows.map(row => Number(row.value));
-
-        const formattedValue =
-            `${formatNumber(latest.value, info.decimals)} ${info.unit}`.trim();
-
-        setText("risk-latest-value", formattedValue);
-        setText("risk-latest-year", latest.year);
-        setText("risk-observation-count", rows.length);
-        setText("risk-year-coverage", getYearRange(rows));
-
-        setText(
-            "risk-coverage-description",
-            `${rows.length} available annual observations for ${country}.`
+        const countries = await loadRiskFactorCountries(
+            indicator,
+            search
         );
 
-        const trace = {
-            x: years,
-            y: values,
-            type: "scatter",
-            mode: "lines+markers",
-            name: info.title,
-            line: {
-                color: "#38d6c0",
-                width: 3
-            },
-            marker: {
-                color: "#38d6c0",
-                size: 7
-            },
-            hovertemplate:
-                "<b>Year:</b> %{x}<br>" +
-                `<b>${info.title}:</b> %{y:.2f} ${info.unit}<br>` +
-                "<extra></extra>"
-        };
+        const previousValue = countrySelect.value;
 
-        clearChartContainer(chartElement);
+        countrySelect.innerHTML = "";
 
-        await Plotly.react(
-            chartElement,
-            [trace],
-            getPlotlyLayout(
-                `${info.title} — ${country}`,
-                info.unit
-            ),
-            getPlotlyConfig()
-        );
+        countries.forEach(item => {
+            const countryName =
+                item.country ||
+                item.name ||
+                item.country_name;
 
-        if (requestNumber !== riskRequestNumber) return;
+            if (!countryName) return;
 
-        let status =
-            `${rows.length} observations loaded · ${getYearRange(rows)} · Source: World Bank`;
+            const option = document.createElement("option");
 
-        if (rows.length < 5) {
-            status +=
-                " · Limited historical coverage: interpret the trend cautiously.";
+            option.value = countryName;
+            option.textContent = countryName;
+
+            countrySelect.appendChild(option);
+        });
+
+        const previousOption = Array.from(
+            countrySelect.options
+        ).find(option => option.value === previousValue);
+
+        if (previousOption) {
+            countrySelect.value = previousValue;
+        } else if (countrySelect.options.length > 0) {
+            countrySelect.selectedIndex = 0;
         }
 
-        setText("risk-trend-status", status);
+        await loadRiskFactorDashboard();
 
     } catch (error) {
-        if (requestNumber !== riskRequestNumber) return;
-
-        console.error("Risk factor trend error:", error);
-
-        showChartMessage(
-            chartElement,
-            "Unable to load this country's risk factor data."
-        );
+        console.error("Risk factor country search error:", error);
 
         setText(
             "risk-trend-status",
-            `Unable to load risk factor data: ${error.message}`
+            `Unable to search countries: ${error.message}`
         );
     }
 }
 
 
-// RISK FACTOR COUNTRY COVERAGE
+// LOAD COUNTRY RISK FACTOR TRENDS
 
-async function updateRiskCoverage() {
-    const indicator = document.getElementById("risk-indicator")?.value;
+async function fetchRiskFactorTrends(country, indicator) {
+    const endpoint =
+        `/api/data/risk-factors/trends?country=${encodeURIComponent(country)}` +
+        `&indicator=${encodeURIComponent(indicator)}`;
+
+    return fetchJSON(endpoint);
+}
+
+
+// LOAD RISK FACTOR AGGREGATES
+
+async function fetchRiskFactorAggregates(indicator, search = "") {
+    const endpoint =
+        `/api/data/risk-factors/aggregates?indicator=${encodeURIComponent(indicator)}` +
+        `&search=${encodeURIComponent(search)}`;
+
+    return fetchJSON(endpoint);
+}
+
+
+// LOAD AGGREGATE HISTORICAL TRENDS
+
+async function fetchRiskFactorAggregateTrends(aggregate, indicator) {
+    const endpoint =
+        `/api/data/risk-factors/aggregate-trends?aggregate=${encodeURIComponent(aggregate)}` +
+        `&indicator=${encodeURIComponent(indicator)}`;
+
+    return fetchJSON(endpoint);
+}
+
+
+// RISK FACTOR METADATA
+
+function getRiskFactorInfo(indicator) {
+    const localInfo = RISK_INDICATORS[indicator];
+
+    if (localInfo) {
+        return localInfo;
+    }
+
+    return {
+        title: indicator,
+        unit: "Reported value",
+        decimals: 2
+    };
+}
+
+
+// UPDATE RISK FACTOR KPIs
+
+function updateRiskFactorKPIs(rows, indicator) {
+    const validRows = rows.filter(row =>
+        Number.isFinite(Number(row.value)) &&
+        Number.isFinite(Number(row.year))
+    );
+
+    if (validRows.length === 0) {
+        setText("risk-latest-value", "—");
+        setText("risk-observation-count", "0");
+        setText("risk-year-coverage", "—");
+        return;
+    }
+
+    const latest = getLatestRow(validRows);
+    const info = getRiskFactorInfo(indicator);
+
+    setText(
+        "risk-latest-value",
+        `${formatNumber(latest.value, info.decimals)} ${info.unit}`
+    );
+
+    setText(
+        "risk-observation-count",
+        formatNumber(validRows.length)
+    );
+
+    setText(
+        "risk-year-coverage",
+        getYearRange(validRows)
+    );
+
+    setText(
+        "risk-latest-year",
+        latest.year
+    );
+}
+
+
+// COUNTRY RISK FACTOR CHART
+
+async function loadRiskFactorCountryChart(country, indicator) {
+    const chartElement =
+        document.getElementById("risk-trend-chart");
+
+    if (!chartElement) return [];
+
+    if (typeof Plotly === "undefined") {
+        showChartMessage(
+            chartElement,
+            "The chart library is unavailable."
+        );
+
+        return [];
+    }
+
+    const result = await fetchRiskFactorTrends(
+        country,
+        indicator
+    );
+
+    const rows = getRiskRows(result)
+        .filter(row =>
+            Number.isFinite(Number(row.year)) &&
+            Number.isFinite(Number(row.value))
+        )
+        .sort((a, b) => Number(a.year) - Number(b.year));
+
+    if (rows.length === 0) {
+        showChartMessage(
+            chartElement,
+            `No historical observations are available for ${country}.`
+        );
+
+        return [];
+    }
+
+    const info = getRiskFactorInfo(indicator);
+
+    const trace = {
+        x: rows.map(row => Number(row.year)),
+        y: rows.map(row => Number(row.value)),
+        type: "scatter",
+        mode: "lines+markers",
+        name: country,
+        line: {
+            color: "#177d83",
+            width: 3
+        },
+        marker: {
+            size: 7
+        },
+        hovertemplate:
+            "<b>Country:</b> " + country + "<br>" +
+            "<b>Year:</b> %{x}<br>" +
+            "<b>Value:</b> %{y:,.2f} " + info.unit +
+            "<extra></extra>"
+    };
+
+    clearChartContainer(chartElement);
+
+    await Plotly.react(
+        chartElement,
+        [trace],
+        getPlotlyLayout(
+            `${info.title} — ${country}`,
+            info.unit
+        ),
+        getPlotlyConfig()
+    );
+
+    return rows;
+}
+
+
+// RISK FACTOR AGGREGATE DROPDOWN
+
+async function populateRiskFactorAggregates(indicator) {
+    const select =
+        document.getElementById("risk-aggregate");
+
+    if (!select) return [];
+
+    const result = await fetchRiskFactorAggregates(indicator);
+
+    const aggregates = getRiskRows(result);
+
+    const previousValue = select.value;
+
+    select.innerHTML = "";
+
+    aggregates.forEach(item => {
+        const aggregateName =
+            item.aggregate ||
+            item.country ||
+            item.name ||
+            item.code;
+
+        if (!aggregateName) return;
+
+        const option = document.createElement("option");
+
+        option.value = aggregateName;
+        option.textContent = aggregateName;
+
+        select.appendChild(option);
+    });
+
+    const previousOption = Array.from(select.options).find(
+        option => option.value === previousValue
+    );
+
+    if (previousOption) {
+        select.value = previousValue;
+    } else if (select.options.length > 0) {
+        select.selectedIndex = 0;
+    }
+
+    return aggregates;
+}
+
+
+// AGGREGATE RISK FACTOR CHART
+
+async function loadRiskFactorAggregateChart(
+    aggregate,
+    indicator
+) {
+    const chartElement =
+        document.getElementById("risk-aggregate-chart");
+
+    if (!chartElement) return [];
+
+    if (typeof Plotly === "undefined") {
+        showChartMessage(
+            chartElement,
+            "The chart library is unavailable."
+        );
+
+        return [];
+    }
+
+    const result = await fetchRiskFactorAggregateTrends(
+        aggregate,
+        indicator
+    );
+
+    const rows = getRiskRows(result)
+        .filter(row =>
+            Number.isFinite(Number(row.year)) &&
+            Number.isFinite(Number(row.value))
+        )
+        .sort((a, b) => Number(a.year) - Number(b.year));
+
+    if (rows.length === 0) {
+        showChartMessage(
+            chartElement,
+            `No observations are available for ${aggregate}.`
+        );
+
+        return [];
+    }
+
+    const info = getRiskFactorInfo(indicator);
+
+    const trace = {
+        x: rows.map(row => Number(row.year)),
+        y: rows.map(row => Number(row.value)),
+        type: "scatter",
+        mode: "lines+markers",
+        name: aggregate,
+        line: {
+            color: "#75639a",
+            width: 3
+        },
+        marker: {
+            size: 7
+        },
+        hovertemplate:
+            "<b>Aggregate:</b> " + aggregate + "<br>" +
+            "<b>Year:</b> %{x}<br>" +
+            "<b>Value:</b> %{y:,.2f} " + info.unit +
+            "<extra></extra>"
+    };
+
+    clearChartContainer(chartElement);
+
+    await Plotly.react(
+        chartElement,
+        [trace],
+        getPlotlyLayout(
+            `${info.title} — ${aggregate}`,
+            info.unit
+        ),
+        getPlotlyConfig()
+    );
+
+    return rows;
+}
+
+
+// MAIN RISK FACTOR DASHBOARD
+
+async function loadRiskFactorDashboard() {
+    const requestNumber = ++riskRequestNumber;
+
+    const indicator =
+        document.getElementById("risk-indicator")?.value;
+
+    const country =
+        document.getElementById("risk-country")?.value;
+
+    const aggregate =
+        document.getElementById("risk-aggregate")?.value;
 
     if (!indicator) return;
 
-    try {
-        const countries = await loadRiskCountries(indicator);
-
-        const countryNames = new Set(
-            countries.map(getCountryName).filter(Boolean)
-        );
-
-        setText("risk-country-count", countryNames.size);
-
-    } catch (error) {
-        console.error("Risk factor coverage error:", error);
-        setText("risk-country-count", "—");
-    }
-}
-
-
-// RISK FACTOR AGGREGATES
-
-async function loadRiskAggregates() {
-    const indicator = document.getElementById("risk-indicator")?.value;
-
-    const select = document.getElementById("risk-aggregate");
-    const chartElement = document.getElementById("risk-aggregate-chart");
-
-    if (!select || !indicator) return;
-
-    setText(
-        "risk-aggregate-status",
-        "Checking available regional and income-group aggregates..."
-    );
-
-    if (chartElement) {
-        showChartMessage(
-            chartElement,
-            "Checking for available aggregate observations..."
-        );
-    }
+    setText("risk-trend-status", "Loading risk-factor observations...");
 
     try {
-        const endpoint =
-            `/api/data/risk-factors/aggregates?indicator=${encodeURIComponent(indicator)}`;
+        const countryResult = country
+            ? await fetchRiskFactorTrends(country, indicator)
+            : { data: [] };
 
-        const result = await fetchJSON(endpoint);
+        if (requestNumber !== riskRequestNumber) return;
 
-        const aggregates = result.aggregates || [];
+        const countryRows = getRiskRows(countryResult);
 
-        populateSelect(
-            select,
-            aggregates,
-            getAggregateName,
-            aggregates.length === 0
-                ? "No aggregate data available"
-                : "Select a region or aggregate"
+        updateRiskFactorKPIs(countryRows, indicator);
+
+        if (country) {
+            await loadRiskFactorCountryChart(
+                country,
+                indicator
+            );
+        }
+
+        if (requestNumber !== riskRequestNumber) return;
+
+        if (aggregate) {
+            await loadRiskFactorAggregateChart(
+                aggregate,
+                indicator
+            );
+        }
+
+        if (requestNumber !== riskRequestNumber) return;
+
+        const validRows = countryRows.filter(row =>
+            Number.isFinite(Number(row.value)) &&
+            Number.isFinite(Number(row.year))
         );
 
-        if (aggregates.length === 0) {
+        const latest = getLatestRow(validRows);
+
+        if (latest) {
             setText(
-                "risk-aggregate-status",
-                "No regional or global aggregate observations are available for this indicator in the current dataset. Country-level observations remain available."
+                "risk-trend-status",
+                `${country}: ${validRows.length} observations · latest available year ${latest.year}. Source: World Bank.`
             );
-
-            if (chartElement) {
-                showChartMessage(
-                    chartElement,
-                    "No verified regional or global aggregate is available for this indicator. This is a data coverage limitation, not a zero value."
-                );
-            }
-
-            return;
-        }
-
-        const firstAggregate = select.options[1];
-
-        if (firstAggregate) {
-            select.value = firstAggregate.value;
-            await loadRiskAggregateTrend();
-        }
-
-    } catch (error) {
-        console.error("Risk aggregate loading error:", error);
-
-        populateSelect(
-            select,
-            [],
-            getAggregateName,
-            "Aggregate data unavailable"
-        );
-
-        setText(
-            "risk-aggregate-status",
-            `Unable to retrieve aggregate data: ${error.message}`
-        );
-
-        if (chartElement) {
-            showChartMessage(
-                chartElement,
-                "Aggregate data could not be retrieved."
-            );
-        }
-    }
-}
-
-
-// RISK FACTOR AGGREGATE TREND
-
-async function loadRiskAggregateTrend() {
-    const indicator = document.getElementById("risk-indicator")?.value;
-    const aggregate = document.getElementById("risk-aggregate")?.value;
-
-    const chartElement = document.getElementById("risk-aggregate-chart");
-
-    if (!chartElement || !indicator) return;
-
-    if (!aggregate) {
-        showChartMessage(
-            chartElement,
-            "No aggregate has been selected."
-        );
-
-        setText(
-            "risk-aggregate-status",
-            "Select an available aggregate to view its historical trend."
-        );
-
-        return;
-    }
-
-    const info = getRiskIndicatorInfo(indicator);
-
-    setText(
-        "risk-aggregate-status",
-        `Loading ${info.title} for ${aggregate}...`
-    );
-
-    try {
-        const endpoint =
-            `/api/data/risk-factors/aggregate-trends?aggregate=${encodeURIComponent(aggregate)}` +
-            `&indicator=${encodeURIComponent(indicator)}`;
-
-        const result = await fetchJSON(endpoint);
-
-        const rows = getRiskRows(result)
-            .filter(row =>
-                Number.isFinite(Number(row.year)) &&
-                Number.isFinite(Number(row.value))
-            )
-            .sort((a, b) =>
-                Number(a.year) - Number(b.year)
-            );
-
-        if (rows.length === 0) {
-            showChartMessage(
-                chartElement,
-                `No historical observations are available for ${aggregate}.`
-            );
-
+        } else {
             setText(
-                "risk-aggregate-status",
-                `No observations available for ${aggregate}.`
+                "risk-trend-status",
+                "No observations available for this selection."
             );
-
-            return;
         }
 
-        const trace = {
-            x: rows.map(row => Number(row.year)),
-            y: rows.map(row => Number(row.value)),
-            type: "scatter",
-            mode: "lines+markers",
-            name: aggregate,
-            line: {
-                color: "#5598f5",
-                width: 3
-            },
-            marker: {
-                size: 6
-            },
-            hovertemplate:
-                "<b>Year:</b> %{x}<br>" +
-                `<b>${info.title}:</b> %{y:.2f} ${info.unit}<br>` +
-                "<extra></extra>"
-        };
-
-        // Remove the loading message before drawing the completed chart.
-        clearChartContainer(chartElement);
-
-        await Plotly.react(
-            chartElement,
-            [trace],
-            getPlotlyLayout(
-                `${info.title} — ${aggregate}`,
-                info.unit
-            ),
-            getPlotlyConfig()
-        );
-
-        setText(
-            "risk-aggregate-status",
-            `${rows.length} aggregate observations loaded · ${getYearRange(rows)} · Source: World Bank`
-        );
-
     } catch (error) {
-        console.error("Risk aggregate trend error:", error);
-
-        showChartMessage(
-            chartElement,
-            "Unable to load aggregate observations."
-        );
+        console.error("Risk factor dashboard error:", error);
 
         setText(
-            "risk-aggregate-status",
-            `Unable to load aggregate data: ${error.message}`
+            "risk-trend-status",
+            `Unable to load risk-factor data: ${error.message}`
         );
     }
 }
 
 
-// RISK FACTOR EVENT LISTENERS
+// INITIALISE RISK FACTOR CONTROLS
 
-function initialiseRiskFactorControls() {
+async function initialiseRiskFactors() {
     const indicatorSelect =
         document.getElementById("risk-indicator");
 
     const countrySelect =
         document.getElementById("risk-country");
 
-    const countrySearch =
-        document.getElementById("risk-country-search");
-
     const aggregateSelect =
         document.getElementById("risk-aggregate");
 
-    indicatorSelect?.addEventListener("change", async () => {
-        await populateRiskCountryDropdown();
-        await updateRiskCoverage();
-        await loadRiskTrend();
-        await loadRiskAggregates();
-    });
+    const countrySearch =
+        document.getElementById("risk-country-search");
 
-    countrySelect?.addEventListener("change", loadRiskTrend);
+    if (!indicatorSelect) {
+        console.info(
+            "Risk factor section not found on this page."
+        );
 
-    let searchTimeout;
+        return;
+    }
 
-    countrySearch?.addEventListener("input", () => {
-        clearTimeout(searchTimeout);
+    await loadRiskFactorIndicators();
 
-        searchTimeout = setTimeout(async () => {
-            const currentCountry = countrySelect?.value;
+    await populateRiskFactorCountries();
 
-            const countries = await loadRiskCountries(
-                indicatorSelect?.value,
-                countrySearch.value
-            );
+    const indicator = indicatorSelect.value;
 
-            populateSelect(
-                countrySelect,
-                countries,
-                getCountryName,
-                countries.length === 0
-                    ? "No matching countries"
-                    : "Select a country"
-            );
+    if (indicator) {
+        await populateRiskFactorAggregates(indicator);
+    }
 
-            if (
-                currentCountry &&
-                Array.from(countrySelect.options).some(
-                    option => option.value === currentCountry
-                )
-            ) {
-                countrySelect.value = currentCountry;
-            } else {
-                const ukOption = Array.from(countrySelect.options).find(
-                    option => option.value === "United Kingdom"
+    indicatorSelect.addEventListener(
+        "change",
+        async () => {
+            try {
+                await populateRiskFactorCountries();
+
+                await populateRiskFactorAggregates(
+                    indicatorSelect.value
                 );
 
-                if (ukOption) {
-                    countrySelect.value = "United Kingdom";
-                } else if (countries.length > 0) {
-                    countrySelect.selectedIndex = 1;
-                }
-            }
+                await loadRiskFactorDashboard();
 
-            await loadRiskTrend();
+            } catch (error) {
+                console.error(
+                    "Risk factor indicator change error:",
+                    error
+                );
 
-            if (countries.length === 0) {
                 setText(
                     "risk-trend-status",
-                    "No countries matched your search."
+                    `Unable to update indicator: ${error.message}`
                 );
             }
+        }
+    );
 
-        }, 250);
-    });
+    countrySelect?.addEventListener(
+        "change",
+        loadRiskFactorDashboard
+    );
 
     aggregateSelect?.addEventListener(
         "change",
-        loadRiskAggregateTrend
+        loadRiskFactorDashboard
+    );
+
+    countrySearch?.addEventListener(
+        "input",
+        debounce(searchRiskFactorCountries, 300)
+    );
+
+    await loadRiskFactorDashboard();
+
+    console.info("Risk-factor dashboard initialised.");
+}
+
+
+// DEBOUNCE HELPER
+
+function debounce(callback, delay = 300) {
+    let timeout;
+
+    return (...args) => {
+        clearTimeout(timeout);
+
+        timeout = setTimeout(
+            () => callback(...args),
+            delay
+        );
+    };
+}
+
+
+// ============================================================
+// GEOGRAPHIC ANALYSIS — COUNTRY HELPERS
+// ============================================================
+
+function getGeographyMeasure() {
+    return document.getElementById("geo-measure")?.value || "Prevalence";
+}
+
+function getGeographyMetric() {
+    return document.getElementById("geo-metric")?.value || "Number";
+}
+
+function getGeographyYear() {
+    return Number(
+        document.getElementById("geo-year")?.value || 2023
+    );
+}
+
+function getSelectedGeographyCountries() {
+    const select = document.getElementById("geo-countries");
+
+    if (!select) return [];
+
+    return Array.from(select.selectedOptions)
+        .map(option => option.value)
+        .filter(Boolean);
+}
+
+function getGeographyRows(result) {
+    return Array.isArray(result?.data) ? result.data : [];
+}
+
+async function fetchIHMECountryTrend(country, measure, metric) {
+    const cacheKey = `${country}|${measure}|${metric}`;
+
+    if (geographyCache.has(cacheKey)) {
+        return geographyCache.get(cacheKey);
+    }
+
+    const endpoint =
+        `/api/data/ihme/trends?country=${encodeURIComponent(country)}` +
+        `&measure=${encodeURIComponent(measure)}` +
+        `&metric=${encodeURIComponent(metric)}`;
+
+    const result = await fetchJSON(endpoint);
+
+    geographyCache.set(cacheKey, result);
+
+    return result;
+}
+
+
+// ============================================================
+// GEOGRAPHIC ANALYSIS — COUNTRY LIST
+// ============================================================
+
+async function initialiseGeographyCountries() {
+    const select = document.getElementById("geo-countries");
+
+    if (!select) return;
+
+    const result = await fetchJSON("/api/data/ihme/countries");
+
+    geographyCountries = result.countries || [];
+
+    select.innerHTML = "";
+    select.multiple = true;
+    select.size = Math.min(
+        10,
+        Math.max(5, geographyCountries.length)
+    );
+
+    geographyCountries.forEach(item => {
+        const country = item.country || item.name;
+
+        if (!country) return;
+
+        const option = document.createElement("option");
+
+        option.value = country;
+        option.textContent = country;
+
+        if (country === "United Kingdom") {
+            option.selected = true;
+        }
+
+        select.appendChild(option);
+    });
+
+    setText("geo-location-count", geographyCountries.length);
+    setText("geo-latest-year", "2023");
+
+    const yearSelect = document.getElementById("geo-year");
+
+    if (yearSelect) {
+        const existingYears = Array.from(yearSelect.options)
+            .map(option => Number(option.value))
+            .filter(Number.isFinite);
+
+        if (existingYears.length <= 1) {
+            yearSelect.innerHTML = "";
+
+            for (let year = 2023; year >= 1990; year--) {
+                const option = document.createElement("option");
+
+                option.value = String(year);
+                option.textContent = String(year);
+
+                yearSelect.appendChild(option);
+            }
+        }
+
+        yearSelect.value = "2023";
+    }
+
+    setText(
+        "geo-trend-status",
+        `${geographyCountries.length} countries and territories available. Select countries to compare.`
     );
 }
 
 
-// RISK FACTOR INITIALISATION
+// ============================================================
+// GEOGRAPHIC ANALYSIS — COUNTRY RANKING DATA
+// ============================================================
 
-async function initialiseRiskFactors() {
-    if (!document.getElementById("risk-indicator")) {
+async function fetchGeographyRankings(
+    countries,
+    measure,
+    metric,
+    year
+) {
+    const results = [];
+    const batchSize = 8;
+
+    for (
+        let start = 0;
+        start < countries.length;
+        start += batchSize
+    ) {
+        const batch = countries.slice(
+            start,
+            start + batchSize
+        );
+
+        const batchResults = await Promise.all(
+            batch.map(async countryItem => {
+                const country =
+                    countryItem.country || countryItem.name;
+
+                if (!country) return null;
+
+                try {
+                    const result = await fetchIHMECountryTrend(
+                        country,
+                        measure,
+                        metric
+                    );
+
+                    const row = getGeographyRows(result).find(
+                        item => Number(item.year) === year
+                    );
+
+                    if (
+                        !row ||
+                        row.value === null ||
+                        row.value === undefined ||
+                        !Number.isFinite(Number(row.value))
+                    ) {
+                        return null;
+                    }
+
+                    return {
+                        country,
+                        value: Number(row.value),
+                        lower: row.lower_estimate,
+                        upper: row.upper_estimate,
+                        year
+                    };
+
+                } catch (error) {
+                    console.warn(
+                        `Geography data unavailable for ${country}:`,
+                        error.message
+                    );
+
+                    return null;
+                }
+            })
+        );
+
+        results.push(...batchResults.filter(Boolean));
+
+        setText(
+            "geo-ranking-status",
+            `Checking country coverage: ${Math.min(
+                start + batchSize,
+                countries.length
+            )} of ${countries.length} countries...`
+        );
+    }
+
+    return results.sort(
+        (a, b) => b.value - a.value
+    );
+}
+
+
+// ============================================================
+// GEOGRAPHIC ANALYSIS — COUNTRY RANKING CHART
+// ============================================================
+
+async function loadGeographyRanking() {
+    const chartElement =
+        document.getElementById("geo-ranking-chart");
+
+    if (!chartElement) return;
+
+    const requestNumber = ++geographyRequestNumber;
+
+    const measure = getGeographyMeasure();
+    const metric = getGeographyMetric();
+    const year = getGeographyYear();
+
+    setText(
+        "geo-selected-measure",
+        measure.startsWith("DALYs") ? "DALYs" : measure
+    );
+
+    setText("geo-selected-metric", metric);
+
+    if (typeof Plotly === "undefined") {
+        setText(
+            "geo-ranking-status",
+            "Chart library unavailable. Check your internet connection."
+        );
+
         return;
     }
 
+    if (geographyCountries.length === 0) {
+        showChartMessage(
+            chartElement,
+            "No country data is available."
+        );
+
+        return;
+    }
+
+    showChartMessage(
+        chartElement,
+        "Loading country rankings. This may take a little while..."
+    );
+
+    setText(
+        "geo-ranking-status",
+        `Loading ${measure} rankings for ${year}...`
+    );
+
     try {
-        await loadRiskIndicators();
+        const rankings = await fetchGeographyRankings(
+            geographyCountries,
+            measure,
+            metric,
+            year
+        );
 
-        initialiseRiskFactorControls();
+        if (requestNumber !== geographyRequestNumber) return;
 
-        await populateRiskCountryDropdown();
+        if (rankings.length === 0) {
+            showChartMessage(
+                chartElement,
+                `No ${measure.toLowerCase()} observations were returned for ${year}.`
+            );
 
-        await updateRiskCoverage();
+            setText(
+                "geo-ranking-status",
+                `No usable country observations found for ${year}.`
+            );
 
-        await loadRiskTrend();
+            return;
+        }
 
-        await loadRiskAggregates();
+        const topCountries = rankings
+            .slice(0, 20)
+            .reverse();
 
-    } catch (error) {
-        console.error("Risk factor initialisation error:", error);
+        const trace = {
+            x: topCountries.map(item => item.value),
+            y: topCountries.map(item => item.country),
+            type: "bar",
+            orientation: "h",
+            marker: {
+                color: "#177d83"
+            },
+            customdata: topCountries.map(item => [
+                item.lower,
+                item.upper
+            ]),
+            hovertemplate:
+                "<b>%{y}</b><br>" +
+                "Estimate: %{x:,.2f}<br>" +
+                "Lower estimate: %{customdata[0]:,.2f}<br>" +
+                "Upper estimate: %{customdata[1]:,.2f}" +
+                "<extra></extra>"
+        };
+
+        const layout = getPlotlyLayout(
+            `Highest 20 countries — ${measure} (${year})`,
+            getChartAxisLabel(measure, metric)
+        );
+
+        layout.xaxis = {
+            ...layout.xaxis,
+            title: getChartAxisLabel(measure, metric)
+        };
+
+        layout.yaxis = {
+            ...layout.yaxis,
+            title: "Country or territory",
+            automargin: true
+        };
+
+        layout.margin = {
+            l: 150,
+            r: 30,
+            t: 75,
+            b: 65
+        };
+
+        layout.showlegend = false;
+
+        clearChartContainer(chartElement);
+
+        await Plotly.react(
+            chartElement,
+            [trace],
+            layout,
+            getPlotlyConfig()
+        );
+
+        if (requestNumber !== geographyRequestNumber) return;
 
         setText(
-            "risk-trend-status",
-            `Risk factor data could not be loaded: ${error.message}`
+            "geo-ranking-status",
+            `${rankings.length} countries with observations · ${year} · Showing the 20 highest values · Source: IHME GBD`
         );
 
         setText(
-            "risk-aggregate-status",
-            "Aggregate information is currently unavailable."
+            "geo-ranking-description",
+            `Ranking of countries and territories by ${measure.toLowerCase()} (${metric}) in ${year}. Only locations with a reported observation are included.`
+        );
+
+    } catch (error) {
+        if (requestNumber !== geographyRequestNumber) return;
+
+        console.error("Geography ranking error:", error);
+
+        showChartMessage(
+            chartElement,
+            "Unable to load country rankings."
+        );
+
+        setText(
+            "geo-ranking-status",
+            `Unable to load rankings: ${error.message}`
         );
     }
 }
 
 
+// ============================================================
+// GEOGRAPHIC ANALYSIS — HISTORICAL COUNTRY COMPARISON
+// ============================================================
+
+async function loadGeographyTrends() {
+    const chartElement =
+        document.getElementById("geo-trend-chart");
+
+    if (!chartElement) return;
+
+    const measure = getGeographyMeasure();
+    const metric = getGeographyMetric();
+
+    const countries = getSelectedGeographyCountries();
+
+    if (typeof Plotly === "undefined") {
+        setText(
+            "geo-trend-status",
+            "Chart library unavailable. Check your internet connection."
+        );
+
+        return;
+    }
+
+    if (countries.length === 0) {
+        showChartMessage(
+            chartElement,
+            "Select at least one country to compare historical trends."
+        );
+
+        setText(
+            "geo-trend-status",
+            "No countries selected."
+        );
+
+        return;
+    }
+
+    setText(
+        "geo-trend-status",
+        `Loading historical ${measure.toLowerCase()} trends for ${countries.length} selected countries...`
+    );
+
+    try {
+        const results = await Promise.all(
+            countries.map(async country => {
+                try {
+                    const result = await fetchIHMECountryTrend(
+                        country,
+                        measure,
+                        metric
+                    );
+
+                    return {
+                        country,
+                        rows: getGeographyRows(result)
+                    };
+
+                } catch (error) {
+                    return {
+                        country,
+                        rows: [],
+                        error
+                    };
+                }
+            })
+        );
+
+        const traces = [];
+        const unavailable = [];
+
+        results.forEach(({ country, rows }) => {
+            const validRows = rows
+                .filter(row =>
+                    Number.isFinite(Number(row.year)) &&
+                    row.value !== null &&
+                    row.value !== undefined &&
+                    Number.isFinite(Number(row.value))
+                )
+                .sort(
+                    (a, b) => Number(a.year) - Number(b.year)
+                );
+
+            if (validRows.length === 0) {
+                unavailable.push(country);
+                return;
+            }
+
+            traces.push({
+                x: validRows.map(row => Number(row.year)),
+                y: validRows.map(row => Number(row.value)),
+                type: "scatter",
+                mode: "lines+markers",
+                name: country,
+                line: {
+                    width: 2.5
+                },
+                marker: {
+                    size: 5
+                },
+                hovertemplate:
+                    `<b>${country}</b><br>` +
+                    "Year: %{x}<br>" +
+                    "Estimate: %{y:,.2f}" +
+                    "<extra></extra>"
+            });
+        });
+
+        if (traces.length === 0) {
+            showChartMessage(
+                chartElement,
+                "No historical observations were returned for these countries."
+            );
+
+            setText(
+                "geo-trend-status",
+                "No usable historical observations found."
+            );
+
+            return;
+        }
+
+        const allYears = traces.flatMap(
+            trace => trace.x
+        );
+
+        const earliestYear = Math.min(...allYears);
+        const latestYear = Math.max(...allYears);
+
+        clearChartContainer(chartElement);
+
+        await Plotly.react(
+            chartElement,
+            traces,
+            getPlotlyLayout(
+                `${measure} — Country comparison`,
+                getChartAxisLabel(measure, metric)
+            ),
+            getPlotlyConfig()
+        );
+
+        let status =
+            `${traces.length} countries plotted · ${earliestYear}–${latestYear} · Source: IHME GBD`;
+
+        if (unavailable.length > 0) {
+            status +=
+                ` · No usable observations: ${unavailable.join(", ")}`;
+        }
+
+        setText("geo-trend-status", status);
+
+    } catch (error) {
+        console.error("Geography trend error:", error);
+
+        showChartMessage(
+            chartElement,
+            "Unable to load historical country comparisons."
+        );
+
+        setText(
+            "geo-trend-status",
+            `Unable to load country trends: ${error.message}`
+        );
+    }
+}
+
+
+// ============================================================
+// GEOGRAPHIC ANALYSIS — COUNTRY SEARCH
+// ============================================================
+
+function filterGeographyCountries() {
+    const search = (
+        document.getElementById("geo-country-search")?.value || ""
+    ).trim().toLowerCase();
+
+    const select =
+        document.getElementById("geo-countries");
+
+    if (!select) return;
+
+    const selected = new Set(
+        Array.from(select.selectedOptions)
+            .map(option => option.value)
+    );
+
+    select.innerHTML = "";
+
+    geographyCountries
+        .filter(item => {
+            const name = item.country || item.name || "";
+
+            return name.toLowerCase().includes(search);
+        })
+        .forEach(item => {
+            const country = item.country || item.name;
+
+            if (!country) return;
+
+            const option = document.createElement("option");
+
+            option.value = country;
+            option.textContent = country;
+            option.selected = selected.has(country);
+
+            select.appendChild(option);
+        });
+
+    setText(
+        "geo-trend-status",
+        `${select.options.length} matching countries. Select countries to compare.`
+    );
+}
+
+
+// ============================================================
+// GEOGRAPHIC ANALYSIS — EVENT LISTENERS
+// ============================================================
+
+function initialiseGeographyControls() {
+    const measure =
+        document.getElementById("geo-measure");
+
+    const metric =
+        document.getElementById("geo-metric");
+
+    const year =
+        document.getElementById("geo-year");
+
+    const countries =
+        document.getElementById("geo-countries");
+
+    const search =
+        document.getElementById("geo-country-search");
+
+    measure?.addEventListener("change", () => {
+        loadGeographyRanking();
+        loadGeographyTrends();
+    });
+
+    metric?.addEventListener("change", () => {
+        loadGeographyRanking();
+        loadGeographyTrends();
+    });
+
+    year?.addEventListener(
+        "change",
+        loadGeographyRanking
+    );
+
+    countries?.addEventListener(
+        "change",
+        loadGeographyTrends
+    );
+
+    search?.addEventListener(
+        "input",
+        debounce(filterGeographyCountries, 250)
+    );
+}
+
+
+// ============================================================
+// GEOGRAPHIC ANALYSIS — INITIALISATION
+// ============================================================
+
+async function initialiseGeography() {
+    if (!document.getElementById("geo-ranking-chart")) {
+        console.info(
+            "Geography section not found on this page."
+        );
+
+        return;
+    }
+
+    try {
+        await initialiseGeographyCountries();
+
+        initialiseGeographyControls();
+
+        await Promise.all([
+            loadGeographyRanking(),
+            loadGeographyTrends()
+        ]);
+
+        console.info(
+            "Geographic analysis successfully initialised."
+        );
+
+    } catch (error) {
+        console.error(
+            "Geography initialisation error:",
+            error
+        );
+
+        setText(
+            "geo-ranking-status",
+            `Geography could not be initialised: ${error.message}`
+        );
+
+        setText(
+            "geo-trend-status",
+            "Geographic trend data is currently unavailable."
+        );
+    }
+}
+
+
+// ============================================================
+// MORTALITY & IMPACT
+// ============================================================
+
+function mortalityMeasureLabel() {
+    return document.getElementById("mortality-measure")?.value || "Deaths";
+}
+
+function mortalityMetricLabel() {
+    return document.getElementById("mortality-metric")?.value || "Number";
+}
+
+function formatMortalityValue(value, decimals = 0) {
+    const number = Number(value);
+    return Number.isFinite(number)
+        ? number.toLocaleString(undefined, { maximumFractionDigits: decimals })
+        : "—";
+}
+
+async function loadMortalityImpact() {
+    const chart = document.getElementById("mortality-chart");
+    if (!chart) return;
+
+    const country = document.getElementById("mortality-country")?.value || "United Kingdom";
+    const measure = mortalityMeasureLabel();
+    const metric = mortalityMetricLabel();
+
+    if (typeof Plotly === "undefined") {
+        setText("mortality-status", "Chart library unavailable. Check your internet connection.");
+        return;
+    }
+
+    setText("mortality-status", `Loading ${measure} data for ${country}...`);
+    try {
+        const result = await fetchJSON(
+            `/api/data/ihme/trends?country=${encodeURIComponent(country)}` +
+            `&measure=${encodeURIComponent(measure)}&metric=${encodeURIComponent(metric)}`
+        );
+        const rows = (Array.isArray(result.data) ? result.data : [])
+            .filter(row => Number.isFinite(Number(row.year)) && Number.isFinite(Number(row.value)))
+            .sort((a, b) => Number(a.year) - Number(b.year));
+
+        if (rows.length === 0) {
+            showChartMessage(chart, `No ${measure.toLowerCase()} observations are available for ${country} using ${metric.toLowerCase()}.`);
+            ["mortality-latest", "mortality-change", "mortality-interval", "mortality-period"].forEach(id => setText(id, "—"));
+            setText("mortality-status", `No usable ${measure.toLowerCase()} observations found for ${country}.`);
+            return;
+        }
+
+        const first = rows[0];
+        const latest = rows[rows.length - 1];
+        const firstValue = Number(first.value);
+        const latestValue = Number(latest.value);
+        const change = firstValue === 0 ? null : ((latestValue - firstValue) / Math.abs(firstValue)) * 100;
+        const lower = Number(latest.lower_estimate);
+        const upper = Number(latest.upper_estimate);
+        const isRate = metric.toLowerCase() === "rate";
+        const unit = isRate ? " per 100,000" : "";
+
+        setText("mortality-latest", formatMortalityValue(latestValue, isRate ? 2 : 0));
+        setText("mortality-latest-description", `${country} · ${latest.year} · ${metric.toLowerCase()} ${measure.toLowerCase()}${unit}`);
+        setText("mortality-change", change === null ? "—" : `${change > 0 ? "+" : ""}${change.toFixed(1)}%`);
+        setText("mortality-change-description", change === null
+            ? `Cannot calculate change from a zero value in ${first.year}`
+            : `${first.year} to ${latest.year} · ${formatMortalityValue(firstValue, isRate ? 2 : 0)} to ${formatMortalityValue(latestValue, isRate ? 2 : 0)}`);
+        setText("mortality-interval", Number.isFinite(lower) && Number.isFinite(upper)
+            ? `${formatMortalityValue(lower, isRate ? 2 : 0)}–${formatMortalityValue(upper, isRate ? 2 : 0)}`
+            : "Not available");
+        setText("mortality-interval-description", `Latest ${latest.year} estimate · IHME uncertainty interval`);
+        setText("mortality-period", `${first.year}–${latest.year}`);
+        setText("mortality-observations", `${rows.length} annual observations · ${country}`);
+
+        const years = rows.map(row => Number(row.year));
+        const traces = [];
+        const lows = rows.map(row => Number(row.lower_estimate));
+        const highs = rows.map(row => Number(row.upper_estimate));
+        if (lows.every(Number.isFinite) && highs.every(Number.isFinite)) {
+            traces.push({ x: years, y: highs, type: "scatter", mode: "lines", line: { width: 0 }, hoverinfo: "skip", showlegend: false });
+            traces.push({ x: years, y: lows, type: "scatter", mode: "lines", line: { width: 0 }, fill: "tonexty", fillcolor: "rgba(23, 125, 131, 0.14)", hoverinfo: "skip", showlegend: false });
+        }
+        traces.push({
+            x: years,
+            y: rows.map(row => Number(row.value)),
+            type: "scatter",
+            mode: "lines+markers",
+            name: measure.startsWith("DALYs") ? "DALYs" : measure,
+            line: { color: "#177d83", width: 3 },
+            marker: { size: 5 },
+            hovertemplate: "Year: %{x}<br>Estimate: %{y:,.2f}<extra></extra>"
+        });
+
+        clearChartContainer(chart);
+        await Plotly.react(
+            chart,
+            traces,
+            getPlotlyLayout(`${measure.startsWith("DALYs") ? "DALYs" : measure} over time — ${country}`, `${metric}${unit}`),
+            getPlotlyConfig()
+        );
+        setText("mortality-status", `${rows.length} annual estimates · ${first.year}–${latest.year} · Shaded band shows the IHME uncertainty interval · Source: IHME GBD`);
+    } catch (error) {
+        console.error("Mortality and impact error:", error);
+        showChartMessage(chart, "Unable to load mortality and impact data.");
+        setText("mortality-status", `Mortality and impact data unavailable: ${error.message}`);
+    }
+}
+
+async function initialiseMortalityImpact() {
+    const countrySelect = document.getElementById("mortality-country");
+    if (!countrySelect) return;
+
+    const result = await fetchJSON("/api/data/ihme/countries");
+    const countries = result.countries || [];
+    countrySelect.innerHTML = "";
+    countries.forEach(item => {
+        const name = item.country || item.name;
+        if (!name) return;
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        countrySelect.appendChild(option);
+    });
+    if (countries.some(item => item.country === "United Kingdom")) {
+        countrySelect.value = "United Kingdom";
+    }
+
+    countrySelect.addEventListener("change", loadMortalityImpact);
+    document.getElementById("mortality-measure")?.addEventListener("change", loadMortalityImpact);
+    document.getElementById("mortality-metric")?.addEventListener("change", loadMortalityImpact);
+    await loadMortalityImpact();
+}
+
+
+// ============================================================
+// FUTURE PREVALENCE TREND PROJECTION
+// ============================================================
+
+function fitLinearProjection(rows) {
+    const meanYear = rows.reduce((sum, row) => sum + Number(row.year), 0) / rows.length;
+    const meanValue = rows.reduce((sum, row) => sum + Number(row.value), 0) / rows.length;
+    let numerator = 0;
+    let denominator = 0;
+
+    rows.forEach(row => {
+        const yearDifference = Number(row.year) - meanYear;
+        numerator += yearDifference * (Number(row.value) - meanValue);
+        denominator += yearDifference ** 2;
+    });
+
+    const slope = denominator === 0 ? 0 : numerator / denominator;
+    return {
+        slope,
+        intercept: meanValue - slope * meanYear,
+        predict: year => Math.max(0, slope * year + (meanValue - slope * meanYear))
+    };
+}
+
+function formatProjectionValue(value, metric) {
+    return Number(value).toLocaleString(undefined, {
+        maximumFractionDigits: metric === "Rate" ? 2 : 0
+    });
+}
+
+async function loadPrevalenceProjection() {
+    const chart = document.getElementById("projection-chart");
+    if (!chart) return;
+
+    const country = document.getElementById("projection-country")?.value || "United Kingdom";
+    const metric = document.getElementById("projection-metric")?.value || "Number";
+    const windowSetting = document.getElementById("projection-window")?.value || "20";
+    const horizon = Number(document.getElementById("projection-horizon")?.value || 2050);
+
+    if (typeof Plotly === "undefined") {
+        setText("projection-status", "Chart library unavailable. Check your internet connection.");
+        return;
+    }
+
+    setText("projection-status", `Loading historical prevalence for ${country}...`);
+    try {
+        const result = await fetchJSON(
+            `/api/data/ihme/trends?country=${encodeURIComponent(country)}` +
+            `&measure=Prevalence&metric=${encodeURIComponent(metric)}`
+        );
+        const observations = (Array.isArray(result.data) ? result.data : [])
+            .filter(row => Number.isFinite(Number(row.year)) && Number.isFinite(Number(row.value)))
+            .sort((a, b) => Number(a.year) - Number(b.year));
+
+        if (observations.length < 2) {
+            showChartMessage(chart, `At least two historical prevalence estimates are needed for ${country}.`);
+            setText("projection-status", `Insufficient historical data for ${country}.`);
+            return;
+        }
+
+        const latest = observations[observations.length - 1];
+        const count = windowSetting === "all"
+            ? observations.length
+            : Math.min(Number(windowSetting), observations.length);
+        const training = observations.slice(-count);
+        const model = fitLinearProjection(training);
+        const forecast = [];
+        for (let year = Number(latest.year) + 1; year <= horizon; year += 1) {
+            forecast.push({ year, value: model.predict(year) });
+        }
+
+        if (horizon < Number(latest.year)) {
+            setText("projection-status", `The selected horizon (${horizon}) is earlier than the latest observed year (${latest.year}). Choose a later horizon.`);
+            return;
+        }
+
+        const projectedValue = horizon === Number(latest.year)
+            ? Number(latest.value)
+            : model.predict(horizon);
+        const change = Number(latest.value) === 0
+            ? null
+            : ((projectedValue - Number(latest.value)) / Math.abs(Number(latest.value))) * 100;
+        const slopeLabel = `${model.slope > 0 ? "+" : ""}${formatProjectionValue(model.slope, metric)}`;
+        const windowLabel = windowSetting === "all" ? "all available years" : `latest ${count} years`;
+
+        setText("projection-estimate", formatProjectionValue(projectedValue, metric));
+        setText("projection-estimate-description", `${country} · ${horizon} · ${metric === "Rate" ? "IHME reported rate" : "estimated people"}`);
+        setText("projection-change", change === null ? "—" : `${change > 0 ? "+" : ""}${change.toFixed(1)}%`);
+        setText("projection-change-description", `${latest.year} observed to ${horizon} projected · ${formatProjectionValue(Number(latest.value), metric)} to ${formatProjectionValue(projectedValue, metric)}`);
+        setText("projection-data-year", latest.year);
+        setText("projection-observation-count", `${observations.length} annual IHME estimates · ${country}`);
+        setText("projection-slope", slopeLabel);
+        setText("projection-slope-description", `${metric === "Rate" ? "rate" : "people"} per year · fitted to ${windowLabel}`);
+
+        const traces = [{
+            x: observations.map(row => Number(row.year)),
+            y: observations.map(row => Number(row.value)),
+            type: "scatter",
+            mode: "lines",
+            name: "Observed IHME estimate",
+            line: { color: "#177d83", width: 3 },
+            hovertemplate: "Year: %{x}<br>Observed: %{y:,.2f}<extra></extra>"
+        }];
+        if (forecast.length > 0) {
+            traces.push({
+                x: [Number(latest.year), ...forecast.map(row => row.year)],
+                y: [Number(latest.value), ...forecast.map(row => row.value)],
+                type: "scatter",
+                mode: "lines",
+                name: "Linear trend extension",
+                line: { color: "#75639a", width: 3, dash: "dot" },
+                hovertemplate: "Year: %{x}<br>Trend extension: %{y:,.2f}<extra></extra>"
+            });
+        }
+
+        clearChartContainer(chart);
+        await Plotly.react(
+            chart,
+            traces,
+            getPlotlyLayout(
+                `Prevalence trend extension — ${country}`,
+                getChartAxisLabel("Prevalence", metric)
+            ),
+            getPlotlyConfig()
+        );
+        setText("projection-status", `Observed: ${observations[0].year}–${latest.year} · Trend fitted to ${windowLabel} · Extension to ${horizon} · No forecast uncertainty interval · Source: IHME GBD historical estimates`);
+    } catch (error) {
+        console.error("Prevalence projection error:", error);
+        showChartMessage(chart, "Unable to load historical prevalence data.");
+        setText("projection-status", `Projection unavailable: ${error.message}`);
+    }
+}
+
+async function initialisePrevalenceProjection() {
+    const countrySelect = document.getElementById("projection-country");
+    if (!countrySelect) return;
+
+    const result = await fetchJSON("/api/data/ihme/countries");
+    const countries = result.countries || [];
+    countrySelect.innerHTML = "";
+    countries.forEach(item => {
+        const name = item.country || item.name;
+        if (!name) return;
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        countrySelect.appendChild(option);
+    });
+    if (countries.some(item => item.country === "United Kingdom")) {
+        countrySelect.value = "United Kingdom";
+    }
+
+    ["projection-country", "projection-metric", "projection-window", "projection-horizon"]
+        .forEach(id => document.getElementById(id)?.addEventListener("change", loadPrevalenceProjection));
+    await loadPrevalenceProjection();
+}
+
+
+// ============================================================
+// DATA EXPLORER
+// ============================================================
+
+const dataExplorerState = {
+    dataset: "",
+    page: 1,
+    pageSize: 25,
+    search: "",
+    columns: [],
+    rows: [],
+    requestId: 0
+};
+
+function renderDataExplorerRows(columns, rows) {
+    const head = document.getElementById("data-explorer-head");
+    const body = document.getElementById("data-explorer-body");
+    if (!head || !body) return;
+
+    head.replaceChildren();
+    body.replaceChildren();
+
+    if (!columns.length || !rows.length) {
+        const emptyRow = document.createElement("tr");
+        const emptyCell = document.createElement("td");
+        emptyCell.className = "table-empty";
+        emptyCell.colSpan = Math.max(columns.length, 1);
+        emptyCell.textContent = columns.length
+            ? "No records match this search."
+            : "No columns are available for this dataset.";
+        emptyRow.appendChild(emptyCell);
+        body.appendChild(emptyRow);
+        return;
+    }
+
+    const headerRow = document.createElement("tr");
+    columns.forEach(column => {
+        const heading = document.createElement("th");
+        heading.scope = "col";
+        heading.textContent = column.replaceAll("_", " ");
+        headerRow.appendChild(heading);
+    });
+    head.appendChild(headerRow);
+
+    rows.forEach(row => {
+        const tableRow = document.createElement("tr");
+        columns.forEach(column => {
+            const cell = document.createElement("td");
+            const value = row[column];
+            cell.textContent = value === null || value === undefined
+                ? "—"
+                : typeof value === "object"
+                    ? JSON.stringify(value)
+                    : String(value);
+            tableRow.appendChild(cell);
+        });
+        body.appendChild(tableRow);
+    });
+}
+
+async function loadDataExplorerPage() {
+    if (!dataExplorerState.dataset) return;
+    const requestId = ++dataExplorerState.requestId;
+    const status = document.getElementById("data-explorer-status");
+    setText("data-explorer-status", "Loading records…");
+
+    const query = new URLSearchParams({
+        dataset: dataExplorerState.dataset,
+        search: dataExplorerState.search,
+        page: String(dataExplorerState.page),
+        page_size: String(dataExplorerState.pageSize)
+    });
+
+    try {
+        const result = await fetchJSON(`/api/data/explorer?${query}`);
+        if (requestId !== dataExplorerState.requestId) return;
+
+        dataExplorerState.columns = result.columns || [];
+        dataExplorerState.rows = result.rows || [];
+        renderDataExplorerRows(dataExplorerState.columns, dataExplorerState.rows);
+
+        const filtered = Number(result.filtered_records) || 0;
+        const total = Number(result.total_records) || 0;
+        const firstRecord = filtered === 0
+            ? 0
+            : ((result.page - 1) * result.page_size) + 1;
+        const lastRecord = Math.min(result.page * result.page_size, filtered);
+        const pageCount = Math.max(1, Math.ceil(filtered / result.page_size));
+
+        setText(
+            "data-explorer-summary",
+            `Showing ${formatNumber(firstRecord)}–${formatNumber(lastRecord)} of ` +
+            `${formatNumber(filtered)} matching rows · ${formatNumber(total)} total records · ` +
+            `${dataExplorerState.columns.length} fields`
+        );
+        setText("data-explorer-page-label", `Page ${result.page} of ${pageCount}`);
+        setText("data-explorer-status", "");
+
+        const previous = document.getElementById("data-explorer-previous");
+        const next = document.getElementById("data-explorer-next");
+        const exportButton = document.getElementById("data-explorer-export");
+        if (previous) previous.disabled = result.page <= 1;
+        if (next) next.disabled = result.page >= pageCount;
+        if (exportButton) exportButton.disabled = dataExplorerState.rows.length === 0;
+    } catch (error) {
+        if (requestId !== dataExplorerState.requestId) return;
+        renderDataExplorerRows([], []);
+        setText("data-explorer-summary", "Dataset records are unavailable.");
+        setText(status?.id || "data-explorer-status", error.message);
+        document.getElementById("data-explorer-previous")?.setAttribute("disabled", "");
+        document.getElementById("data-explorer-next")?.setAttribute("disabled", "");
+        document.getElementById("data-explorer-export")?.setAttribute("disabled", "");
+    }
+}
+
+function exportDataExplorerPage() {
+    const { columns, rows, dataset, page } = dataExplorerState;
+    if (!columns.length || !rows.length) return;
+
+    const escapeCsv = value => {
+        let text = value === null || value === undefined ? "" : String(value);
+        if (typeof value === "string" && /^[\t\r ]*[=+@-]/.test(text)) {
+            text = `'${text}`;
+        }
+        return `"${text.replaceAll('"', '""')}"`;
+    };
+    const csv = [
+        columns.map(escapeCsv).join(","),
+        ...rows.map(row => columns.map(column => escapeCsv(row[column])).join(","))
+    ].join("\r\n");
+    const blob = new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${dataset}-page-${page}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+}
+
+async function initialiseDataExplorer() {
+    const datasetSelect = document.getElementById("data-explorer-dataset");
+    const searchInput = document.getElementById("data-explorer-search");
+    const pageSizeSelect = document.getElementById("data-explorer-page-size");
+    if (!datasetSelect || !searchInput || !pageSizeSelect) return;
+
+    const status = await fetchJSON("/api/data/status");
+    const datasets = (status.datasets || []).filter(item =>
+        item.status === "available" && item.records > 0
+    );
+    setText(
+        "data-explorer-dataset-count",
+        `${datasets.length} datasets · ${formatNumber(status.total_records)} records`
+    );
+    datasetSelect.replaceChildren();
+
+    datasets.forEach(dataset => {
+        const option = document.createElement("option");
+        option.value = dataset.table;
+        option.textContent = `${dataset.name} (${formatNumber(dataset.records)})`;
+        datasetSelect.appendChild(option);
+    });
+
+    if (!datasets.length) {
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = "No datasets available";
+        datasetSelect.appendChild(option);
+        setText("data-explorer-status", "Connect a research dataset to begin browsing.");
+        return;
+    }
+
+    const preferred = datasets.find(item => item.table === "ihme_dementia");
+    dataExplorerState.dataset = preferred?.table || datasets[0].table;
+    datasetSelect.value = dataExplorerState.dataset;
+
+    datasetSelect.addEventListener("change", () => {
+        dataExplorerState.dataset = datasetSelect.value;
+        dataExplorerState.page = 1;
+        loadDataExplorerPage();
+    });
+
+    let searchTimer;
+    searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+            dataExplorerState.search = searchInput.value.trim();
+            dataExplorerState.page = 1;
+            loadDataExplorerPage();
+        }, 250);
+    });
+
+    pageSizeSelect.addEventListener("change", () => {
+        dataExplorerState.pageSize = Number(pageSizeSelect.value) || 25;
+        dataExplorerState.page = 1;
+        loadDataExplorerPage();
+    });
+
+    document.getElementById("data-explorer-previous")?.addEventListener("click", () => {
+        if (dataExplorerState.page <= 1) return;
+        dataExplorerState.page -= 1;
+        loadDataExplorerPage();
+    });
+    document.getElementById("data-explorer-next")?.addEventListener("click", () => {
+        dataExplorerState.page += 1;
+        loadDataExplorerPage();
+    });
+    document.getElementById("data-explorer-export")?.addEventListener(
+        "click",
+        exportDataExplorerPage
+    );
+
+    await loadDataExplorerPage();
+}
+
+
+// ============================================================
+// RESEARCH ASSISTANT PREVIEW
+// ============================================================
+
+let assistantConversation = [];
+
+function setAssistantResponse(answer, source = "", citations = [], dataSources = []) {
+    renderAssistantAnswer(answer);
+    setText("assistant-source", source);
+
+    const dataSourceList = document.getElementById("assistant-data-sources");
+    if (dataSourceList) {
+        dataSourceList.replaceChildren();
+        dataSources.forEach(sourceLabel => {
+            const item = document.createElement("li");
+            item.textContent = sourceLabel;
+            dataSourceList.appendChild(item);
+        });
+    }
+
+    const citationList = document.getElementById("assistant-citations");
+    if (!citationList) return;
+    citationList.replaceChildren();
+
+    citations.forEach(citation => {
+        try {
+            const url = new URL(citation.url);
+            if (url.protocol !== "https:" && url.protocol !== "http:") return;
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = url.href;
+            link.textContent = citation.title || url.hostname;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            item.appendChild(link);
+            citationList.appendChild(item);
+        } catch {
+            // Ignore malformed citation URLs returned by the external service.
+        }
+    });
+}
+
+// Render the small Markdown subset used by model replies without injecting HTML.
+function renderAssistantAnswer(markdown) {
+    const container = document.getElementById("assistant-answer");
+    if (!container) return;
+    container.replaceChildren();
+
+    let paragraphLines = [];
+    let tableLines = [];
+    let list = null;
+
+    const appendInlineText = (parent, text) => {
+        const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*)/g;
+        let position = 0;
+        for (const match of text.matchAll(pattern)) {
+            parent.append(document.createTextNode(text.slice(position, match.index)));
+            const token = match[0];
+            const emphasis = document.createElement(
+                token.startsWith("**") ? "strong" : "em"
+            );
+            emphasis.textContent = token.startsWith("**")
+                ? token.slice(2, -2)
+                : token.slice(1, -1);
+            parent.appendChild(emphasis);
+            position = match.index + token.length;
+        }
+        parent.append(document.createTextNode(text.slice(position)));
+    };
+
+    const flushParagraph = () => {
+        if (!paragraphLines.length) return;
+        const paragraph = document.createElement("p");
+        paragraphLines.forEach((line, index) => {
+            if (index) paragraph.appendChild(document.createElement("br"));
+            appendInlineText(paragraph, line);
+        });
+        container.appendChild(paragraph);
+        paragraphLines = [];
+    };
+
+    const flushTable = () => {
+        if (tableLines.length < 2) {
+            paragraphLines.push(...tableLines);
+            tableLines = [];
+            return;
+        }
+
+        const parseRow = line => line.trim().replace(/^\|/, "").replace(/\|$/, "")
+            .split("|").map(cell => cell.trim());
+        const parsedRows = tableLines.map(parseRow);
+        const headerCells = parsedRows[0];
+        const isDivider = parsedRows[1].every(cell => /^:?-{3,}:?$/.test(cell));
+        if (!isDivider) {
+            paragraphLines.push(...tableLines);
+            tableLines = [];
+            return;
+        }
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "assistant-table-wrap";
+        const table = document.createElement("table");
+        table.className = "assistant-table";
+        const thead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+        headerCells.forEach(value => {
+            const cell = document.createElement("th");
+            cell.scope = "col";
+            appendInlineText(cell, value);
+            headerRow.appendChild(cell);
+        });
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+        parsedRows.slice(2).forEach(row => {
+            const tableRow = document.createElement("tr");
+            headerCells.forEach((_, index) => {
+                const cell = document.createElement("td");
+                appendInlineText(cell, row[index] || "");
+                tableRow.appendChild(cell);
+            });
+            tbody.appendChild(tableRow);
+        });
+        table.appendChild(tbody);
+        wrapper.appendChild(table);
+        container.appendChild(wrapper);
+        tableLines = [];
+    };
+
+    for (const line of String(markdown || "").split(/\r?\n/)) {
+        if (/^\s*\|.*\|\s*$/.test(line)) {
+            flushParagraph();
+            list = null;
+            tableLines.push(line);
+            continue;
+        }
+        flushTable();
+        const item = line.match(/^\s*[-*]\s+(.+)$/);
+        if (item) {
+            flushParagraph();
+            if (!list) {
+                list = document.createElement("ul");
+                container.appendChild(list);
+            }
+            const listItem = document.createElement("li");
+            appendInlineText(listItem, item[1]);
+            list.appendChild(listItem);
+        } else if (!line.trim()) {
+            flushParagraph();
+            list = null;
+        } else {
+            list = null;
+            paragraphLines.push(line);
+        }
+    }
+    flushTable();
+    flushParagraph();
+}
+
+function getSectionControlSummary(section) {
+    if (!section) return "";
+    return [...section.querySelectorAll("select, input")]
+        .map(control => {
+            const label = section.querySelector(`label[for="${control.id}"]`);
+            const value = control.multiple
+                ? [...control.selectedOptions].map(option => option.textContent.trim()).join(", ")
+                : control.selectedOptions?.[0]?.textContent.trim() || control.value;
+            return label && value ? `${label.textContent.trim()}: ${value}` : "";
+        })
+        .filter(Boolean)
+        .join("; ");
+}
+
+function getChartExplanation(button) {
+    const chart = document.getElementById(button.dataset.explainChart);
+    const section = chart?.closest("section");
+    const sectionTitle = section?.querySelector(".section-heading h2")?.textContent.trim()
+        || "Dashboard chart";
+    const chartTitle = chart?.layout?.title?.text || sectionTitle;
+    const controls = getSectionControlSummary(section);
+    const traceLines = [];
+
+    (chart?.data || []).forEach(trace => {
+        const xValues = Array.isArray(trace.x) ? trace.x : [];
+        const yValues = Array.isArray(trace.y) ? trace.y : [];
+        const length = Math.min(xValues.length, yValues.length);
+        if (!length) return;
+        const numericPoints = yValues
+            .map((value, index) => ({ x: xValues[index], raw: value, y: Number(value) }))
+            .filter(point => point.raw !== null && point.raw !== undefined
+                && point.raw !== "" && Number.isFinite(point.y));
+        const step = Math.max(1, Math.ceil(length / 35));
+        const points = [];
+        for (let index = 0; index < length; index += step) {
+            points.push(`${xValues[index]}: ${yValues[index]}`);
+        }
+        if ((length - 1) % step !== 0) {
+            points.push(`${xValues[length - 1]}: ${yValues[length - 1]}`);
+        }
+        let summary = "";
+        if (numericPoints.length) {
+            const values = numericPoints.map(point => point.y);
+            const first = numericPoints[0];
+            const last = numericPoints[numericPoints.length - 1];
+            const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+            const displayNumber = value => Number(value.toPrecision(8)).toLocaleString("en-GB");
+            summary = `; summary across ${values.length} numeric points: first ${first.x}=${first.y}, last ${last.x}=${last.y}, minimum ${Math.min(...values)}, maximum ${Math.max(...values)}, mean ${displayNumber(mean)}`;
+            const xYears = numericPoints.map(point => Number(point.x));
+            if (xYears.every(Number.isFinite) && xYears.length > 1
+                && xYears[xYears.length - 1] > xYears[0]) {
+                const change = last.y - first.y;
+                const percentChange = first.y === 0 ? null : (change / Math.abs(first.y)) * 100;
+                summary += `; first-to-last change ${displayNumber(change)}${percentChange === null ? "" : ` (${percentChange.toFixed(2)}%)`}`;
+                const meanX = xYears.reduce((sum, value) => sum + value, 0) / xYears.length;
+                const meanY = values.reduce((sum, value) => sum + value, 0) / values.length;
+                const varianceX = xYears.reduce((sum, value) => sum + ((value - meanX) ** 2), 0);
+                const covariance = xYears.reduce(
+                    (sum, value, index) => sum + ((value - meanX) * (values[index] - meanY)),
+                    0
+                );
+                if (varianceX > 0) {
+                    summary += `; fitted linear slope ${displayNumber(covariance / varianceX)} per x-axis unit`;
+                }
+            }
+        }
+        traceLines.push(`${trace.name || "Series"}: ${points.join("; ")}${summary}`);
+    });
+
+    const source = section?.querySelector(".eyebrow")?.textContent.trim() || "Dashboard dataset";
+    const xAxisTitle = chart?.layout?.xaxis?.title?.text || "";
+    const yAxisTitle = chart?.layout?.yaxis?.title?.text || "";
+    const context = [
+        `Source: ${source}`,
+        `Chart title: ${chartTitle}`,
+        xAxisTitle ? `X-axis: ${xAxisTitle}` : "",
+        yAxisTitle ? `Y-axis and units: ${yAxisTitle}` : "",
+        controls ? `Selected settings: ${controls}` : "",
+        traceLines.length ? `Visible chart series:\n${traceLines.join("\n")}` : "The chart has no rendered data series yet."
+    ].filter(Boolean).join("\n").slice(0, 12000);
+    const selectionSummary = [source, controls].filter(Boolean).join("; ");
+
+    return {
+        title: sectionTitle,
+        context,
+        question: `Explain the “${sectionTitle}” chart currently shown (${selectionSummary}). Describe what the selected measure and units represent, summarize the visible pattern or comparison using the plotted values, and explain what it means in context. State the data source and important limitations, including uncertainty or non-causal interpretation where relevant. Do not invent values.`
+    };
+}
+
+function getDataExplorerExplanation() {
+    const dataset = document.getElementById("data-explorer-dataset");
+    const datasetName = dataset?.selectedOptions?.[0]?.textContent.trim() || "selected dataset";
+    const rows = dataExplorerState.rows.slice(0, 15);
+    const context = [
+        `Dataset: ${datasetName} (${dataExplorerState.dataset})`,
+        `Visible table fields: ${dataExplorerState.columns.join(", ")}`,
+        `Current page rows (${rows.length}): ${JSON.stringify(rows)}`
+    ].join("\n").slice(0, 12000);
+    return {
+        context,
+        question: `Explain the “${datasetName}” table shown in the Data Explorer. Describe what the dataset and its fields represent, interpret the visible rows and values, and explain the source coverage and limitations. Distinguish this dataset's meaning from other sources if definitions differ. Do not infer more than the displayed data supports.`
+    };
+}
+
+function initialiseResearchAssistant() {
+    const form = document.getElementById("assistant-form");
+    const input = document.getElementById("assistant-question");
+    const submit = document.getElementById("assistant-submit");
+    if (!form || !input || !submit) return;
+
+    document.querySelectorAll("[data-assistant-question]").forEach(button => {
+        button.addEventListener("click", () => {
+            input.value = button.dataset.assistantQuestion || "";
+            input.focus();
+        });
+    });
+
+    const submitVisualQuestion = (question, context) => {
+        assistantVisualContext = context;
+        input.value = question;
+        document.getElementById("assistant")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        form.requestSubmit();
+    };
+
+    document.querySelectorAll("[data-explain-chart]").forEach(button => {
+        button.addEventListener("click", () => {
+            const explanation = getChartExplanation(button);
+            submitVisualQuestion(explanation.question, explanation.context);
+        });
+    });
+
+    document.getElementById("data-explorer-explain")?.addEventListener("click", () => {
+        const explanation = getDataExplorerExplanation();
+        submitVisualQuestion(explanation.question, explanation.context);
+    });
+
+    fetchJSON("/api/assistant/status")
+        .then(status => {
+            setText(
+                "assistant-service-status",
+                status.configured
+                    ? `${status.requires_key === false ? "Local model selected" : "API key configured"} · ${status.model}`
+                    : `${status.provider} setup required`
+            );
+            if (!status.configured) {
+                const keyName = status.provider === "OpenAI"
+                    ? "OPENAI_API_KEY"
+                    : "OPENROUTER_API_KEY";
+                setText("assistant-status", `Add ${keyName} to the local .env file and restart the backend.`);
+            } else if (status.requires_key === false) {
+                setText("assistant-status", "Start the Ollama app locally to use the selected model. No API key is needed.");
+            }
+        })
+        .catch(() => {
+            setText("assistant-service-status", "AI service status unavailable");
+            setText("assistant-status", "Could not check the AI service. Confirm the backend is running.");
+        });
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const question = input.value.trim();
+        if (!question) return;
+
+        submit.disabled = true;
+        setText("assistant-status", "Sending your question and selected data context to the AI service...");
+        setAssistantResponse("Preparing a response...", "");
+        try {
+            const country = document.getElementById("trend-country")?.value || "United Kingdom";
+            const metric = document.getElementById("trend-metric")?.value || "Number";
+            const projectionCountry = document.getElementById("projection-country")?.value || "United Kingdom";
+            const projectionMetric = document.getElementById("projection-metric")?.value || "Number";
+            const projectionWindow = document.getElementById("projection-window")?.value || "20";
+            const projectionHorizon = Number(document.getElementById("projection-horizon")?.value || 2050);
+            const response = await fetch(`${API_BASE_URL}/api/assistant/ask`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    question,
+                    country,
+                    metric,
+                    projection_country: projectionCountry,
+                    projection_metric: projectionMetric,
+                    projection_window: projectionWindow,
+                    projection_horizon: projectionHorizon,
+                    chart_context: assistantVisualContext,
+                    history: assistantConversation.slice(-8)
+                })
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.detail || `Request failed (${response.status})`);
+            }
+
+            assistantConversation.push(
+                { role: "user", content: question },
+                { role: "assistant", content: result.answer }
+            );
+            assistantConversation = assistantConversation.slice(-8);
+            setAssistantResponse(result.answer, result.source, result.citations || [], result.data_sources || []);
+            setText("assistant-status", "Response ready. Check the data source and methodology notes alongside it.");
+            assistantVisualContext = "";
+        } catch (error) {
+            console.error("Research assistant preview error:", error);
+            setAssistantResponse(`The assistant couldn't answer: ${error.message}`, "");
+            setText("assistant-status", `Data request failed: ${error.message}`);
+            assistantVisualContext = "";
+        } finally {
+            submit.disabled = false;
+        }
+    });
+}
+
+
+// ============================================================
 // DASHBOARD INITIALISATION
+// ============================================================
 
 async function initialiseDashboard() {
     initialiseGlobalPrevalence();
+    initialiseResearchAssistant();
+
+    // Initialise each dashboard section independently.
+    // A problem in one section should not stop the others.
 
     try {
         await loadConnectionStatus();
+    } catch (error) {
+        console.error(
+            "Connection status failed:",
+            error
+        );
+    }
 
+    try {
         await loadDatabaseStatus();
+    } catch (error) {
+        setText(
+            "data-integration-status",
+            "Database status unavailable"
+        );
 
+        console.error(
+            "Database status failed:",
+            error
+        );
+    }
+
+    try {
         await loadUKPrevalence();
+    } catch (error) {
+        console.error(
+            "UK prevalence failed:",
+            error
+        );
+    }
 
+    try {
         await populateCountryDropdown();
 
         initialiseChartControls();
 
         await loadTrendChart();
 
+    } catch (error) {
+        setText(
+            "chart-status",
+            `IHME chart unavailable: ${error.message}`
+        );
+
+        console.error(
+            "IHME chart initialisation failed:",
+            error
+        );
+    }
+
+    try {
         await populateDemographicCountryDropdown();
 
         initialiseDemographicControls();
 
         await loadDemographicChart();
 
-        await initialiseRiskFactors();
-
-        console.info(
-            "Alzheimer's Research Platform successfully initialised."
-        );
-
     } catch (error) {
         setText(
-            "data-integration-status",
-            "Some dashboard data could not be loaded"
-        );
-
-        setText(
-            "chart-status",
-            `Dashboard loading error: ${error.message}`
+            "demographic-status",
+            `Demographic data unavailable: ${error.message}`
         );
 
         console.error(
-            "Dashboard initialisation error:",
+            "Demographics initialisation failed:",
             error
         );
     }
+
+    try {
+        await initialiseRiskFactors();
+
+    } catch (error) {
+        setText(
+            "risk-trend-status",
+            `Risk factor data unavailable: ${error.message}`
+        );
+
+        console.error(
+            "Risk factor initialisation failed:",
+            error
+        );
+    }
+
+    try {
+        await initialiseGeography();
+
+    } catch (error) {
+        setText(
+            "geo-ranking-status",
+            `Geographic analysis unavailable: ${error.message}`
+        );
+
+        console.error(
+            "Geography initialisation failed:",
+            error
+        );
+    }
+
+    try {
+        await initialiseMortalityImpact();
+    } catch (error) {
+        setText("mortality-status", `Mortality and impact data unavailable: ${error.message}`);
+        console.error("Mortality and impact initialisation failed:", error);
+    }
+
+    try {
+        await initialisePrevalenceProjection();
+    } catch (error) {
+        setText("projection-status", `Projection unavailable: ${error.message}`);
+        console.error("Projection initialisation failed:", error);
+    }
+
+    try {
+        await initialiseDataExplorer();
+    } catch (error) {
+        setText("data-explorer-dataset-count", "Dataset list unavailable");
+        setText("data-explorer-status", error.message);
+        console.error("Data explorer initialisation failed:", error);
+    }
+
+    updatePlotTheme();
+
+    console.info(
+        "Alzheimer's Research Platform initialisation completed."
+    );
 }
 
 
+// ============================================================
 // START APPLICATION
+// ============================================================
 
 document.addEventListener(
     "DOMContentLoaded",
-    initialiseDashboard
+    () => {
+        initialiseThemeToggle();
+        initialiseSectionNavigation();
+        initialiseDashboard();
+    }
 );

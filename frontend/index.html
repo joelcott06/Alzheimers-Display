@@ -1,19 +1,16 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alzheimer's Research Platform</title>
-
-    <link rel="stylesheet" href="css/style.css?v=5">
+    <link rel="stylesheet" href="css/style.css?v=12">
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
-
 <body>
 <div class="app-layout">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="brand">
             <div class="brand-icon">A</div>
@@ -25,30 +22,32 @@
 
         <div class="nav-label">RESEARCH</div>
         <nav>
-            <a href="#overview" class="nav-link active">◈ Overview</a>
-            <a href="#demographics" class="nav-link">◉ Demographics</a>
-            <a href="#risk-factors" class="nav-link">⌁ Risk factors</a>
-            <a href="#geography" class="nav-link">◎ Geographic analysis</a>
-            <a href="#mortality" class="nav-link">♡ Mortality & impact</a>
-            <a href="#projections" class="nav-link">↗ Future projections</a>
+            <a href="#overview" class="nav-link" data-section-link>◈ Overview</a>
+            <a href="#demographics" class="nav-link" data-section-link>◉ Demographics</a>
+            <a href="#risk-factors" class="nav-link" data-section-link>⌁ Risk factors</a>
+            <a href="#geography" class="nav-link" data-section-link>◎ Geographic analysis</a>
+            <a href="#mortality" class="nav-link" data-section-link>♡ Mortality & impact</a>
+            <a href="#projections" class="nav-link" data-section-link>↗ Future projections</a>
         </nav>
 
         <div class="nav-label">INTELLIGENCE</div>
         <nav>
-            <a href="#assistant" class="nav-link">✧ AI research assistant</a>
-            <a href="#data" class="nav-link">▤ Data explorer</a>
+            <a href="#data" class="nav-link" data-section-link>▤ Data explorer</a>
+            <a href="#assistant" class="nav-link" data-section-link>AI research assistant</a>
         </nav>
 
         <div class="sidebar-footer">
             <span class="status-dot"></span>
             Local research environment
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="true">
+                <span aria-hidden="true">◐</span>
+                <span id="theme-toggle-label">Light mode</span>
+            </button>
         </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- HEADER -->
         <header class="topbar">
             <div>
                 <span class="eyebrow">RESEARCH & ANALYTICS</span>
@@ -98,19 +97,16 @@
                 <strong id="global-prevalence">—</strong>
                 <p id="global-prevalence-description">Awaiting verified data</p>
             </article>
-
             <article class="kpi-card">
                 <span class="card-label">UK INDICATORS</span>
                 <strong id="uk-indicators">—</strong>
                 <p id="uk-indicators-description">Awaiting data integration</p>
             </article>
-
             <article class="kpi-card">
                 <span class="card-label">COUNTRIES COVERED</span>
                 <strong id="countries-covered">—</strong>
                 <p id="countries-covered-description">Awaiting international data</p>
             </article>
-
             <article class="kpi-card">
                 <span class="card-label">DATASETS CONNECTED</span>
                 <strong id="dataset-count">0</strong>
@@ -118,7 +114,7 @@
             </article>
         </section>
 
-        <!-- IHME DEMENTIA RESEARCH -->
+        <!-- IHME RESEARCH -->
         <section class="research-chart-section" id="prevalence-research">
             <div class="section-heading">
                 <div>
@@ -135,7 +131,6 @@
                         <option value="United Kingdom">United Kingdom</option>
                     </select>
                 </div>
-
                 <div>
                     <label for="trend-measure">Measure</label>
                     <select id="trend-measure">
@@ -145,7 +140,6 @@
                         <option value="DALYs (Disability-Adjusted Life Years)">DALYs</option>
                     </select>
                 </div>
-
                 <div>
                     <label for="trend-metric">Metric</label>
                     <select id="trend-metric">
@@ -158,6 +152,7 @@
             <div class="chart-card">
                 <div id="prevalence-chart" style="width:100%; min-height:420px;"></div>
                 <p id="chart-status">Waiting for research data...</p>
+                <button type="button" class="button-secondary data-explain-button" data-explain-chart="prevalence-chart">Explain this chart with AI</button>
             </div>
 
             <p class="data-methodology">
@@ -169,7 +164,7 @@
             </p>
         </section>
 
-        <!-- DEMOGRAPHICS RESEARCH -->
+        <!-- DEMOGRAPHICS -->
         <section class="research-chart-section" id="demographics">
             <div class="section-heading">
                 <div>
@@ -189,7 +184,6 @@
                         <option value="United Kingdom">United Kingdom</option>
                     </select>
                 </div>
-
                 <div>
                     <label for="demographic-indicator">Demographic indicator</label>
                     <select id="demographic-indicator">
@@ -205,6 +199,7 @@
                 <p id="demographic-status">
                     Demographic research data will load when the data connection is configured.
                 </p>
+                <button type="button" class="button-secondary data-explain-button" data-explain-chart="demographic-chart">Explain this chart with AI</button>
             </div>
 
             <p class="data-methodology">
@@ -232,7 +227,6 @@
                         65 and over, an important context for dementia research.
                     </p>
                 </article>
-
                 <article class="module-card">
                     <span class="module-icon">⌁</span>
                     <h3>Life expectancy</h3>
@@ -241,7 +235,6 @@
                         how longer lifespans affect population health.
                     </p>
                 </article>
-
                 <article class="module-card">
                     <span class="module-icon">◎</span>
                     <h3>Population size</h3>
@@ -254,9 +247,8 @@
             </div>
         </section>
 
-        <!-- RISK FACTORS RESEARCH -->
+        <!-- RISK FACTORS -->
         <section class="research-chart-section" id="risk-factors">
-
             <div class="section-heading">
                 <div>
                     <span class="eyebrow">HEALTH, LIFESTYLE & ENVIRONMENT</span>
@@ -270,9 +262,7 @@
                 <span class="data-label">WORLD BANK DATA</span>
             </div>
 
-            <!-- RISK FACTOR CONTROLS -->
             <div class="chart-controls">
-
                 <div>
                     <label for="risk-indicator">Risk factor / indicator</label>
                     <select id="risk-indicator">
@@ -282,56 +272,42 @@
                         <option value="EN.ATM.PM25.MC.M3">PM2.5 air pollution</option>
                     </select>
                 </div>
-
                 <div>
                     <label for="risk-country-search">Search for a country</label>
-                    <input
-                        type="search"
-                        id="risk-country-search"
-                        placeholder="Type a country name..."
-                        autocomplete="off"
-                    >
+                    <input type="search" id="risk-country-search"
+                           placeholder="Type a country name..." autocomplete="off">
                 </div>
-
                 <div>
                     <label for="risk-country">Country</label>
                     <select id="risk-country">
                         <option value="">Loading available countries...</option>
                     </select>
                 </div>
-
             </div>
 
-            <!-- RISK FACTOR SUMMARY -->
             <div class="kpi-grid risk-kpi-grid">
-
                 <article class="kpi-card">
                     <span class="card-label">LATEST OBSERVATION</span>
                     <strong id="risk-latest-value">—</strong>
                     <p id="risk-latest-year">Select an indicator and country</p>
                 </article>
-
                 <article class="kpi-card">
                     <span class="card-label">DATA OBSERVATIONS</span>
                     <strong id="risk-observation-count">—</strong>
                     <p>Available historical records</p>
                 </article>
-
                 <article class="kpi-card">
                     <span class="card-label">COUNTRY COVERAGE</span>
                     <strong id="risk-country-count">—</strong>
                     <p>Countries with observations for this indicator</p>
                 </article>
-
                 <article class="kpi-card">
                     <span class="card-label">YEAR COVERAGE</span>
                     <strong id="risk-year-coverage">—</strong>
                     <p id="risk-coverage-description">Available observation period</p>
                 </article>
-
             </div>
 
-            <!-- COUNTRY TREND CHART -->
             <div class="section-heading">
                 <div>
                     <span class="eyebrow">HISTORICAL ANALYSIS</span>
@@ -344,10 +320,10 @@
 
             <div class="chart-card">
                 <div id="risk-trend-chart" style="width:100%; min-height:420px;"></div>
+                <button type="button" class="button-secondary data-explain-button" data-explain-chart="risk-trend-chart">Explain this chart with AI</button>
                 <p id="risk-trend-status">Waiting for risk-factor data...</p>
             </div>
 
-            <!-- INTERNATIONAL COMPARISON -->
             <div class="section-heading">
                 <div>
                     <span class="eyebrow">INTERNATIONAL COMPARISON</span>
@@ -370,12 +346,12 @@
 
             <div class="chart-card">
                 <div id="risk-aggregate-chart" style="width:100%; min-height:380px;"></div>
+                <button type="button" class="button-secondary data-explain-button" data-explain-chart="risk-aggregate-chart">Explain this chart with AI</button>
                 <p id="risk-aggregate-status">
                     Select an available aggregate to explore its historical trend.
                 </p>
             </div>
 
-            <!-- METHODOLOGY -->
             <div class="section-heading">
                 <div>
                     <span class="eyebrow">RESEARCH METHODOLOGY</span>
@@ -384,7 +360,6 @@
             </div>
 
             <div class="module-grid">
-
                 <article class="module-card">
                     <span class="module-icon">✚</span>
                     <h3>Diabetes</h3>
@@ -394,7 +369,6 @@
                         research on dementia and cognitive health.
                     </p>
                 </article>
-
                 <article class="module-card">
                     <span class="module-icon">◉</span>
                     <h3>Obesity</h3>
@@ -404,7 +378,6 @@
                         timing and other health factors.
                     </p>
                 </article>
-
                 <article class="module-card">
                     <span class="module-icon">⌁</span>
                     <h3>Tobacco use</h3>
@@ -414,7 +387,6 @@
                         smoking history.
                     </p>
                 </article>
-
                 <article class="module-card">
                     <span class="module-icon">◎</span>
                     <h3>Air pollution</h3>
@@ -424,7 +396,6 @@
                         exposure indicator.
                     </p>
                 </article>
-
             </div>
 
             <p class="data-methodology">
@@ -435,7 +406,6 @@
                 patterns and do not establish individual risk or causation.
                 These indicators are not Alzheimer's-specific measurements.
             </p>
-
             <p class="data-methodology">
                 Research caution: associations between population-level
                 indicators and dementia outcomes should not be interpreted
@@ -443,79 +413,461 @@
                 socioeconomic conditions, measurement and reporting may
                 influence international comparisons.
             </p>
-
         </section>
 
-        <!-- OTHER RESEARCH AREAS -->
-        <section class="section-heading">
-            <div>
-                <span class="eyebrow">RESEARCH WORKSPACE</span>
-                <h2>Explore the research areas</h2>
+        <!-- GEOGRAPHIC ANALYSIS -->
+        <section class="research-chart-section" id="geography">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">INTERNATIONAL GEOGRAPHIC ANALYSIS</span>
+                    <h2>Geographic distribution of dementia</h2>
+                    <p>
+                        Compare estimated dementia burden between countries
+                        and territories, explore rankings and examine changes
+                        over time.
+                    </p>
+                </div>
+                <span class="data-label">IHME · 1990–2023</span>
             </div>
-        </section>
 
-        <section class="module-grid">
+            <div class="kpi-grid">
+                <article class="kpi-card">
+                    <span class="card-label">LOCATIONS AVAILABLE</span>
+                    <strong id="geo-location-count">—</strong>
+                    <p>Countries and territories in the IHME extract</p>
+                </article>
+                <article class="kpi-card">
+                    <span class="card-label">LATEST DATA YEAR</span>
+                    <strong id="geo-latest-year">2023</strong>
+                    <p>Latest year in the current annual dataset</p>
+                </article>
+                <article class="kpi-card">
+                    <span class="card-label">SELECTED MEASURE</span>
+                    <strong id="geo-selected-measure">Prevalence</strong>
+                    <p id="geo-selected-metric">Estimated number</p>
+                </article>
+                <article class="kpi-card">
+                    <span class="card-label">DATA PERIOD</span>
+                    <strong>1990–2023</strong>
+                    <p>Annual estimates in the current extract</p>
+                </article>
+            </div>
 
-            <article class="module-card" id="demographics-module">
-                <span class="module-icon">◉</span>
-                <h3>Demographics</h3>
-                <p>Age, sex, population structure and demographic patterns.</p>
-                <span class="module-status">Research section added</span>
-            </article>
+            <!-- GEOGRAPHIC CONTROLS -->
+            <div class="chart-controls">
+                <div>
+                    <label for="geo-measure">Measure</label>
+                    <select id="geo-measure">
+                        <option value="Prevalence">Prevalence</option>
+                        <option value="Incidence">Incidence</option>
+                        <option value="Deaths">Deaths</option>
+                        <option value="DALYs (Disability-Adjusted Life Years)">DALYs</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="geo-metric">Metric</label>
+                    <select id="geo-metric">
+                        <option value="Number">Number</option>
+                        <option value="Rate">Rate</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="geo-year">Comparison year</label>
+                    <select id="geo-year">
+                        <option value="2023">2023</option>
+                    </select>
+                </div>
+            </div>
 
-            <article class="module-card" id="geography">
-                <span class="module-icon">◎</span>
-                <h3>Geographic analysis</h3>
-                <p>Compare countries, UK regions and geographic patterns.</p>
-                <span class="module-status">In development</span>
-            </article>
+            <!-- COUNTRY RANKINGS -->
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">COUNTRY RANKINGS</span>
+                    <h2>International comparison</h2>
+                    <p id="geo-ranking-description">
+                        Compare locations using the selected measure and metric.
+                    </p>
+                </div>
+            </div>
 
-            <article class="module-card" id="mortality">
-                <span class="module-icon">♡</span>
-                <h3>Mortality & impact</h3>
-                <p>Investigate mortality, healthcare and wider impact.</p>
-                <span class="module-status">In development</span>
-            </article>
+            <div class="chart-card">
+                <div id="geo-ranking-chart" style="width:100%; min-height:480px;"></div>
+                <button type="button" class="button-secondary data-explain-button" data-explain-chart="geo-ranking-chart">Explain this chart with AI</button>
+                <p id="geo-ranking-status">Waiting for geographic data...</p>
+            </div>
 
-            <article class="module-card" id="projections">
-                <span class="module-icon">↗</span>
-                <h3>Future projections</h3>
-                <p>Explore population trends and future scenarios.</p>
-                <span class="module-status">In development</span>
-            </article>
+            <!-- COUNTRY TREND COMPARISON -->
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">COUNTRY COMPARISON</span>
+                    <h2>Compare historical trends</h2>
+                    <p>
+                        Select multiple countries or territories to compare
+                        how the selected dementia measure has changed.
+                    </p>
+                </div>
+            </div>
 
-            <article class="module-card" id="data">
-                <span class="module-icon">▤</span>
-                <h3>Data explorer</h3>
-                <p>Inspect datasets, definitions, sources and methodology.</p>
-                <span class="module-status">In development</span>
-            </article>
+            <div class="chart-controls">
+                <div>
+                    <label for="geo-country-search">Find a country</label>
+                    <input type="search" id="geo-country-search"
+                           placeholder="Search available locations..." autocomplete="off">
+                </div>
+                <div>
+                    <label for="geo-countries">Countries to compare</label>
+                    <select id="geo-countries" multiple size="7"
+                            aria-label="Select countries to compare">
+                        <option value="United Kingdom" selected>United Kingdom</option>
+                    </select>
+                </div>
+            </div>
 
-        </section>
-
-        <!-- AI ASSISTANT -->
-        <section class="assistant-panel" id="assistant">
-            <div class="assistant-icon">✧</div>
-            <div>
-                <span class="eyebrow">RESEARCH INTELLIGENCE</span>
-                <h2>AI research assistant</h2>
-                <p>
-                    A research assistant for interpreting charts, explaining
-                    statistical findings and exploring connected datasets.
+            <div class="chart-card">
+                <div id="geo-trend-chart" style="width:100%; min-height:440px;"></div>
+                <button type="button" class="button-secondary data-explain-button" data-explain-chart="geo-trend-chart">Explain this chart with AI</button>
+                <p id="geo-trend-status">
+                    Select countries to compare their historical trends.
                 </p>
-                <span class="module-status">Planned integration</span>
             </div>
+
+            <!-- GEOGRAPHIC INTERPRETATION -->
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">INTERPRETING GEOGRAPHIC DIFFERENCES</span>
+                    <h2>What the comparisons tell us</h2>
+                </div>
+            </div>
+
+            <div class="module-grid">
+                <article class="module-card">
+                    <span class="module-icon">◎</span>
+                    <h3>Absolute burden</h3>
+                    <p>
+                        The estimated number of cases or events. Larger
+                        populations can have higher totals even when their
+                        population-adjusted rates are lower.
+                    </p>
+                </article>
+                <article class="module-card">
+                    <span class="module-icon">↗</span>
+                    <h3>Population-adjusted rates</h3>
+                    <p>
+                        Rates help compare populations of different sizes.
+                        Interpret them using the IHME metric definition and
+                        avoid assuming an unverified denominator.
+                    </p>
+                </article>
+                <article class="module-card">
+                    <span class="module-icon">⌁</span>
+                    <h3>Uncertainty</h3>
+                    <p>
+                        IHME estimates include lower and upper uncertainty
+                        bounds. Differences between locations should be
+                        interpreted with these intervals in mind.
+                    </p>
+                </article>
+            </div>
+
+            <p class="data-methodology">
+                Source: IHME Global Burden of Disease annual extract,
+                cause: Alzheimer's disease and other dementias, 1990–2023.
+                This is a combined cause and must not be described as
+                Alzheimer's disease alone. The current extract contains
+                country and territory records but no verified global aggregate.
+                Rankings are descriptive and do not explain why differences occur.
+            </p>
+            <p class="data-methodology">
+                Geographic coverage currently supports international
+                country and territory comparisons. UK local-authority
+                comparisons are not included in this IHME country extract
+                and will require a separate UK-specific dataset.
+            </p>
         </section>
 
-        <!-- FOOTER -->
-        <footer>
-            <span>Alzheimer's Research Platform</span>
-            <span>Local development environment</span>
+        <!-- MORTALITY & IMPACT -->
+        <section class="research-chart-section" id="mortality">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">IHME GLOBAL BURDEN OF DISEASE</span>
+                    <h2>Mortality & impact</h2>
+                    <p>Explore deaths and healthy life lost over time for a selected country.</p>
+                </div>
+                <span class="data-label">IHME · 1990–2023</span>
+            </div>
+
+            <div class="chart-controls">
+                <div>
+                    <label for="mortality-country">Country or territory</label>
+                    <select id="mortality-country">
+                        <option value="United Kingdom">United Kingdom</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="mortality-measure">Impact measure</label>
+                    <select id="mortality-measure">
+                        <option value="Deaths">Deaths</option>
+                        <option value="DALYs (Disability-Adjusted Life Years)">DALYs</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="mortality-metric">Metric</label>
+                    <select id="mortality-metric">
+                        <option value="Number">Number</option>
+                        <option value="Rate">Rate</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+                <article class="kpi-card">
+                    <span class="card-label">LATEST ESTIMATE</span>
+                    <strong id="mortality-latest">—</strong>
+                    <p id="mortality-latest-description">Waiting for data</p>
+                </article>
+                <article class="kpi-card">
+                    <span class="card-label">CHANGE SINCE FIRST YEAR</span>
+                    <strong id="mortality-change">—</strong>
+                    <p id="mortality-change-description">Available after data loads</p>
+                </article>
+                <article class="kpi-card">
+                    <span class="card-label">UNCERTAINTY INTERVAL</span>
+                    <strong id="mortality-interval">—</strong>
+                    <p id="mortality-interval-description">Latest lower and upper estimates</p>
+                </article>
+                <article class="kpi-card">
+                    <span class="card-label">DATA PERIOD</span>
+                    <strong id="mortality-period">—</strong>
+                    <p id="mortality-observations">Annual observations available</p>
+                </article>
+            </div>
+
+            <div class="chart-card">
+                <div id="mortality-chart" style="width:100%; min-height:420px;"></div>
+                <p id="mortality-status">Waiting for mortality and impact data...</p>
+                <button type="button" class="button-secondary data-explain-button" data-explain-chart="mortality-chart">Explain this chart with AI</button>
+            </div>
+
+            <div class="module-grid">
+                <article class="module-card">
+                    <span class="module-icon">♡</span>
+                    <h3>Deaths</h3>
+                    <p>Estimated deaths attributed to the combined cause in each year. Counts describe burden; rates support comparisons across populations.</p>
+                </article>
+                <article class="module-card">
+                    <span class="module-icon">⌁</span>
+                    <h3>DALYs</h3>
+                    <p>Disability-adjusted life years combine years of life lost from premature death with years lived with disability: DALYs = YLL + YLD.</p>
+                </article>
+            </div>
+
+            <p class="data-methodology">
+                Source: IHME Global Burden of Disease annual estimates, cause: “Alzheimer's disease and other dementias.” This is a combined cause and must not be interpreted as Alzheimer's disease alone. Estimates include uncertainty intervals. Counts and rates answer different questions; rates should be interpreted using the IHME metric definition. These data describe burden and do not measure healthcare spending, service use or caregiver impact.
+            </p>
+        </section>
+
+        <!-- FUTURE PROJECTIONS -->
+        <section class="research-chart-section" id="projections">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">EXPLORATORY TREND PROJECTION</span>
+                    <h2>Future dementia prevalence</h2>
+                    <p>Extend observed IHME prevalence trends to explore one possible trajectory.</p>
+                </div>
+                <span class="data-label">MODELLED FROM HISTORICAL DATA</span>
+            </div>
+
+            <div class="chart-controls">
+                <div>
+                    <label for="projection-country">Country or territory</label>
+                    <select id="projection-country">
+                        <option value="United Kingdom">United Kingdom</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="projection-metric">Metric</label>
+                    <select id="projection-metric">
+                        <option value="Number">Estimated number</option>
+                        <option value="Rate">Rate</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="projection-window">Historical trend window</label>
+                    <select id="projection-window">
+                        <option value="10">Most recent 10 years</option>
+                        <option value="20" selected>Most recent 20 years</option>
+                        <option value="all">All available years</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="projection-horizon">Projection horizon</label>
+                    <select id="projection-horizon">
+                        <option value="2030">2030</option>
+                        <option value="2040">2040</option>
+                        <option value="2050" selected>2050</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+                <article class="kpi-card">
+                    <span class="card-label">PROJECTED PREVALENCE</span>
+                    <strong id="projection-estimate">—</strong>
+                    <p id="projection-estimate-description">Select a country and settings</p>
+                </article>
+                <article class="kpi-card">
+                    <span class="card-label">CHANGE FROM LATEST OBSERVED</span>
+                    <strong id="projection-change">—</strong>
+                    <p id="projection-change-description">Available after projection loads</p>
+                </article>
+                <article class="kpi-card">
+                    <span class="card-label">OBSERVED DATA THROUGH</span>
+                    <strong id="projection-data-year">—</strong>
+                    <p id="projection-observation-count">Historical annual estimates</p>
+                </article>
+                <article class="kpi-card">
+                    <span class="card-label">MODEL TREND</span>
+                    <strong id="projection-slope">—</strong>
+                    <p id="projection-slope-description">Change per year in the selected window</p>
+                </article>
+            </div>
+
+            <div class="chart-card">
+                <div id="projection-chart" style="width:100%; min-height:440px;"></div>
+                <p id="projection-status">Waiting for historical data...</p>
+                <button type="button" class="button-secondary data-explain-button" data-explain-chart="projection-chart">Explain this chart with AI</button>
+            </div>
+
+            <div class="module-grid">
+                <article class="module-card">
+                    <span class="module-icon">↗</span>
+                    <h3>How to read this</h3>
+                    <p>The solid line shows historical IHME prevalence estimates. The dotted line extends a straight-line trend fitted to the selected historical window.</p>
+                </article>
+                <article class="module-card">
+                    <span class="module-icon">!</span>
+                    <h3>Projection limits</h3>
+                    <p>This is an exploratory statistical extrapolation, not an official IHME forecast. It does not model population ageing, risk-factor changes, diagnosis, prevention or treatment.</p>
+                </article>
+            </div>
+
+            <p class="data-methodology">
+                Historical source: IHME Global Burden of Disease annual estimates, cause: “Alzheimer's disease and other dementias.” The combined cause is not Alzheimer's disease alone. The trend is fitted using ordinary least squares to the latest available years (or all years when selected), then extended to the chosen horizon. The projection has no forecast uncertainty interval and should not be treated as a prediction for planning or policy.
+            </p>
+        </section>
+
+        <!-- DATA EXPLORER -->
+        <section class="research-chart-section data-explorer-section" id="data">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">RESEARCH DATA</span>
+                    <h2>Data explorer</h2>
+                    <p>Search and inspect records from the datasets used across this dashboard.</p>
+                </div>
+                <span class="data-label" id="data-explorer-dataset-count">Loading datasets...</span>
+            </div>
+
+            <div class="explorer-toolbar">
+                <div class="explorer-field explorer-dataset-field">
+                    <label for="data-explorer-dataset">Dataset</label>
+                    <select id="data-explorer-dataset" aria-label="Select a dataset">
+                        <option value="">Loading available datasets...</option>
+                    </select>
+                </div>
+                <div class="explorer-field explorer-search-field">
+                    <label for="data-explorer-search">Search records</label>
+                    <input id="data-explorer-search" type="search" maxlength="100" placeholder="Search any field...">
+                </div>
+                <div class="explorer-field explorer-page-size-field">
+                    <label for="data-explorer-page-size">Rows per page</label>
+                    <select id="data-explorer-page-size">
+                        <option value="25" selected>25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                </div>
+                <button type="button" id="data-explorer-export" class="button-secondary" disabled>Export page CSV</button>
+            </div>
+
+            <div class="explorer-summary" aria-live="polite">
+                <span id="data-explorer-summary">Select a dataset to begin.</span>
+                <span id="data-explorer-status" class="status-message"></span>
+            </div>
+
+            <div class="data-table-wrap">
+                <table class="data-table" aria-describedby="data-explorer-summary">
+                    <thead id="data-explorer-head"></thead>
+                    <tbody id="data-explorer-body">
+                        <tr><td class="table-empty" colspan="1">Choose a dataset to view its records.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <button type="button" class="button-secondary data-explain-button" id="data-explorer-explain">Explain this table with AI</button>
+
+            <div class="explorer-pagination">
+                <span id="data-explorer-page-label">Page 1</span>
+                <div>
+                    <button type="button" id="data-explorer-previous" class="button-secondary" disabled>Previous</button>
+                    <button type="button" id="data-explorer-next" class="button-secondary" disabled>Next</button>
+                </div>
+            </div>
+            <p class="data-methodology">Values are shown as stored in the local research database. Search checks all fields. Export downloads only the rows on the current page.</p>
+        </section>
+
+        <section class="assistant-panel" id="assistant">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">RESEARCH INTELLIGENCE</span>
+                    <h2>AI research assistant</h2>
+                    <p>Ask about dashboard measures, trends and projection methods.</p>
+                </div>
+                <span class="data-label" id="assistant-service-status">Checking AI service...</span>
+            </div>
+
+            <p class="data-methodology">
+                The assistant checks relevant available IHME, NHS England, Fingertips and World Bank records, and the dashboard projection. It can compare named countries where matching data exists. Sources may use different definitions, units and geographic coverage; check the source notes. AI answers can be wrong and it has no live web search. Do not enter names, medical records or other identifying information.
+            </p>
+
+            <div class="assistant-prompts" aria-label="Suggested questions">
+                <button type="button" class="assistant-prompt" data-assistant-question="Summarise the UK dementia prevalence trend">Summarise the UK prevalence trend</button>
+                <button type="button" class="assistant-prompt" data-assistant-question="What does DALY mean?">What does DALY mean?</button>
+                <button type="button" class="assistant-prompt" data-assistant-question="Why compare counts and rates?">Why compare counts and rates?</button>
+                <button type="button" class="assistant-prompt" data-assistant-question="Explain the future projection">Explain the projection</button>
+            </div>
+
+            <form id="assistant-form" class="assistant-form">
+                <label for="assistant-question">Your question</label>
+                <textarea id="assistant-question" maxlength="1500" placeholder="Ask a question about dementia research or the dashboard data..." required></textarea>
+                <div class="assistant-form-footer">
+                    <p id="assistant-status" class="status-message" aria-live="polite">Ready. Choose a suggested question or ask about prevalence, deaths, DALYs, rates or projections.</p>
+                    <button type="submit" id="assistant-submit">Ask question</button>
+                </div>
+            </form>
+
+            <section class="assistant-answer" aria-labelledby="assistant-answer-heading" aria-live="polite">
+                <h3 id="assistant-answer-heading">Response</h3>
+                <div id="assistant-answer"><p>Your answer will appear here. Population-level estimates describe groups and cannot diagnose or predict an individual's health.</p></div>
+                <p id="assistant-source" class="assistant-source"></p>
+                <section class="assistant-data-source-panel" aria-label="Data used to answer">
+                    <strong>Data used</strong>
+                    <ul id="assistant-data-sources"></ul>
+                </section>
+                <ul id="assistant-citations" class="assistant-citations" aria-label="Cited web sources"></ul>
+            </section>
+        </section>
+
+        <footer class="site-footer">
+            <div>
+                <strong>Alzheimer's Research Platform</strong>
+                <span>Population-level research dashboard</span>
+            </div>
+            <p>Sources include IHME, NHS England, OHID Fingertips and World Bank datasets.</p>
+            <span class="footer-environment">Local research environment</span>
         </footer>
 
     </main>
 </div>
 
-<script src="js/app.js?v=4"></script>
+<script src="js/app.js?v=23"></script>
 </body>
 </html>
