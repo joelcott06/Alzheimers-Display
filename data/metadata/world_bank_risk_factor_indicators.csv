@@ -1,0 +1,5 @@
+﻿indicator_code,name,category,unit,description,source
+SH.STA.DIAB.ZS,Diabetes prevalence,Diabetes,%,Diabetes prevalence in the adult population.,World Bank / WHO
+SH.STA.OB18.ZS,Prevalence of obesity,Obesity,%,Percentage of adults aged 18 and above with obesity.,World Bank / WHO
+SH.PRV.SMOK,Prevalence of current tobacco use,Smoking and tobacco,%,Percentage of the population aged 15 and above currently using tobacco.,World Bank / WHO
+EN.ATM.PM25.MC.M3,PM2.5 air pollution exposure,Environmental exposure,micrograms per cubic metre,Population-weighted mean annual exposure to ambient PM2.5 pollution.,World Bank / IHME
