@@ -474,6 +474,89 @@ def ihme_countries(
         connection.close()
 
 
+@app.get("/api/data/drivers")
+def dementia_growth_drivers():
+    """Return observed UK and global demographic context for the drivers view."""
+    connection = get_database()
+
+    def series(table: str, country: str, indicator: str | None = None):
+        if not table_exists(connection, table):
+            return []
+        if table == "ihme_dementia":
+            rows = connection.execute(
+                """
+                SELECT year, value
+                FROM ihme_dementia
+                WHERE country = ? AND measure = 'Prevalence'
+                  AND metric = 'Number' AND sex = 'Both'
+                  AND age_group = 'All ages'
+                  AND population_group = 'All Population'
+                ORDER BY year
+                """,
+                [country]
+            ).fetchall()
+        elif table == "world_bank_countries":
+            rows = connection.execute(
+                """
+                SELECT year, value FROM world_bank_countries
+                WHERE country = ? AND indicator_code = ?
+                  AND is_aggregate = FALSE AND value IS NOT NULL
+                ORDER BY year
+                """,
+                [country, indicator]
+            ).fetchall()
+        else:
+            rows = connection.execute(
+                """
+                SELECT year, value FROM world_bank_aggregates
+                WHERE country = ? AND indicator_code = ? AND value IS NOT NULL
+                ORDER BY year
+                """,
+                [country, indicator]
+            ).fetchall()
+        return [{"year": int(year), "value": float(value)} for year, value in rows]
+
+    try:
+        return {
+            "uk": {
+                "prevalence": series("ihme_dementia", "United Kingdom"),
+                "population_65_plus": series(
+                    "world_bank_countries", "United Kingdom", "SP.POP.65UP.TO.ZS"
+                ),
+                "population": series(
+                    "world_bank_countries", "United Kingdom", "SP.POP.TOTL"
+                )
+            },
+            "world": {
+                "population_65_plus": series(
+                    "world_bank_aggregates", "World", "SP.POP.65UP.TO.ZS"
+                ),
+                "population": series(
+                    "world_bank_aggregates", "World", "SP.POP.TOTL"
+                ),
+                "dementia": [
+                    {"year": 2019, "value": 55_200_000, "kind": "estimate"},
+                    {"year": 2030, "value": 78_000_000, "kind": "projection"},
+                    {"year": 2050, "value": 139_000_000, "kind": "projection"}
+                ],
+                "latest_estimate": {"year": 2021, "value": 57_000_000}
+            },
+            "sources": {
+                "uk_prevalence": "IHME GBD, UK prevalence, both sexes, all ages, 1990–2023; Alzheimer's disease and other dementias combined.",
+                "population": "World Bank World Development Indicators, total population and population aged 65+ share.",
+                "world_dementia": "WHO Global status report 2019 estimate and demographic projections; 2019 projection assumptions held age-specific prevalence constant.",
+                "world_latest": "WHO reports 57 million people living with dementia worldwide in 2021."
+            }
+        }
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not retrieve demographic growth context: {error}"
+        ) from error
+    finally:
+        connection.close()
+
+
 # ==================================================
 # IHME HISTORICAL TRENDS
 # ==================================================
@@ -1569,7 +1652,7 @@ async def ask_research_assistant(request: AssistantRequest):
             selected_horizon
         )
         for selected_country in assistant_countries
-    )
+    ) if asks_projection else "No projection was requested."
 
     messages = [
         {"role": item.role, "content": item.content}

@@ -2613,6 +2613,70 @@ function exportDataExplorerPage() {
     URL.revokeObjectURL(url);
 }
 
+const DATASET_GUIDES = {
+    ihme_dementia: {
+        title: "International dementia estimates · IHME GBD",
+        summary: "This table contains modelled annual estimates for dementia prevalence, incidence, deaths and DALYs by location, measure and metric. Use it to compare countries and follow long-term changes; lower and upper bounds describe uncertainty around estimates.",
+        coverage: "Current local extract: 204 locations, 1990–2023. Alzheimer’s disease and other dementias are combined; this extract has no global aggregate row.",
+        url: "https://ghdx.healthdata.org/gbd-results-tool"
+    },
+    world_bank_countries: {
+        title: "Country demographics · World Bank",
+        summary: "Country-year population, share of people aged 65+, and life expectancy. These measures show demographic context that can help interpret changes in dementia counts, but do not measure dementia itself or prove causation.",
+        coverage: "Local extract spans 1960–2025 where observations are available.",
+        url: "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS"
+    },
+    world_bank_aggregates: {
+        title: "Regional demographics · World Bank",
+        summary: "Population, older-age share and life expectancy summarized for the World, regions and income groups. Use these for broad global context; aggregate definitions and country coverage may differ from a sum of country rows.",
+        coverage: "Local extract spans 1960–2025 where observations are available.",
+        url: "https://api.worldbank.org/v2/country/1W/indicator/SP.POP.65UP.TO.ZS?format=json"
+    },
+    world_bank_risk_factors: {
+        title: "Country risk indicators · World Bank and provider sources",
+        summary: "Country-year observations for selected indicators such as tobacco use, diabetes and PM2.5 exposure. Compare the same indicator across time or countries; association between a risk-factor trend and dementia does not establish that one caused the other.",
+        coverage: "Coverage varies by country, indicator and year. Check the indicator code and definition in each row.",
+        url: "https://data.worldbank.org/indicator/SH.PRV.SMOK"
+    },
+    world_bank_risk_factor_aggregates: {
+        title: "Regional risk indicators · World Bank and provider sources",
+        summary: "Selected risk-factor observations grouped at World, regional or income level. These describe population context and are not dementia outcomes. Compare only matching indicators, units and periods.",
+        coverage: "Coverage varies by indicator and aggregate.",
+        url: "https://api.worldbank.org/v2/country/all/indicator/SH.STA.DIAB.ZS?format=json"
+    },
+    world_bank_risk_factor_metadata: {
+        title: "Risk indicator definitions",
+        summary: "A lookup table of indicator names, codes, units, descriptions and provider information. Use it to understand what a risk-factor value means before interpreting or comparing records.",
+        coverage: "One definition per configured risk-factor indicator; definitions do not guarantee that observations exist in every country or year.",
+        url: "https://api.worldbank.org/v2/indicator?format=json&per_page=100"
+    },
+    nhs_dementia: {
+        title: "Recorded dementia measures · NHS England",
+        summary: "Recorded/diagnosed dementia measures from NHS organisations, local authorities, GP practices and sub-ICB areas. These show service records for England, not all people who may be living with dementia.",
+        coverage: "Current local extract: September 2026 release. Definitions and geography vary by measure.",
+        url: "https://digital.nhs.uk/data-and-information/publications/statistical/recorded-dementia-diagnoses"
+    },
+    fingertips_dementia: {
+        title: "Recorded dementia prevalence · OHID Fingertips",
+        summary: "Area and period records for the QOF dementia prevalence indicator, including values and supporting counts, denominators or confidence limits where supplied. This is a recorded prevalence measure and differs from IHME’s modelled estimates.",
+        coverage: "England area data; available breakdowns and periods vary. Check the indicator and area fields before comparing.",
+        url: "https://fingertips.phe.org.uk/profile-group/mental-health/profile/dementia"
+    }
+};
+
+function updateDataExplorerGuide(dataset) {
+    const guide = DATASET_GUIDES[dataset];
+    if (!guide) return;
+    setText("data-explorer-guide-title", guide.title);
+    setText("data-explorer-guide-summary", guide.summary);
+    setText("data-explorer-guide-coverage", guide.coverage);
+    const link = document.getElementById("data-explorer-guide-link");
+    if (link) {
+        link.href = guide.url;
+        link.textContent = "Open source ↗";
+    }
+}
+
 async function initialiseDataExplorer() {
     const datasetSelect = document.getElementById("data-explorer-dataset");
     const searchInput = document.getElementById("data-explorer-search");
@@ -2648,10 +2712,12 @@ async function initialiseDataExplorer() {
     const preferred = datasets.find(item => item.table === "ihme_dementia");
     dataExplorerState.dataset = preferred?.table || datasets[0].table;
     datasetSelect.value = dataExplorerState.dataset;
+    updateDataExplorerGuide(datasetSelect.value);
 
     datasetSelect.addEventListener("change", () => {
         dataExplorerState.dataset = datasetSelect.value;
         dataExplorerState.page = 1;
+        updateDataExplorerGuide(datasetSelect.value);
         loadDataExplorerPage();
     });
 
@@ -2884,10 +2950,19 @@ function getChartExplanation(button) {
         const step = Math.max(1, Math.ceil(length / 35));
         const points = [];
         for (let index = 0; index < length; index += step) {
-            points.push(`${xValues[index]}: ${yValues[index]}`);
+            const rawValue = trace.customdata?.[index];
+            points.push(
+                `${xValues[index]}: ${yValues[index]}`
+                + (rawValue === null || rawValue === undefined ? "" : ` (underlying value: ${rawValue})`)
+            );
         }
         if ((length - 1) % step !== 0) {
-            points.push(`${xValues[length - 1]}: ${yValues[length - 1]}`);
+            const finalIndex = length - 1;
+            const rawValue = trace.customdata?.[finalIndex];
+            points.push(
+                `${xValues[finalIndex]}: ${yValues[finalIndex]}`
+                + (rawValue === null || rawValue === undefined ? "" : ` (underlying value: ${rawValue})`)
+            );
         }
         let summary = "";
         if (numericPoints.length) {
@@ -3082,6 +3157,100 @@ function initialiseResearchAssistant() {
 // DASHBOARD INITIALISATION
 // ============================================================
 
+function getIndexedSeries(rows, baselineYear) {
+    const ordered = [...(rows || [])]
+        .filter(row => Number.isFinite(Number(row.year)) && Number.isFinite(Number(row.value)))
+        .sort((a, b) => Number(a.year) - Number(b.year));
+    if (!ordered.length) return [];
+    const baseline = ordered.find(row => Number(row.year) === baselineYear)
+        || ordered.find(row => Number(row.year) >= baselineYear)
+        || ordered[0];
+    const baseValue = Number(baseline.value);
+    if (!baseValue) return [];
+    return ordered
+        .filter(row => Number(row.year) >= Number(baseline.year))
+        .map(row => ({
+            year: Number(row.year),
+            value: (Number(row.value) / baseValue) * 100,
+            raw: Number(row.value)
+        }));
+}
+
+function describeIndexedChange(name, rows) {
+    if (!rows?.length) return `${name}: data unavailable.`;
+    const first = rows[0];
+    const latest = rows[rows.length - 1];
+    const percent = first.raw === 0 ? null : ((latest.raw - first.raw) / Math.abs(first.raw)) * 100;
+    return `${name}: ${formatNumber(first.raw, 1)} in ${first.year} to ${formatNumber(latest.raw, 1)} in ${latest.year}`
+        + (percent === null ? "." : ` (${percent >= 0 ? "+" : ""}${percent.toFixed(1)}%).`);
+}
+
+async function loadDementiaDrivers() {
+    const status = document.getElementById("drivers-status");
+    try {
+        const result = await fetchJSON("/api/data/drivers");
+        const uk = result.uk || {};
+        const world = result.world || {};
+        const ukPrevalence = getIndexedSeries(uk.prevalence, 1990);
+        const ukAgeing = getIndexedSeries(uk.population_65_plus, 1990);
+        const ukPopulation = getIndexedSeries(uk.population, 1990);
+        const worldPrevalence = getIndexedSeries(world.dementia, 2019);
+        const worldAgeing = getIndexedSeries(world.population_65_plus, 2019);
+        const worldPopulation = getIndexedSeries(world.population, 2019);
+
+        const makeTrace = (rows, name, color, dash = "solid", extra = {}) => ({
+            x: rows.map(row => row.year),
+            y: rows.map(row => row.value),
+            customdata: rows.map(row => row.raw),
+            type: "scatter",
+            mode: "lines+markers",
+            name,
+            line: { color, width: 2.5, dash },
+            marker: { size: 5 },
+            hovertemplate: "Year: %{x}<br>Index: %{y:.1f}<br>Value: %{customdata:,.3g}<extra>%{fullData.name}</extra>",
+            ...extra
+        });
+
+        const ukChart = document.getElementById("drivers-chart-uk");
+        if (ukChart && typeof Plotly !== "undefined") {
+            await Plotly.react(ukChart, [
+                makeTrace(ukPrevalence, "Dementia prevalence estimate (IHME)", "#56b2a7"),
+                makeTrace(ukAgeing, "Population aged 65+ share (World Bank)", "#82a9d1"),
+                makeTrace(ukPopulation, "Total population (World Bank)", "#c3a776")
+            ], getPlotlyLayout("UK prevalence and demographic trends", "Index (1990 = 100)"), getPlotlyConfig());
+        }
+
+        const worldChart = document.getElementById("drivers-chart-world");
+        if (worldChart && typeof Plotly !== "undefined") {
+            await Plotly.react(worldChart, [
+                makeTrace(worldPrevalence, "Dementia estimate / projection (WHO)", "#56b2a7", "dot"),
+                makeTrace(worldAgeing, "Population aged 65+ share (World Bank)", "#82a9d1"),
+                makeTrace(worldPopulation, "Total population (World Bank)", "#c3a776")
+            ], getPlotlyLayout("Worldwide dementia and demographic trends", "Index (2019 = 100)"), getPlotlyConfig());
+        }
+
+        setText("drivers-uk-summary", [
+            describeIndexedChange("IHME dementia prevalence", ukPrevalence),
+            describeIndexedChange("Population aged 65+ share", ukAgeing),
+            describeIndexedChange("Total population", ukPopulation)
+        ].join(" "));
+        const whoYears = world.dementia || [];
+        const who2019 = whoYears.find(row => row.year === 2019)?.value;
+        const who2050 = whoYears.find(row => row.year === 2050)?.value;
+        const whoLatest = world.latest_estimate;
+        setText("drivers-world-summary", [
+            describeIndexedChange("World Bank population aged 65+ share", worldAgeing),
+            describeIndexedChange("World Bank total population", worldPopulation),
+            `WHO 2019 estimate: ${formatNumber(who2019)} people; 2050 projection: ${formatNumber(who2050)} people.`,
+            `WHO's later ${whoLatest.year} estimate is ${formatNumber(whoLatest.value)} people.`
+        ].join(" "));
+        setText(status?.id || "drivers-status", "Observed trends shown; WHO global future values are projections.");
+    } catch (error) {
+        console.error("Dementia growth drivers unavailable:", error);
+        setText(status?.id || "drivers-status", `Drivers data unavailable: ${error.message}`);
+    }
+}
+
 async function initialiseDashboard() {
     initialiseGlobalPrevalence();
     initialiseResearchAssistant();
@@ -3110,6 +3279,12 @@ async function initialiseDashboard() {
             "Database status failed:",
             error
         );
+    }
+
+    try {
+        await loadDementiaDrivers();
+    } catch (error) {
+        setText("drivers-status", `Drivers data unavailable: ${error.message}`);
     }
 
     try {

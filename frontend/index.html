@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alzheimer's Research Platform</title>
-    <link rel="stylesheet" href="css/style.css?v=12">
+    <link rel="stylesheet" href="css/style.css?v=19">
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
 <body>
@@ -23,6 +23,8 @@
         <div class="nav-label">RESEARCH</div>
         <nav>
             <a href="#overview" class="nav-link" data-section-link>◈ Overview</a>
+            <a href="#drivers" class="nav-link" data-section-link>Why cases are rising</a>
+            <a href="#loneliness" class="nav-link" data-section-link>Loneliness &amp; dementia</a>
             <a href="#demographics" class="nav-link" data-section-link>◉ Demographics</a>
             <a href="#risk-factors" class="nav-link" data-section-link>⌁ Risk factors</a>
             <a href="#geography" class="nav-link" data-section-link>◎ Geographic analysis</a>
@@ -33,6 +35,7 @@
         <div class="nav-label">INTELLIGENCE</div>
         <nav>
             <a href="#data" class="nav-link" data-section-link>▤ Data explorer</a>
+            <a href="#sources" class="nav-link" data-section-link>Sources & tables</a>
             <a href="#assistant" class="nav-link" data-section-link>AI research assistant</a>
         </nav>
 
@@ -76,6 +79,7 @@
                     <span>United Kingdom</span>
                     <span>Global comparisons</span>
                 </div>
+                <a class="overview-action" href="#drivers">Explore why dementia numbers are rising <span aria-hidden="true">↓</span></a>
             </div>
             <div class="welcome-symbol">A</div>
         </section>
@@ -112,6 +116,193 @@
                 <strong id="dataset-count">0</strong>
                 <p id="total-records">Sources to be integrated</p>
             </article>
+        </section>
+
+        <!-- WHY DEMENTIA NUMBERS ARE RISING -->
+        <section class="research-chart-section drivers-section" id="drivers">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">IHME · WORLD BANK · WHO</span>
+                    <h2>Why are dementia numbers rising?</h2>
+                    <p>Compare prevalence estimates with population growth and ageing. These trends show context, not a causal attribution.</p>
+                </div>
+                <span class="data-label" id="drivers-status">Loading comparable trends…</span>
+            </div>
+
+            <section class="drivers-direct-answer" aria-labelledby="drivers-answer-title">
+                <div class="drivers-answer-copy">
+                    <span class="eyebrow">THE SHORT ANSWER</span>
+                    <h3 id="drivers-answer-title">The total rises because the population is larger and older</h3>
+                    <p>Think of the total as <strong>number of people in each age group × dementia prevalence in that age group</strong>. Dementia is much more common at older ages. Population growth adds people at every age; population ageing means more people reach the ages where dementia is common. Together, these raise the total even when the age-specific prevalence rate changes very little. The figures below are for <strong>all dementia</strong>, not Alzheimer’s disease alone.</p>
+                </div>
+                <div class="drivers-answer-stats">
+                    <article>
+                        <strong>57.4m → 152.8m</strong>
+                        <span>projected people with dementia worldwide, 2019–2050 (+166%)</span>
+                    </article>
+                    <article>
+                        <strong>+0.1%</strong>
+                        <span>projected change in age-standardised prevalence, 2019–2050 (95% uncertainty interval: −7.5% to +10.8%)</span>
+                    </article>
+                    <article>
+                        <strong>About half</strong>
+                        <span>of the projected global increase was associated with population ageing; population growth contributed about as much</span>
+                    </article>
+                </div>
+                <p class="drivers-answer-caveat"><strong>What about individual risk?</strong> Education, cardiovascular health, smoking, diabetes and other exposures can push age-specific rates up or down. Their effects differ by place and time; they matter for prevention, but they do not explain most of the global increase in the cited GBD forecast. Diagnosis and recording can also change recorded counts, but do not explain the modelled population estimates shown here (Livingston et al., 2024).</p>
+                <p class="drivers-answer-caveat"><strong>How much is ageing?</strong> In the GBD 2019–2050 projection, ageing accounts for roughly half of the global increase, with population growth accounting for about as much (GBD 2019 Dementia Forecasting Collaborators, 2022). This is a modelled global estimate and the balance differs across regions; it is not a fixed share that applies everywhere. A separate GBD historical analysis found global counts rose 117% from 1990 to 2016 while the age-standardised rate rose only 1.7% (GBD 2016 Dementia Collaborators, 2019), consistent with demographic change explaining most of the increase in totals. The project’s UK IHME series is all-ages only, so it cannot calculate an ageing share for the UK trend.</p>
+                <div class="drivers-answer-sources">
+                    <strong>Evidence:</strong>
+                    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8810394/" target="_blank" rel="noopener noreferrer">GBD 2019 global dementia forecast and decomposition ↗</a>
+                    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6291454/" target="_blank" rel="noopener noreferrer">GBD historical counts and age-standardised rates ↗</a>
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/39096926/" target="_blank" rel="noopener noreferrer">2024 Lancet Commission on modifiable risk factors ↗</a>
+                    <a href="https://www.who.int/news-room/fact-sheets/detail/dementia" target="_blank" rel="noopener noreferrer">WHO dementia overview ↗</a>
+                </div>
+            </section>
+
+            <section class="loneliness-section" id="loneliness" aria-labelledby="loneliness-title">
+                <div class="loneliness-heading">
+                    <span class="eyebrow">SOCIAL CONNECTION · DEMENTIA RISK</span>
+                    <h3 id="loneliness-title">Loneliness, dementia and living alone</h3>
+                    <p>Loneliness is a felt lack of connection. Social isolation describes fewer or weaker social contacts; living alone describes a household arrangement. They can overlap, but none means the same thing.</p>
+                </div>
+
+                <div class="loneliness-latest">
+                    <div class="loneliness-latest-copy">
+                        <span class="data-label">LATEST AGE-DETAILED ANNUAL RECORDS · ENGLAND 2025/26</span>
+                        <h4>How often people said they felt lonely</h4>
+                        <p>In the latest annual survey, <strong>7% of people aged 16+ said “often” or “always”</strong>, unchanged from 2024/25. This is a self-reported England survey measure, not a dementia statistic (Department for Digital, Culture, Media and Sport et al., 2026).</p>
+                    </div>
+                    <div class="loneliness-age-chart" role="img" aria-label="People in England reporting that they often or always feel lonely in 2025/26: ages 16 to 24, 9 percent; 25 to 34, 8 percent; 35 to 49, 7 percent; 50 to 64, 6 percent; 65 to 74, 4 percent; 75 and over, 5 percent.">
+                        <div class="loneliness-age-row"><span>16–24</span><div class="loneliness-bar-track"><i style="--bar:90%"></i></div><strong>9%</strong></div>
+                        <div class="loneliness-age-row"><span>25–34</span><div class="loneliness-bar-track"><i style="--bar:80%"></i></div><strong>8%</strong></div>
+                        <div class="loneliness-age-row"><span>35–49</span><div class="loneliness-bar-track"><i style="--bar:70%"></i></div><strong>7%</strong></div>
+                        <div class="loneliness-age-row"><span>50–64</span><div class="loneliness-bar-track"><i style="--bar:60%"></i></div><strong>6%</strong></div>
+                        <div class="loneliness-age-row"><span>65–74</span><div class="loneliness-bar-track"><i style="--bar:40%"></i></div><strong>4%</strong></div>
+                        <div class="loneliness-age-row"><span>75+</span><div class="loneliness-bar-track"><i style="--bar:50%"></i></div><strong>5%</strong></div>
+                    </div>
+                    <p class="loneliness-chart-note">Percent reporting loneliness often or always · direct measure · survey fieldwork October 2025 to March 2026. People aged 65–74 and 75+ were below the England average; older age alone does not imply loneliness.</p>
+                    <div class="drivers-answer-sources">
+                        <strong>Records:</strong>
+                        <a href="https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness/community-and-engagement-survey-202526-loneliness-report" target="_blank" rel="noopener noreferrer">DCMS 2025/26 report and age breakdown ↗</a>
+                        <a href="https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness" target="_blank" rel="noopener noreferrer">Download detailed data tables ↗</a>
+                        <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/publicopinionsandsocialtrendsgreatbritainpersonalwellbeingandloneliness" target="_blank" rel="noopener noreferrer">Latest ONS rolling survey workbook (through 1 Nov 2026) ↗</a>
+                    </div>
+                    <p class="loneliness-chart-note">The ONS workbook is the most recent rolling survey record available (7 October–1 November 2026); the age chart uses the latest full annual release because it provides the clear annual age breakdown. The England and Great Britain survey measures and time windows differ.</p>
+                </div>
+
+                <div class="loneliness-evidence-grid">
+                    <article>
+                        <span class="data-label">WHAT THE EVIDENCE SUGGESTS</span>
+                        <h4>Loneliness may be linked to higher dementia risk</h4>
+                        <p>A 2024 meta-analysis combining 21 cohorts and 608,561 participants found loneliness was associated with about <strong>31% higher relative hazard of all-cause dementia</strong> and about <strong>39% higher relative hazard of Alzheimer’s disease</strong> (Luchetti et al., 2024). These are relative associations across follow-up, not an individual’s absolute chance of developing dementia.</p>
+                        <p>Possible pathways include chronic distress, depression, poor sleep, inactivity, and vascular risks; fewer meaningful interactions may also mean less social and cognitive stimulation. Researchers have not established which mechanisms explain the association. Reverse causation is also possible: early cognitive or health changes may make social contact harder and increase loneliness.</p>
+                    </article>
+                    <article>
+                        <span class="data-label">IMPORTANT COUNTER-EVIDENCE</span>
+                        <h4>Research does not give one settled causal answer</h4>
+                        <p>A 2025 “Burden of Proof” review adjusted for differences and bias across studies. It found loneliness’s pooled estimate was uncertain (RR 1.33; 95% uncertainty interval 0.69–2.59), which includes no association. Lack of social activity had a more consistent association, but the authors still call for better measurement (Buxbaum et al., 2025).</p>
+                        <p>A separate review found living alone was associated with increased dementia incidence (Desai et al., 2020). That does not mean living alone causes dementia: living alone is not a measure of loneliness, and health, age, bereavement, income, mobility, and available support can affect both living arrangements and risk.</p>
+                    </article>
+                    <article>
+                        <span class="data-label">AT HOME · PRACTICAL SAFETY</span>
+                        <h4>Living alone is not itself a danger</h4>
+                        <p>For a person with dementia or mobility problems, the practical risk is being without timely help if they fall, become unwell, get confused, miss meals or medication, or cannot contact anyone. A fall may go undiscovered longer when there is no check-in. These are support and safety concerns, not evidence that living alone causes dementia.</p>
+                        <p>Useful safeguards can include a regular check-in plan, an accessible phone or personal alarm, fall-risk and home-safety assessment, and agreed contacts who can respond. NHS guidance describes alarms and monitoring options; a GP, local council, or social-care team can help tailor support. Respect the person’s choices and assess needs individually.</p>
+                    </article>
+                </div>
+
+                <div class="activity-evidence" aria-labelledby="activity-evidence-title">
+                    <div class="activity-evidence-heading">
+                        <span class="eyebrow">GROUP AND CREATIVE ACTIVITIES</span>
+                        <h4 id="activity-evidence-title">Do people with dementia benefit from joining in?</h4>
+                        <p>Research suggests some people benefit in the moment through improved mood, engagement or social connection. It does not yet tell us what percentage of all people with dementia will benefit, or which activity is best for a particular person.</p>
+                    </div>
+                    <div class="activity-evidence-stats">
+                        <article>
+                            <strong>18 studies</strong>
+                            <span>Community groups including visual arts, singing, dance, reminiscence and gardening showed a generally positive trend for psychological well-being. Arts results were mixed, and study quality varied (Bell et al., 2025).</span>
+                        </article>
+                        <article>
+                            <strong>15 trials · 1,965 people</strong>
+                            <span>A 2026 review of community interventions found one trial with an immediate loneliness benefit: a group social-robot activity. Results for art-based therapy and other approaches were inconsistent (Wang et al., 2026).</span>
+                        </article>
+                        <article>
+                            <strong>30 studies · 1,720 people</strong>
+                            <span>Cochrane found music-based therapy probably produced a small short-term improvement in depressive symptoms versus usual care. It may improve social behaviour versus other activities, but that result involved only 84 people in four studies and was low-certainty (van der Steen et al., 2025).</span>
+                        </article>
+                    </div>
+                    <p class="activity-evidence-caveat"><strong>How to interpret this:</strong> These are numbers of studies and participants, not counts of people who improved. Outcomes were measured differently, many studies were small, and lasting effects remain uncertain. Activities can support enjoyment, expression, routine and connection; they are not a treatment that reverses or prevents dementia. Personal interests, communication, sensory and mobility needs, and the option to observe or leave should guide participation.</p>
+                    <div class="drivers-answer-sources">
+                        <strong>Evidence:</strong>
+                        <a href="https://doi.org/10.1016/j.jamda.2025.105874" target="_blank" rel="noopener noreferrer">Bell et al. (2025), community group activities ↗</a>
+                        <a href="https://doi.org/10.1002/bsa3.70068" target="_blank" rel="noopener noreferrer">Wang et al. (2026), controlled community trials ↗</a>
+                        <a href="https://doi.org/10.1002/14651858.CD003477.pub5" target="_blank" rel="noopener noreferrer">Cochrane review of music-based therapy (2025) ↗</a>
+                    </div>
+                </div>
+
+                <div class="drivers-answer-sources loneliness-links">
+                    <strong>Research and practical guidance:</strong>
+                    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11722644/" target="_blank" rel="noopener noreferrer">Luchetti et al. (2024), longitudinal meta-analysis ↗</a>
+                    <a href="https://doi.org/10.1002/alz70860_103742" target="_blank" rel="noopener noreferrer">Buxbaum et al. (2025), conservative evidence review ↗</a>
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/32659336/" target="_blank" rel="noopener noreferrer">Desai et al. (2020), living alone review ↗</a>
+                    <a href="https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/personal-alarms-security-systems-and-keysafes/" target="_blank" rel="noopener noreferrer">NHS personal alarms and telecare ↗</a>
+                </div>
+            </section>
+
+            <aside class="drivers-reading-guide" aria-labelledby="drivers-reading-title">
+                <h3 id="drivers-reading-title">What this section shows and how to read it</h3>
+                <ol>
+                    <li><strong>Start with the answer above.</strong> The headline figures describe global dementia totals and a published modelled decomposition; they are not a UK-specific attribution.</li>
+                    <li><strong>Read the charts as indexed trends.</strong> Each chart starts at 100 in its labelled base year. A value of 120 means that series is 20% above its own baseline; it is not a count or a rate.</li>
+                    <li><strong>Compare each line with its own baseline.</strong> Lines come from different sources and measure different things. Similar movement shows that trends coincide; it does not prove one caused another.</li>
+                    <li><strong>Check observed versus projected values.</strong> The UK IHME estimates run through 2023. The worldwide WHO series is drawn with a dotted line: 2019 is the baseline estimate, while 2030 and 2050 are projections (World Health Organization, 2021, 2026).</li>
+                    <li><strong>Check the population and definition.</strong> The dementia estimates combine Alzheimer’s disease and other dementias. World Bank lines show population context, not dementia cases. Use the source links below for definitions and methods.</li>
+                </ol>
+            </aside>
+
+            <div class="drivers-chart-grid">
+                <article class="chart-card drivers-chart-card">
+                    <div>
+                        <h3>United Kingdom</h3>
+                        <p>Indexed trends · 1990 = 100</p>
+                    </div>
+                    <div id="drivers-chart-uk" style="width:100%; min-height:360px;"></div>
+                    <p id="drivers-uk-summary" class="drivers-chart-summary"></p>
+                    <button type="button" class="button-secondary data-explain-button" data-explain-chart="drivers-chart-uk">Explain this chart with AI</button>
+                </article>
+                <article class="chart-card drivers-chart-card">
+                    <div>
+                        <h3>Worldwide</h3>
+                        <p>Indexed trends · 2019 = 100</p>
+                    </div>
+                    <div id="drivers-chart-world" style="width:100%; min-height:360px;"></div>
+                    <p id="drivers-world-summary" class="drivers-chart-summary"></p>
+                    <button type="button" class="button-secondary data-explain-button" data-explain-chart="drivers-chart-world">Explain this chart with AI</button>
+                </article>
+            </div>
+
+            <div class="module-grid drivers-explanation-grid">
+                <article class="module-card">
+                    <h3>More people are reaching older ages</h3>
+                    <p>Dementia becomes more common with age. As populations grow and the share of older people rises, the number of people living with dementia can rise even if individual age-specific risk does not.</p>
+                </article>
+                <article class="module-card">
+                    <h3>Risk and diagnosis also matter</h3>
+                    <p>Health and environmental exposures across life can affect dementia risk. Better recognition and diagnosis can also change recorded numbers. The dashboard’s diabetes, obesity, smoking and air-pollution indicators are context; they cannot establish what caused the observed increase. The 2024 Lancet Commission estimated that addressing 14 modifiable factors could potentially prevent or delay 45% of cases at population level. This is a modeled global estimate, not a measured explanation of the rise in these charts or a guarantee for individuals.</p>
+                </article>
+                <article class="module-card">
+                    <h3>What this graph can and cannot show</h3>
+                    <p>IHME provides UK estimates for all ages, not age-specific data, so this view cannot calculate how much of the UK rise is due to ageing versus changing age-specific prevalence. Global WHO projections are separate from the UK IHME series and are not a direct like-for-like comparison.</p>
+                </article>
+            </div>
+
+            <p class="data-methodology">
+                UK prevalence source: IHME Global Burden of Disease, “Alzheimer’s disease and other dementias” combined, both sexes, all ages. Population context: World Bank. Worldwide dementia estimate and projections: WHO Global status report (2019); its 2030 and 2050 projection assumes age-specific prevalence remains constant while the population changes. WHO’s later fact sheet reports 57 million people living with dementia in 2021. An index rebases each series to 100 at its stated baseline; it does not make source definitions equivalent.
+                <a href="https://iris.who.int/handle/10665/344701" target="_blank" rel="noopener noreferrer">WHO global status report</a> ·
+                <a href="https://www.who.int/news-room/fact-sheets/detail/dementia" target="_blank" rel="noopener noreferrer">WHO dementia fact sheet</a> ·
+                <a href="https://pubmed.ncbi.nlm.nih.gov/39096926/" target="_blank" rel="noopener noreferrer">2024 Lancet Commission on dementia risk</a>.
+            </p>
         </section>
 
         <!-- IHME RESEARCH -->
@@ -789,6 +980,15 @@
                 <button type="button" id="data-explorer-export" class="button-secondary" disabled>Export page CSV</button>
             </div>
 
+            <aside class="explorer-dataset-guide" aria-live="polite">
+                <div>
+                    <strong id="data-explorer-guide-title">About this dataset</strong>
+                    <p id="data-explorer-guide-summary">Choose a dataset to see what the table contains and how to interpret its fields.</p>
+                    <span id="data-explorer-guide-coverage"></span>
+                </div>
+                <a id="data-explorer-guide-link" href="https://ghdx.healthdata.org/gbd-results-tool" target="_blank" rel="noopener noreferrer">Open source ↗</a>
+            </aside>
+
             <div class="explorer-summary" aria-live="polite">
                 <span id="data-explorer-summary">Select a dataset to begin.</span>
                 <span id="data-explorer-status" class="status-message"></span>
@@ -812,6 +1012,159 @@
                 </div>
             </div>
             <p class="data-methodology">Values are shown as stored in the local research database. Search checks all fields. Export downloads only the rows on the current page.</p>
+        </section>
+
+        <!-- SOURCES AND TABLE GUIDE -->
+        <section class="research-chart-section sources-section" id="sources">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DATA PROVENANCE</span>
+                    <h2>Sources & tables</h2>
+                    <p>What each local table contains, what it can tell you, and where the original source is published.</p>
+                </div>
+                <a class="sources-explorer-link" href="#data">Open Data Explorer ↓</a>
+            </div>
+
+            <div class="source-catalog-grid">
+                <article class="source-catalog-card">
+                    <div class="source-card-heading"><span class="source-brand">IHME</span><span class="data-label">IHME GBD</span></div>
+                    <h3>International dementia estimates</h3>
+                    <p><code>ihme_dementia</code></p>
+                    <p>Annual estimates of prevalence, incidence, deaths and DALYs by country, measure and metric, with lower and upper uncertainty bounds. The current extract covers 204 locations from 1990 to 2023.</p>
+                    <p><strong>How to read it:</strong> “Number” is a count; “Rate” is the rate measure supplied by IHME. The cause combines Alzheimer’s disease and other dementias, not Alzheimer’s alone. There is no global aggregate row in this extract.</p>
+                    <a href="https://ghdx.healthdata.org/gbd-results-tool" target="_blank" rel="noopener noreferrer">IHME GBD Results tool ↗</a>
+                </article>
+
+                <article class="source-catalog-card">
+                    <div class="source-card-heading"><span class="source-brand">DCMS · ONS</span><span class="data-label">LONELINESS RECORDS</span></div>
+                    <h3>Loneliness and social connection</h3>
+                    <p>England’s 2025/26 Community and Engagement Survey provides the latest full annual direct and indirect loneliness breakdowns by age and other characteristics. The ONS Opinions and Lifestyle Survey publishes more recent rolling Great Britain workbooks; the newest edition available here covers 7 October to 1 November 2026.</p>
+                    <p><strong>How to read it:</strong> These are self-reported survey measures of loneliness, not dementia prevalence or evidence of cause and effect. The England annual survey and Great Britain rolling survey have different coverage and periods.</p>
+                    <div class="source-link-list">
+                        <a href="https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness/community-and-engagement-survey-202526-loneliness-report" target="_blank" rel="noopener noreferrer">DCMS report ↗</a>
+                        <a href="https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness" target="_blank" rel="noopener noreferrer">DCMS age tables ↗</a>
+                        <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/publicopinionsandsocialtrendsgreatbritainpersonalwellbeingandloneliness" target="_blank" rel="noopener noreferrer">Latest ONS workbook ↗</a>
+                    </div>
+                </article>
+
+                <article class="source-catalog-card">
+                    <div class="source-card-heading"><span class="source-brand">WORLD BANK</span><span class="data-label">COUNTRY DATA</span></div>
+                    <h3>Country demographics</h3>
+                    <p><code>world_bank_countries</code></p>
+                    <p>Country-year records for total population, population aged 65+ as a share of the population, and life expectancy at birth. The local extract spans 1960–2025 where observations are available.</p>
+                    <p><strong>How to read it:</strong> These describe population context; they are not dementia case counts or individual dementia risk.</p>
+                    <div class="source-link-list">
+                        <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener noreferrer">Total population ↗</a>
+                        <a href="https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS" target="_blank" rel="noopener noreferrer">Population aged 65+ ↗</a>
+                        <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.IN" target="_blank" rel="noopener noreferrer">Life expectancy ↗</a>
+                    </div>
+                </article>
+
+                <article class="source-catalog-card">
+                    <div class="source-card-heading"><span class="source-brand">WORLD BANK</span><span class="data-label">AGGREGATES</span></div>
+                    <h3>World and regional demographics</h3>
+                    <p><code>world_bank_aggregates</code></p>
+                    <p>The same population indicators grouped for the World, regions and income groups. These allow global context without summing country rows, which can have coverage and aggregation problems.</p>
+                    <p><strong>How to read it:</strong> Each aggregate has its own source definition and may omit countries with missing data.</p>
+                    <a href="https://api.worldbank.org/v2/country/1W/indicator/SP.POP.65UP.TO.ZS?format=json" target="_blank" rel="noopener noreferrer">World Bank World aggregate data ↗</a>
+                </article>
+
+                <article class="source-catalog-card">
+                    <div class="source-card-heading"><span class="source-brand">WORLD BANK / WHO / IHME</span><span class="data-label">RISK INDICATORS</span></div>
+                    <h3>Country risk-factor indicators</h3>
+                    <p><code>world_bank_risk_factors</code></p>
+                    <p>Country-year observations for indicators such as diabetes, tobacco use and PM2.5 exposure. Coverage varies by indicator and country; obesity is defined in the metadata but may have no observations in this local extract.</p>
+                    <p><strong>How to read it:</strong> These indicators can be compared over time, but their trends do not show that they caused dementia changes.</p>
+                    <div class="source-link-list">
+                        <a href="https://data.worldbank.org/indicator/SH.STA.DIAB.ZS" target="_blank" rel="noopener noreferrer">Diabetes ↗</a>
+                        <a href="https://data.worldbank.org/indicator/SH.PRV.SMOK" target="_blank" rel="noopener noreferrer">Tobacco use ↗</a>
+                        <a href="https://data.worldbank.org/indicator/EN.ATM.PM25.MC.M3" target="_blank" rel="noopener noreferrer">PM2.5 exposure ↗</a>
+                    </div>
+                </article>
+
+                <article class="source-catalog-card">
+                    <div class="source-card-heading"><span class="source-brand">WORLD BANK / WHO / IHME</span><span class="data-label">RISK AGGREGATES</span></div>
+                    <h3>Regional risk-factor indicators</h3>
+                    <p><code>world_bank_risk_factor_aggregates</code></p>
+                    <p>Risk-factor values grouped at World, regional and income levels where those aggregates are available. These are contextual population indicators, not dementia outcomes.</p>
+                    <a href="https://api.worldbank.org/v2/country/all/indicator/SH.STA.DIAB.ZS?format=json" target="_blank" rel="noopener noreferrer">World Bank API ↗</a>
+                </article>
+
+                <article class="source-catalog-card">
+                    <div class="source-card-heading"><span class="source-brand">WORLD BANK</span><span class="data-label">DEFINITIONS</span></div>
+                    <h3>Risk-factor definitions</h3>
+                    <p><code>world_bank_risk_factor_metadata</code></p>
+                    <p>Indicator names, units, categories, descriptions and underlying providers. Use this table to interpret what each risk-factor value measures before comparing records.</p>
+                    <a href="https://api.worldbank.org/v2/indicator?format=json&amp;per_page=100" target="_blank" rel="noopener noreferrer">World Bank indicator catalogue ↗</a>
+                </article>
+
+                <article class="source-catalog-card">
+                    <div class="source-card-heading"><span class="source-brand">NHS ENGLAND</span><span class="data-label">ENGLAND ONLY</span></div>
+                    <h3>Recorded dementia measures</h3>
+                    <p><code>nhs_dementia</code></p>
+                    <p>Standardised NHS England records across NHS organisations, local authorities, GP practices and sub-ICB areas. Fields include geography, measure, date, breakdown, value and data-quality flag. The current extract is the September 2026 release.</p>
+                    <p><strong>How to read it:</strong> These are recorded/diagnosed service measures for England. They are not directly comparable with UK-wide IHME prevalence estimates.</p>
+                    <div class="source-link-list">
+                        <a href="https://digital.nhs.uk/data-and-information/publications/statistical/primary-care-dementia-data" target="_blank" rel="noopener noreferrer">NHS Primary Care Dementia Data ↗</a>
+                        <a href="https://digital.nhs.uk/data-and-information/publications/statistical/recorded-dementia-diagnoses" target="_blank" rel="noopener noreferrer">Archived Recorded Dementia Diagnoses series ↗</a>
+                        <a href="https://files.digital.nhs.uk/7E/3A2846/pcdem-nhs-rate-sep-2026.csv" target="_blank" rel="noopener noreferrer">NHS organisation file ↗</a>
+                        <a href="https://files.digital.nhs.uk/90/9F3D69/pcdem-la-rate-sep-2026.csv" target="_blank" rel="noopener noreferrer">Local authority file ↗</a>
+                        <a href="https://files.digital.nhs.uk/32/754307/pcdem-practice-sep-2026.csv" target="_blank" rel="noopener noreferrer">GP practice file ↗</a>
+                        <a href="https://files.digital.nhs.uk/E7/DD3DCB/pcdem-sub-icb-sep-2026.csv" target="_blank" rel="noopener noreferrer">Sub-ICB file ↗</a>
+                        <a href="https://files.digital.nhs.uk/B7/1EE1BA/PCDD-2627-data-dictionary.xlsx" target="_blank" rel="noopener noreferrer">NHS data dictionary ↗</a>
+                    </div>
+                </article>
+
+                <article class="source-catalog-card">
+                    <div class="source-card-heading"><span class="source-brand">OHID FINGERTIPS</span><span class="data-label">ENGLAND AREAS</span></div>
+                    <h3>Recorded dementia prevalence</h3>
+                    <p><code>fingertips_dementia</code></p>
+                    <p>QOF dementia prevalence observations by area and time period, with value, count, denominator, confidence limits and trend/comparison fields where supplied.</p>
+                    <p><strong>How to read it:</strong> This is recorded prevalence in the Fingertips indicator framework. Area and age/sex breakdowns matter; it is not the same measure as IHME’s modeled all-age estimates.</p>
+                    <div class="source-link-list">
+                        <a href="https://fingertips.phe.org.uk/profile-group/mental-health/profile/dementia" target="_blank" rel="noopener noreferrer">Dementia profile ↗</a>
+                        <a href="https://fingertips.phe.org.uk/api" target="_blank" rel="noopener noreferrer">Fingertips API ↗</a>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="source-comparison-note">
+                <strong>Comparisons need matching definitions.</strong>
+                <p>IHME models dementia estimates across countries; NHS England and Fingertips report recorded measures for England; World Bank tables describe population and selected risk indicators. Check geography, measure, unit, age group and year before comparing values.</p>
+            </aside>
+            <p class="data-methodology source-evidence-links">
+                Evidence used in the “Why cases are rising” explanation:
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8810394/" target="_blank" rel="noopener noreferrer">GBD decomposition study</a> ·
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6291454/" target="_blank" rel="noopener noreferrer">GBD historical trend study</a> ·
+                <a href="https://www.who.int/news-room/fact-sheets/detail/dementia" target="_blank" rel="noopener noreferrer">WHO dementia fact sheet</a> ·
+                <a href="https://pubmed.ncbi.nlm.nih.gov/39096926/" target="_blank" rel="noopener noreferrer">2024 Lancet Commission</a>.
+            </p>
+
+            <section class="apa-references" aria-labelledby="apa-references-title">
+                <span class="eyebrow">APA 7TH EDITION</span>
+                <h3 id="apa-references-title">References</h3>
+                <p class="references-note">This list includes the research evidence and data providers used by the dashboard. For live databases and changing webpages, the retrieval date is included. The source cards above link to the specific files loaded locally. Data-source in-text citations: (Institute for Health Metrics and Evaluation, n.d.; NHS England, n.d.; Office for Health Improvement and Disparities, 2026; Office for National Statistics, 2026; World Bank, n.d.).</p>
+                <ul class="apa-reference-list">
+                    <li>Bell, G., Polack, S., Silarova, B., &amp; Tabet, N. (2025). The effect of community-based group activities on psychological well-being in people living with dementia: A systematic review. <em>Journal of the American Medical Directors Association, 26</em>(11), 105874. <a href="https://doi.org/10.1016/j.jamda.2025.105874" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jamda.2025.105874</a></li>
+                    <li>Buxbaum, C., Chen, N., Nguyen, A. T., Shadid, J., Gillespie, K., Santomauro, D., Ong, L., &amp; Steinmetz, J. (2025). Social isolation and risk of dementia: A burden of proof study. <em>Alzheimer’s &amp; Dementia, 21</em>(S6), e103742. <a href="https://doi.org/10.1002/alz70860_103742" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/alz70860_103742</a></li>
+                    <li>Department for Digital, Culture, Media and Sport, Department for Culture, Media and Sport, &amp; Ministry of Housing, Communities and Local Government. (2026). <em>Community and Engagement Survey 2025/26: Loneliness</em>. <a href="https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness" target="_blank" rel="noopener noreferrer">https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness</a></li>
+                    <li>Desai, R., John, A., Stott, J., &amp; Charlesworth, G. (2020). Living alone and risk of dementia: A systematic review and meta-analysis. <em>Ageing Research Reviews, 62</em>, 101122. <a href="https://doi.org/10.1016/j.arr.2020.101122" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.arr.2020.101122</a></li>
+                    <li>GBD 2016 Dementia Collaborators. (2019). Global, regional, and national burden of Alzheimer’s disease and other dementias, 1990–2016: A systematic analysis for the Global Burden of Disease Study 2016. <em>The Lancet Neurology, 18</em>(1), 88–106. <a href="https://doi.org/10.1016/S1474-4422(18)30403-4" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S1474-4422(18)30403-4</a></li>
+                    <li>GBD 2019 Dementia Forecasting Collaborators. (2022). Estimation of the global prevalence of dementia in 2019 and forecasted prevalence in 2050: An analysis for the Global Burden of Disease Study 2019. <em>The Lancet Public Health, 7</em>(2), e105–e125. <a href="https://doi.org/10.1016/S2468-2667(21)00249-8" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S2468-2667(21)00249-8</a></li>
+                    <li>Institute for Health Metrics and Evaluation. (n.d.). <em>GBD results</em> [Data tool]. Retrieved November 24, 2026, from <a href="https://ghdx.healthdata.org/gbd-results-tool" target="_blank" rel="noopener noreferrer">https://ghdx.healthdata.org/gbd-results-tool</a></li>
+                    <li>Livingston, G., Huntley, J., Liu, K. Y., Costafreda, S. G., Selbæk, G., Alladi, S., Ames, D., Banerjee, S., Burns, A., Brayne, C., Fox, N. C., Ferri, C. P., Gitlin, L. N., Howard, R., Kales, H. C., Kivimäki, M., Larson, E. B., Nakasujja, N., Rockwood, K., . . . Mukadam, N. (2024). Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. <em>The Lancet, 404</em>(10452), 572–628. <a href="https://doi.org/10.1016/S0140-6736(24)01296-0" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S0140-6736(24)01296-0</a></li>
+                    <li>Luchetti, M., Aschwanden, D., Sesker, A. A., Zhu, X., O’Súilleabháin, P. S., Stephan, Y., Terracciano, A., &amp; Sutin, A. R. (2024). A meta-analysis of loneliness and risk of dementia using longitudinal data from &gt;600,000 individuals. <em>Nature Mental Health, 2</em>(11), 1350–1361. <a href="https://doi.org/10.1038/s44220-024-00328-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s44220-024-00328-9</a></li>
+                    <li>National Health Service. (n.d.). <em>Personal alarms, monitoring systems (telecare) and key safes</em>. Retrieved November 26, 2026, from <a href="https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/personal-alarms-security-systems-and-keysafes/" target="_blank" rel="noopener noreferrer">https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/personal-alarms-security-systems-and-keysafes/</a></li>
+                    <li>NHS England. (n.d.). <em>Primary Care Dementia Data</em> [Data set]. Retrieved November 24, 2026, from <a href="https://digital.nhs.uk/data-and-information/publications/statistical/primary-care-dementia-data" target="_blank" rel="noopener noreferrer">https://digital.nhs.uk/data-and-information/publications/statistical/primary-care-dementia-data</a></li>
+                    <li>Office for Health Improvement and Disparities. (2026). <em>Public health profiles: Dementia profile</em>. Retrieved November 24, 2026, from <a href="https://fingertips.phe.org.uk/profile/dementia" target="_blank" rel="noopener noreferrer">https://fingertips.phe.org.uk/profile/dementia</a></li>
+                    <li>Office for National Statistics. (2026). <em>Public opinions and social trends, Great Britain: Personal well-being and loneliness</em> [Data set]. Retrieved November 26, 2026, from <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/publicopinionsandsocialtrendsgreatbritainpersonalwellbeingandloneliness" target="_blank" rel="noopener noreferrer">https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/publicopinionsandsocialtrendsgreatbritainpersonalwellbeingandloneliness</a></li>
+                    <li>van der Steen, J. T., van der Wouden, J. C., Methley, A. M., Smaling, H. J. A., Vink, A. C., &amp; Bruinsma, M. S. (2025). Music-based therapeutic interventions for people with dementia. <em>Cochrane Database of Systematic Reviews</em>, (3), CD003477. <a href="https://doi.org/10.1002/14651858.CD003477.pub5" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/14651858.CD003477.pub5</a></li>
+                    <li>Wang, Z., Livingston, G., Shi, P., Rodgers, F., Hassiotis, A., &amp; Sommerlad, A. (2026). Psychosocial interventions to increase social participation for people with dementia living in the community: A systematic review. <em>Alzheimer’s &amp; Dementia: Behavior &amp; Socioeconomics of Aging, 2</em>(1), e70068. <a href="https://doi.org/10.1002/bsa3.70068" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/bsa3.70068</a></li>
+                    <li>World Bank. (n.d.). <em>World Development Indicators</em> [Data set]. Retrieved November 26, 2026, from <a href="https://databank.worldbank.org/source/world-development-indicators" target="_blank" rel="noopener noreferrer">https://databank.worldbank.org/source/world-development-indicators</a></li>
+                    <li>World Health Organization. (2021). <em>Global status report on the public health response to dementia</em>. <a href="https://www.who.int/publications/i/item/9789240033245" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789240033245</a></li>
+                    <li>World Health Organization. (2026, October 26). <em>Dementia</em>. <a href="https://www.who.int/news-room/fact-sheets/detail/dementia" target="_blank" rel="noopener noreferrer">https://www.who.int/news-room/fact-sheets/detail/dementia</a></li>
+                </ul>
+            </section>
         </section>
 
         <section class="assistant-panel" id="assistant">
@@ -868,6 +1221,6 @@
     </main>
 </div>
 
-<script src="js/app.js?v=24"></script>
+<script src="js/app.js?v=27"></script>
 </body>
 </html>
