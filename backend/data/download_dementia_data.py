@@ -7,10 +7,8 @@ import pandas as pd
 import fingertips_py as ftp
 
 
-# ==========================================
-# PROJECT CONFIGURATION
-# ==========================================
-
+ # PROJECT CONFIGURATION
+ 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 RAW_DIR = BASE_DIR / "data" / "raw"
@@ -29,10 +27,8 @@ INDICATOR_IDS = [
 ]
 
 
-# ==========================================
-# DOWNLOAD INDIVIDUAL INDICATORS
-# ==========================================
-
+ # DOWNLOAD INDIVIDUAL INDICATORS
+ 
 def download_indicator(indicator_id):
 
     print(f"\nDownloading indicator {indicator_id}...")
@@ -65,10 +61,8 @@ def download_indicator(indicator_id):
     return df
 
 
-# ==========================================
-# DOWNLOAD ALL SIX INDICATORS
-# ==========================================
-
+ # DOWNLOAD ALL SIX INDICATORS
+ 
 def main():
 
     successful_data = []

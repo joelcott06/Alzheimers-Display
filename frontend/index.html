@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alzheimer's Research Platform</title>
-    <link rel="stylesheet" href="css/style.css?v=19">
+    <link rel="stylesheet" href="css/style.css?v=22">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
 <body>
 <div class="app-layout">
@@ -24,7 +26,6 @@
         <nav>
             <a href="#overview" class="nav-link" data-section-link>◈ Overview</a>
             <a href="#drivers" class="nav-link" data-section-link>Why cases are rising</a>
-            <a href="#loneliness" class="nav-link" data-section-link>Loneliness &amp; dementia</a>
             <a href="#demographics" class="nav-link" data-section-link>◉ Demographics</a>
             <a href="#risk-factors" class="nav-link" data-section-link>⌁ Risk factors</a>
             <a href="#geography" class="nav-link" data-section-link>◎ Geographic analysis</a>
@@ -35,6 +36,7 @@
         <div class="nav-label">INTELLIGENCE</div>
         <nav>
             <a href="#data" class="nav-link" data-section-link>▤ Data explorer</a>
+            <a href="#responsible-review" class="nav-link" data-section-link>Legal, ethics &amp; EDI review</a>
             <a href="#sources" class="nav-link" data-section-link>Sources & tables</a>
             <a href="#assistant" class="nav-link" data-section-link>AI research assistant</a>
         </nav>
@@ -160,95 +162,7 @@
                 </div>
             </section>
 
-            <section class="loneliness-section" id="loneliness" aria-labelledby="loneliness-title">
-                <div class="loneliness-heading">
-                    <span class="eyebrow">SOCIAL CONNECTION · DEMENTIA RISK</span>
-                    <h3 id="loneliness-title">Loneliness, dementia and living alone</h3>
-                    <p>Loneliness is a felt lack of connection. Social isolation describes fewer or weaker social contacts; living alone describes a household arrangement. They can overlap, but none means the same thing.</p>
-                </div>
 
-                <div class="loneliness-latest">
-                    <div class="loneliness-latest-copy">
-                        <span class="data-label">LATEST AGE-DETAILED ANNUAL RECORDS · ENGLAND 2025/26</span>
-                        <h4>How often people said they felt lonely</h4>
-                        <p>In the latest annual survey, <strong>7% of people aged 16+ said “often” or “always”</strong>, unchanged from 2024/25. This is a self-reported England survey measure, not a dementia statistic (Department for Digital, Culture, Media and Sport et al., 2026).</p>
-                    </div>
-                    <div class="loneliness-age-chart" role="img" aria-label="People in England reporting that they often or always feel lonely in 2025/26: ages 16 to 24, 9 percent; 25 to 34, 8 percent; 35 to 49, 7 percent; 50 to 64, 6 percent; 65 to 74, 4 percent; 75 and over, 5 percent.">
-                        <div class="loneliness-age-row"><span>16–24</span><div class="loneliness-bar-track"><i style="--bar:90%"></i></div><strong>9%</strong></div>
-                        <div class="loneliness-age-row"><span>25–34</span><div class="loneliness-bar-track"><i style="--bar:80%"></i></div><strong>8%</strong></div>
-                        <div class="loneliness-age-row"><span>35–49</span><div class="loneliness-bar-track"><i style="--bar:70%"></i></div><strong>7%</strong></div>
-                        <div class="loneliness-age-row"><span>50–64</span><div class="loneliness-bar-track"><i style="--bar:60%"></i></div><strong>6%</strong></div>
-                        <div class="loneliness-age-row"><span>65–74</span><div class="loneliness-bar-track"><i style="--bar:40%"></i></div><strong>4%</strong></div>
-                        <div class="loneliness-age-row"><span>75+</span><div class="loneliness-bar-track"><i style="--bar:50%"></i></div><strong>5%</strong></div>
-                    </div>
-                    <p class="loneliness-chart-note">Percent reporting loneliness often or always · direct measure · survey fieldwork October 2025 to March 2026. People aged 65–74 and 75+ were below the England average; older age alone does not imply loneliness.</p>
-                    <div class="drivers-answer-sources">
-                        <strong>Records:</strong>
-                        <a href="https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness/community-and-engagement-survey-202526-loneliness-report" target="_blank" rel="noopener noreferrer">DCMS 2025/26 report and age breakdown ↗</a>
-                        <a href="https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness" target="_blank" rel="noopener noreferrer">Download detailed data tables ↗</a>
-                        <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/publicopinionsandsocialtrendsgreatbritainpersonalwellbeingandloneliness" target="_blank" rel="noopener noreferrer">Latest ONS rolling survey workbook (through 1 Nov 2026) ↗</a>
-                    </div>
-                    <p class="loneliness-chart-note">The ONS workbook is the most recent rolling survey record available (7 October–1 November 2026); the age chart uses the latest full annual release because it provides the clear annual age breakdown. The England and Great Britain survey measures and time windows differ.</p>
-                </div>
-
-                <div class="loneliness-evidence-grid">
-                    <article>
-                        <span class="data-label">WHAT THE EVIDENCE SUGGESTS</span>
-                        <h4>Loneliness may be linked to higher dementia risk</h4>
-                        <p>A 2024 meta-analysis combining 21 cohorts and 608,561 participants found loneliness was associated with about <strong>31% higher relative hazard of all-cause dementia</strong> and about <strong>39% higher relative hazard of Alzheimer’s disease</strong> (Luchetti et al., 2024). These are relative associations across follow-up, not an individual’s absolute chance of developing dementia.</p>
-                        <p>Possible pathways include chronic distress, depression, poor sleep, inactivity, and vascular risks; fewer meaningful interactions may also mean less social and cognitive stimulation. Researchers have not established which mechanisms explain the association. Reverse causation is also possible: early cognitive or health changes may make social contact harder and increase loneliness.</p>
-                    </article>
-                    <article>
-                        <span class="data-label">IMPORTANT COUNTER-EVIDENCE</span>
-                        <h4>Research does not give one settled causal answer</h4>
-                        <p>A 2025 “Burden of Proof” review adjusted for differences and bias across studies. It found loneliness’s pooled estimate was uncertain (RR 1.33; 95% uncertainty interval 0.69–2.59), which includes no association. Lack of social activity had a more consistent association, but the authors still call for better measurement (Buxbaum et al., 2025).</p>
-                        <p>A separate review found living alone was associated with increased dementia incidence (Desai et al., 2020). That does not mean living alone causes dementia: living alone is not a measure of loneliness, and health, age, bereavement, income, mobility, and available support can affect both living arrangements and risk.</p>
-                    </article>
-                    <article>
-                        <span class="data-label">AT HOME · PRACTICAL SAFETY</span>
-                        <h4>Living alone is not itself a danger</h4>
-                        <p>For a person with dementia or mobility problems, the practical risk is being without timely help if they fall, become unwell, get confused, miss meals or medication, or cannot contact anyone. A fall may go undiscovered longer when there is no check-in. These are support and safety concerns, not evidence that living alone causes dementia.</p>
-                        <p>Useful safeguards can include a regular check-in plan, an accessible phone or personal alarm, fall-risk and home-safety assessment, and agreed contacts who can respond. NHS guidance describes alarms and monitoring options; a GP, local council, or social-care team can help tailor support. Respect the person’s choices and assess needs individually.</p>
-                    </article>
-                </div>
-
-                <div class="activity-evidence" aria-labelledby="activity-evidence-title">
-                    <div class="activity-evidence-heading">
-                        <span class="eyebrow">GROUP AND CREATIVE ACTIVITIES</span>
-                        <h4 id="activity-evidence-title">Do people with dementia benefit from joining in?</h4>
-                        <p>Research suggests some people benefit in the moment through improved mood, engagement or social connection. It does not yet tell us what percentage of all people with dementia will benefit, or which activity is best for a particular person.</p>
-                    </div>
-                    <div class="activity-evidence-stats">
-                        <article>
-                            <strong>18 studies</strong>
-                            <span>Community groups including visual arts, singing, dance, reminiscence and gardening showed a generally positive trend for psychological well-being. Arts results were mixed, and study quality varied (Bell et al., 2025).</span>
-                        </article>
-                        <article>
-                            <strong>15 trials · 1,965 people</strong>
-                            <span>A 2026 review of community interventions found one trial with an immediate loneliness benefit: a group social-robot activity. Results for art-based therapy and other approaches were inconsistent (Wang et al., 2026).</span>
-                        </article>
-                        <article>
-                            <strong>30 studies · 1,720 people</strong>
-                            <span>Cochrane found music-based therapy probably produced a small short-term improvement in depressive symptoms versus usual care. It may improve social behaviour versus other activities, but that result involved only 84 people in four studies and was low-certainty (van der Steen et al., 2025).</span>
-                        </article>
-                    </div>
-                    <p class="activity-evidence-caveat"><strong>How to interpret this:</strong> These are numbers of studies and participants, not counts of people who improved. Outcomes were measured differently, many studies were small, and lasting effects remain uncertain. Activities can support enjoyment, expression, routine and connection; they are not a treatment that reverses or prevents dementia. Personal interests, communication, sensory and mobility needs, and the option to observe or leave should guide participation.</p>
-                    <div class="drivers-answer-sources">
-                        <strong>Evidence:</strong>
-                        <a href="https://doi.org/10.1016/j.jamda.2025.105874" target="_blank" rel="noopener noreferrer">Bell et al. (2025), community group activities ↗</a>
-                        <a href="https://doi.org/10.1002/bsa3.70068" target="_blank" rel="noopener noreferrer">Wang et al. (2026), controlled community trials ↗</a>
-                        <a href="https://doi.org/10.1002/14651858.CD003477.pub5" target="_blank" rel="noopener noreferrer">Cochrane review of music-based therapy (2025) ↗</a>
-                    </div>
-                </div>
-
-                <div class="drivers-answer-sources loneliness-links">
-                    <strong>Research and practical guidance:</strong>
-                    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11722644/" target="_blank" rel="noopener noreferrer">Luchetti et al. (2024), longitudinal meta-analysis ↗</a>
-                    <a href="https://doi.org/10.1002/alz70860_103742" target="_blank" rel="noopener noreferrer">Buxbaum et al. (2025), conservative evidence review ↗</a>
-                    <a href="https://pubmed.ncbi.nlm.nih.gov/32659336/" target="_blank" rel="noopener noreferrer">Desai et al. (2020), living alone review ↗</a>
-                    <a href="https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/personal-alarms-security-systems-and-keysafes/" target="_blank" rel="noopener noreferrer">NHS personal alarms and telecare ↗</a>
-                </div>
-            </section>
 
             <aside class="drivers-reading-guide" aria-labelledby="drivers-reading-title">
                 <h3 id="drivers-reading-title">What this section shows and how to read it</h3>
@@ -392,6 +306,24 @@
                 </p>
                 <button type="button" class="button-secondary data-explain-button" data-explain-chart="demographic-chart">Explain this chart with AI</button>
             </div>
+
+            <aside class="age-diagnosis-panel" aria-labelledby="age-diagnosis-title">
+                <div class="age-diagnosis-stat">
+                    <span class="eyebrow">RECORDED BEFORE AGE 65 · ENGLAND · SEPTEMBER 2026</span>
+                    <strong>34,989</strong>
+                    <span>patients recorded across 106 NHS sub-ICB areas</span>
+                </div>
+                <div class="age-diagnosis-copy">
+                    <h3 id="age-diagnosis-title">Dementia is not limited to people aged 65 and over</h3>
+                    <p>The NHS England Primary Care Dementia Data extract counts patients recorded as having a dementia diagnosis before age 65. The figure above is calculated by summing the 106 published sub-ICB counts for September 2026 (NHS England, n.d.). It describes recorded patients in England; it is not an estimate of every person affected, and it does not show the youngest age at diagnosis.</p>
+                    <p><strong>Young-onset dementia</strong> refers to dementia with onset before age 65. Childhood dementia is an umbrella term for a separate group of rare genetic conditions causing progressive cognitive decline; it is not separately quantified in this NHS statistic (Childhood Dementia Initiative, n.d.). The World Bank chart above shows the population share aged 65+, not the age distribution of dementia diagnoses.</p>
+                    <div class="source-link-list">
+                        <a href="https://digital.nhs.uk/data-and-information/publications/statistical/primary-care-dementia-data/primary-care-dementia-data-supporting-information/primary-care-dementia-data-supporting-information" target="_blank" rel="noopener noreferrer">NHS England definition and measure notes ↗</a>
+                        <a href="https://files.digital.nhs.uk/E7/DD3DCB/pcdem-sub-icb-sep-2026.csv" target="_blank" rel="noopener noreferrer">September 2026 sub-ICB data file ↗</a>
+                        <a href="https://www.childhooddementia.org/health-professionals/understanding-childhood-dementia" target="_blank" rel="noopener noreferrer">About childhood dementia ↗</a>
+                    </div>
+                </div>
+            </aside>
 
             <p class="data-methodology">
                 Source: World Bank World Development Indicators.
@@ -608,6 +540,58 @@
 
         <!-- GEOGRAPHIC ANALYSIS -->
         <section class="research-chart-section" id="geography">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ENGLAND · GP PRACTICE DATA</span>
+                    <h2>Where dementia is recorded</h2>
+                    <p>Explore local patterns using NHS GP practice registers. Each circle represents an administrative area built from the practice postcodes, rather than a single surgery.</p>
+                </div>
+                <span class="data-label">NHS ENGLAND · SEPTEMBER 2026</span>
+            </div>
+
+            <div class="chart-controls practice-map-controls">
+                <div>
+                    <label for="practice-map-search">Find a city or area</label>
+                    <input type="search" id="practice-map-search" placeholder="Search London, Leeds, Hull…" autocomplete="off">
+                </div>
+                <div>
+                    <label for="practice-map-area">Focus map on</label>
+                    <select id="practice-map-area">
+                        <option value="">All mapped areas</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="chart-card practice-map-card">
+                <div id="nhs-practice-map" role="application" aria-label="Interactive map of dementia diagnoses recorded by NHS GP practices in England"></div>
+                <div class="practice-map-legend" id="practice-map-legend" aria-label="Map legend"></div>
+                <p id="practice-map-status" role="status">Preparing the GP practice map. Its first load may take a little longer while practice postcodes are located.</p>
+                <div class="practice-map-notes">
+                    <p><strong>How to read the circles:</strong> larger circles mean more patients on GP dementia registers (all ages) across practices in the area. Circle colour shows the separate NHS estimated diagnosis rate among people aged 65+, from low (green) to high (red). Hover over a circle for the counts, patient-list denominator, under-65 figure, rate and uncertainty range.</p>
+                    <p><strong>Geographic and source note:</strong> GP practices are grouped by the administrative area assigned to their postcode, and each circle is placed at the average coordinates of its included practices (not on an area boundary). London is shown as the NHS London region; Leeds and Hull use their local authority areas, so the area sizes are not directly equivalent. Counts are service records, not a complete estimate of everyone living with dementia. The rate describes estimated diagnosis coverage in the 65+ population; it is not an individual risk. Care-plan and medication-review counts are cumulative from the start of the NHS reporting year. Source: <a href="https://files.digital.nhs.uk/32/754307/pcdem-practice-sep-2026.csv" target="_blank" rel="noopener noreferrer">NHS England GP practice data</a>, <a href="https://files.digital.nhs.uk/74/E26730/mapping-file-dementia-oct-2026.csv" target="_blank" rel="noopener noreferrer">NHS England practice geography mapping</a>, <a href="https://digital.nhs.uk/data-and-information/publications/statistical/primary-care-dementia-data/primary-care-dementia-data-supporting-information/primary-care-dementia-data-supporting-information" target="_blank" rel="noopener noreferrer">NHS England measure notes</a>, and <a href="https://postcodes.io/docs/api/bulk-postcode-lookup/" target="_blank" rel="noopener noreferrer">Postcodes.io postcode geography lookup</a>. Global IHME and World Bank measures do not identify GP practice locations, so they are not mixed into these local circles.</p>
+                </div>
+            </div>
+
+            <div class="section-heading practice-local-trend-heading">
+                <div>
+                    <span class="eyebrow">LOCAL HISTORICAL SERIES · FINGERTIPS</span>
+                    <h2>How recorded prevalence has changed</h2>
+                    <p>Compare the historical GP-recorded dementia prevalence for local areas. Select areas below; London is calculated as a population-weighted total of its boroughs.</p>
+                </div>
+            </div>
+            <div class="chart-controls practice-map-controls">
+                <div>
+                    <label for="practice-trend-areas">Areas to compare</label>
+                    <select id="practice-trend-areas" multiple size="5" aria-label="Select up to six local areas for historical trend comparison"></select>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div id="practice-local-trend-chart" style="width:100%; min-height:420px;"></div>
+                <button type="button" class="button-secondary data-explain-button" data-explain-chart="practice-local-trend-chart">Explain this chart with AI</button>
+                <p id="practice-local-trend-status" role="status">Waiting for local trend data...</p>
+                    <p class="data-methodology">Source: <a href="https://fingertips.phe.org.uk/profile/dementia" target="_blank" rel="noopener noreferrer">Fingertips dementia profile</a>, indicator 247 (Dementia: QOF prevalence). The line is the percentage of each GP-registered population recorded on the dementia register, not the NHS estimated 65+ diagnosis rate shown by map colour. Historical records end at the latest year present in the local source file; this measure is not the same as the September 2026 NHS snapshot.</p>
+            </div>
+
             <div class="section-heading">
                 <div>
                     <span class="eyebrow">INTERNATIONAL GEOGRAPHIC ANALYSIS</span>
@@ -1015,7 +999,23 @@
         </section>
 
         <!-- SOURCES AND TABLE GUIDE -->
-        <section class="research-chart-section sources-section" id="sources">
+                <section class="responsible-review research-chart-section" id="responsible-review" aria-labelledby="responsible-review-title">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">RESPONSIBLE RESEARCH</span>
+                    <h2 id="responsible-review-title">Legal, ethical, equality and diversity review</h2>
+                    <p>This dashboard uses public, population-level data. It is for research and education, not diagnosis or individual decisions.</p>
+                </div>
+            </div>
+            <div class="review-grid">
+                <article class="review-card"><span class="data-label">LEGAL &amp; PRIVACY</span><h3>Protect privacy</h3><p>No patient-level records are displayed. Small-area counts can still be sensitive, so do not try to identify individuals. Questions and selected dashboard context go to the external AI provider; never enter personal or medical information.</p></article>
+                <article class="review-card"><span class="data-label">ETHICAL USE</span><h3>Interpret results carefully</h3><p>Recorded diagnoses may not include everyone affected. Counts, rates and sources differ. Risk-factor trends do not prove causation; the straight-line projection is exploratory, not an official forecast.</p></article>
+                <article class="review-card"><span class="data-label">EQUALITY &amp; DIVERSITY</span><h3>Recognise who may be missing</h3><p>Undiagnosed people and groups with less consistent data may be under-represented. Area averages can hide local differences; do not stereotype communities or apply population results to individuals.</p></article>
+                <article class="review-card"><span class="data-label">ACCESSIBILITY</span><h3>Make findings usable</h3><p>Labels, legends and text summaries support interpretation. Check keyboard access, contrast, screen-reader support and whether map findings are understandable without colour or hover.</p></article>
+            </div>
+            <div class="review-sources"><strong>Guidance:</strong><a href="https://www.legislation.gov.uk/ukpga/2018/12/contents" target="_blank" rel="noopener noreferrer">Data Protection Act 2018 ↗</a><a href="https://www.legislation.gov.uk/ukpga/2010/15/section/4" target="_blank" rel="noopener noreferrer">Equality Act 2010 ↗</a><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/introduction-to-anonymisation/" target="_blank" rel="noopener noreferrer">ICO anonymisation guidance ↗</a></div>
+        </section>
+<section class="research-chart-section sources-section" id="sources">
             <div class="section-heading">
                 <div>
                     <span class="eyebrow">DATA PROVENANCE</span>
@@ -1035,17 +1035,7 @@
                     <a href="https://ghdx.healthdata.org/gbd-results-tool" target="_blank" rel="noopener noreferrer">IHME GBD Results tool ↗</a>
                 </article>
 
-                <article class="source-catalog-card">
-                    <div class="source-card-heading"><span class="source-brand">DCMS · ONS</span><span class="data-label">LONELINESS RECORDS</span></div>
-                    <h3>Loneliness and social connection</h3>
-                    <p>England’s 2025/26 Community and Engagement Survey provides the latest full annual direct and indirect loneliness breakdowns by age and other characteristics. The ONS Opinions and Lifestyle Survey publishes more recent rolling Great Britain workbooks; the newest edition available here covers 7 October to 1 November 2026.</p>
-                    <p><strong>How to read it:</strong> These are self-reported survey measures of loneliness, not dementia prevalence or evidence of cause and effect. The England annual survey and Great Britain rolling survey have different coverage and periods.</p>
-                    <div class="source-link-list">
-                        <a href="https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness/community-and-engagement-survey-202526-loneliness-report" target="_blank" rel="noopener noreferrer">DCMS report ↗</a>
-                        <a href="https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness" target="_blank" rel="noopener noreferrer">DCMS age tables ↗</a>
-                        <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/publicopinionsandsocialtrendsgreatbritainpersonalwellbeingandloneliness" target="_blank" rel="noopener noreferrer">Latest ONS workbook ↗</a>
-                    </div>
-                </article>
+
 
                 <article class="source-catalog-card">
                     <div class="source-card-heading"><span class="source-brand">WORLD BANK</span><span class="data-label">COUNTRY DATA</span></div>
@@ -1102,7 +1092,7 @@
                     <div class="source-card-heading"><span class="source-brand">NHS ENGLAND</span><span class="data-label">ENGLAND ONLY</span></div>
                     <h3>Recorded dementia measures</h3>
                     <p><code>nhs_dementia</code></p>
-                    <p>Standardised NHS England records across NHS organisations, local authorities, GP practices and sub-ICB areas. Fields include geography, measure, date, breakdown, value and data-quality flag. The current extract is the September 2026 release.</p>
+                    <p>Standardised NHS England records across NHS organisations, local authorities, GP practices and sub-ICB areas. Fields include geography, measure, date, breakdown, value and data-quality flag. The current extract is the September 2026 release. It includes the count of patients recorded with a diagnosis before age 65 (YOUNG_ONSET) at sub-ICB level.</p>
                     <p><strong>How to read it:</strong> These are recorded/diagnosed service measures for England. They are not directly comparable with UK-wide IHME prevalence estimates.</p>
                     <div class="source-link-list">
                         <a href="https://digital.nhs.uk/data-and-information/publications/statistical/primary-care-dementia-data" target="_blank" rel="noopener noreferrer">NHS Primary Care Dementia Data ↗</a>
@@ -1143,23 +1133,21 @@
             <section class="apa-references" aria-labelledby="apa-references-title">
                 <span class="eyebrow">APA 7TH EDITION</span>
                 <h3 id="apa-references-title">References</h3>
-                <p class="references-note">This list includes the research evidence and data providers used by the dashboard. For live databases and changing webpages, the retrieval date is included. The source cards above link to the specific files loaded locally. Data-source in-text citations: (Institute for Health Metrics and Evaluation, n.d.; NHS England, n.d.; Office for Health Improvement and Disparities, 2026; Office for National Statistics, 2026; World Bank, n.d.).</p>
+                <p class="references-note">This list includes the research evidence and data providers used by the dashboard. For live databases and changing webpages, the retrieval date is included. The source cards above link to the specific files loaded locally. Data-source in-text citations: (Institute for Health Metrics and Evaluation, n.d.; NHS England, n.d.; Office for Health Improvement and Disparities, 2026; World Bank, n.d.).</p>
                 <ul class="apa-reference-list">
-                    <li>Bell, G., Polack, S., Silarova, B., &amp; Tabet, N. (2025). The effect of community-based group activities on psychological well-being in people living with dementia: A systematic review. <em>Journal of the American Medical Directors Association, 26</em>(11), 105874. <a href="https://doi.org/10.1016/j.jamda.2025.105874" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jamda.2025.105874</a></li>
-                    <li>Buxbaum, C., Chen, N., Nguyen, A. T., Shadid, J., Gillespie, K., Santomauro, D., Ong, L., &amp; Steinmetz, J. (2025). Social isolation and risk of dementia: A burden of proof study. <em>Alzheimer’s &amp; Dementia, 21</em>(S6), e103742. <a href="https://doi.org/10.1002/alz70860_103742" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/alz70860_103742</a></li>
-                    <li>Department for Digital, Culture, Media and Sport, Department for Culture, Media and Sport, &amp; Ministry of Housing, Communities and Local Government. (2026). <em>Community and Engagement Survey 2025/26: Loneliness</em>. <a href="https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness" target="_blank" rel="noopener noreferrer">https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness</a></li>
-                    <li>Desai, R., John, A., Stott, J., &amp; Charlesworth, G. (2020). Living alone and risk of dementia: A systematic review and meta-analysis. <em>Ageing Research Reviews, 62</em>, 101122. <a href="https://doi.org/10.1016/j.arr.2020.101122" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.arr.2020.101122</a></li>
+                    <li>Childhood Dementia Initiative. (n.d.). <em>Understanding childhood dementia</em>. Retrieved December 1, 2026, from <a href="https://www.childhooddementia.org/health-professionals/understanding-childhood-dementia" target="_blank" rel="noopener noreferrer">https://www.childhooddementia.org/health-professionals/understanding-childhood-dementia</a></li>
+                    <li>Data Protection Act 2018, c. 12. <a href="https://www.legislation.gov.uk/ukpga/2018/12/contents" target="_blank" rel="noopener noreferrer">https://www.legislation.gov.uk/ukpga/2018/12/contents</a></li>
+                    <li>Equality Act 2010, c. 15. <a href="https://www.legislation.gov.uk/ukpga/2010/15/section/4" target="_blank" rel="noopener noreferrer">https://www.legislation.gov.uk/ukpga/2010/15/section/4</a></li>
                     <li>GBD 2016 Dementia Collaborators. (2019). Global, regional, and national burden of Alzheimer’s disease and other dementias, 1990–2016: A systematic analysis for the Global Burden of Disease Study 2016. <em>The Lancet Neurology, 18</em>(1), 88–106. <a href="https://doi.org/10.1016/S1474-4422(18)30403-4" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S1474-4422(18)30403-4</a></li>
                     <li>GBD 2019 Dementia Forecasting Collaborators. (2022). Estimation of the global prevalence of dementia in 2019 and forecasted prevalence in 2050: An analysis for the Global Burden of Disease Study 2019. <em>The Lancet Public Health, 7</em>(2), e105–e125. <a href="https://doi.org/10.1016/S2468-2667(21)00249-8" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S2468-2667(21)00249-8</a></li>
+                    <li>Information Commissioner’s Office. (n.d.). <em>Introduction to anonymisation</em>. Retrieved December 9, 2026, from <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/introduction-to-anonymisation/" target="_blank" rel="noopener noreferrer">https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/introduction-to-anonymisation/</a></li>
+                    <li>Information Commissioner’s Office. (n.d.). <em>What are the rules on special category data?</em>. Retrieved December 9, 2026, from <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/what-are-the-rules-for-special-category-data/" target="_blank" rel="noopener noreferrer">https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/what-are-the-rules-for-special-category-data/</a></li>
                     <li>Institute for Health Metrics and Evaluation. (n.d.). <em>GBD results</em> [Data tool]. Retrieved November 24, 2026, from <a href="https://ghdx.healthdata.org/gbd-results-tool" target="_blank" rel="noopener noreferrer">https://ghdx.healthdata.org/gbd-results-tool</a></li>
                     <li>Livingston, G., Huntley, J., Liu, K. Y., Costafreda, S. G., Selbæk, G., Alladi, S., Ames, D., Banerjee, S., Burns, A., Brayne, C., Fox, N. C., Ferri, C. P., Gitlin, L. N., Howard, R., Kales, H. C., Kivimäki, M., Larson, E. B., Nakasujja, N., Rockwood, K., . . . Mukadam, N. (2024). Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. <em>The Lancet, 404</em>(10452), 572–628. <a href="https://doi.org/10.1016/S0140-6736(24)01296-0" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S0140-6736(24)01296-0</a></li>
-                    <li>Luchetti, M., Aschwanden, D., Sesker, A. A., Zhu, X., O’Súilleabháin, P. S., Stephan, Y., Terracciano, A., &amp; Sutin, A. R. (2024). A meta-analysis of loneliness and risk of dementia using longitudinal data from &gt;600,000 individuals. <em>Nature Mental Health, 2</em>(11), 1350–1361. <a href="https://doi.org/10.1038/s44220-024-00328-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s44220-024-00328-9</a></li>
-                    <li>National Health Service. (n.d.). <em>Personal alarms, monitoring systems (telecare) and key safes</em>. Retrieved November 26, 2026, from <a href="https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/personal-alarms-security-systems-and-keysafes/" target="_blank" rel="noopener noreferrer">https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/personal-alarms-security-systems-and-keysafes/</a></li>
-                    <li>NHS England. (n.d.). <em>Primary Care Dementia Data</em> [Data set]. Retrieved November 24, 2026, from <a href="https://digital.nhs.uk/data-and-information/publications/statistical/primary-care-dementia-data" target="_blank" rel="noopener noreferrer">https://digital.nhs.uk/data-and-information/publications/statistical/primary-care-dementia-data</a></li>
+                    <li>NHS England. (n.d.). <em>Primary Care Dementia Data: Supporting information</em>. Retrieved December 1, 2026, from <a href="https://digital.nhs.uk/data-and-information/publications/statistical/primary-care-dementia-data/primary-care-dementia-data-supporting-information/primary-care-dementia-data-supporting-information" target="_blank" rel="noopener noreferrer">https://digital.nhs.uk/data-and-information/publications/statistical/primary-care-dementia-data/primary-care-dementia-data-supporting-information/primary-care-dementia-data-supporting-information</a></li>
                     <li>Office for Health Improvement and Disparities. (2026). <em>Public health profiles: Dementia profile</em>. Retrieved November 24, 2026, from <a href="https://fingertips.phe.org.uk/profile/dementia" target="_blank" rel="noopener noreferrer">https://fingertips.phe.org.uk/profile/dementia</a></li>
-                    <li>Office for National Statistics. (2026). <em>Public opinions and social trends, Great Britain: Personal well-being and loneliness</em> [Data set]. Retrieved November 26, 2026, from <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/publicopinionsandsocialtrendsgreatbritainpersonalwellbeingandloneliness" target="_blank" rel="noopener noreferrer">https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/publicopinionsandsocialtrendsgreatbritainpersonalwellbeingandloneliness</a></li>
-                    <li>van der Steen, J. T., van der Wouden, J. C., Methley, A. M., Smaling, H. J. A., Vink, A. C., &amp; Bruinsma, M. S. (2025). Music-based therapeutic interventions for people with dementia. <em>Cochrane Database of Systematic Reviews</em>, (3), CD003477. <a href="https://doi.org/10.1002/14651858.CD003477.pub5" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/14651858.CD003477.pub5</a></li>
-                    <li>Wang, Z., Livingston, G., Shi, P., Rodgers, F., Hassiotis, A., &amp; Sommerlad, A. (2026). Psychosocial interventions to increase social participation for people with dementia living in the community: A systematic review. <em>Alzheimer’s &amp; Dementia: Behavior &amp; Socioeconomics of Aging, 2</em>(1), e70068. <a href="https://doi.org/10.1002/bsa3.70068" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/bsa3.70068</a></li>
+                    <li>OpenStreetMap contributors. (n.d.). <em>Copyright and licence</em>. Retrieved December 1, 2026, from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">https://www.openstreetmap.org/copyright</a></li>
+                    <li>Postcodes.io. (n.d.). <em>Bulk postcode lookup</em> [API documentation]. Retrieved December 1, 2026, from <a href="https://postcodes.io/docs/api/bulk-postcode-lookup/" target="_blank" rel="noopener noreferrer">https://postcodes.io/docs/api/bulk-postcode-lookup/</a></li>
                     <li>World Bank. (n.d.). <em>World Development Indicators</em> [Data set]. Retrieved November 26, 2026, from <a href="https://databank.worldbank.org/source/world-development-indicators" target="_blank" rel="noopener noreferrer">https://databank.worldbank.org/source/world-development-indicators</a></li>
                     <li>World Health Organization. (2021). <em>Global status report on the public health response to dementia</em>. <a href="https://www.who.int/publications/i/item/9789240033245" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789240033245</a></li>
                     <li>World Health Organization. (2026, October 26). <em>Dementia</em>. <a href="https://www.who.int/news-room/fact-sheets/detail/dementia" target="_blank" rel="noopener noreferrer">https://www.who.int/news-room/fact-sheets/detail/dementia</a></li>
@@ -1221,6 +1209,6 @@
     </main>
 </div>
 
-<script src="js/app.js?v=27"></script>
+<script src="js/app.js?v=29"></script>
 </body>
 </html>

@@ -5,10 +5,8 @@ import duckdb
 import pandas as pd
 
 
-# --------------------------------------------------
-# PROJECT PATHS
-# --------------------------------------------------
-
+ # PROJECT PATHS
+ 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
@@ -31,10 +29,8 @@ DEFINITIONS_FILE = (
 )
 
 
-# --------------------------------------------------
-# LOAD DATA
-# --------------------------------------------------
-
+ # LOAD DATA
+ 
 def load_csv(path):
 
     if not path.exists():
@@ -45,10 +41,8 @@ def load_csv(path):
     return pd.read_csv(path)
 
 
-# --------------------------------------------------
-# DATABASE INTEGRATION
-# --------------------------------------------------
-
+ # DATABASE INTEGRATION
+ 
 def main():
 
     print("=" * 60)

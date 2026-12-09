@@ -4,10 +4,8 @@ import time
 import requests
 import pandas as pd
 
-# --------------------------------------------------
-# PATHS
-# --------------------------------------------------
-
+ # PATHS
+ 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 RAW_DIR = BASE_DIR / "data" / "raw"
@@ -18,10 +16,8 @@ for folder in [RAW_DIR, PROCESSED_DIR, METADATA_DIR]:
     folder.mkdir(parents=True, exist_ok=True)
 
 
-# --------------------------------------------------
-# WORLD BANK INDICATORS
-# --------------------------------------------------
-
+ # WORLD BANK INDICATORS
+ 
 INDICATORS = {
     "SH.STA.DIAB.ZS": {
         "name": "Diabetes prevalence",
@@ -56,10 +52,8 @@ INDICATORS = {
 API_BASE = "https://api.worldbank.org/v2"
 
 
-# --------------------------------------------------
-# DOWNLOAD ONE INDICATOR
-# --------------------------------------------------
-
+ # DOWNLOAD ONE INDICATOR
+ 
 def download_indicator(indicator_code, metadata):
 
     print(f"\nDownloading: {metadata['name']}")
@@ -141,10 +135,8 @@ def download_indicator(indicator_code, metadata):
     return records
 
 
-# --------------------------------------------------
-# DOWNLOAD OFFICIAL COUNTRY CLASSIFICATIONS
-# --------------------------------------------------
-
+ # DOWNLOAD OFFICIAL COUNTRY CLASSIFICATIONS
+ 
 def download_country_metadata():
 
     print("\nDownloading World Bank country classifications...")
@@ -206,10 +198,8 @@ def download_country_metadata():
     return metadata
 
 
-# --------------------------------------------------
-# CLASSIFY AND SAVE OBSERVATIONS
-# --------------------------------------------------
-
+ # CLASSIFY AND SAVE OBSERVATIONS
+ 
 def process_observations(records, metadata):
 
     if not records:
@@ -363,10 +353,8 @@ def process_observations(records, metadata):
     return df
 
 
-# --------------------------------------------------
-# MAIN
-# --------------------------------------------------
-
+ # MAIN
+ 
 def main():
 
     print("=" * 60)

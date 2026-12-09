@@ -2,9 +2,14 @@
 from pathlib import Path
 import os
 import re
+import csv
+import json
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
 from typing import Literal
 
 import duckdb
+import requests
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.encoders import jsonable_encoder
@@ -16,10 +21,8 @@ from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
 
-# ==================================================
-# PROJECT PATHS
-# ==================================================
-
+ # PROJECT PATHS
+ 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
 load_dotenv(BASE_DIR / ".env")
@@ -32,10 +35,8 @@ DATABASE_FILE = (
 )
 
 
-# ==================================================
-# DATABASE TABLES
-# ==================================================
-
+ # DATABASE TABLES
+ 
 DATASET_TABLES = {
     "fingertips_dementia": "Fingertips dementia",
     "ihme_dementia": "IHME international dementia",
@@ -65,10 +66,8 @@ class AssistantRequest(BaseModel):
     history: list[AssistantMessage] = Field(default_factory=list, max_length=8)
 
 
-# ==================================================
-# DEMOGRAPHIC INDICATORS
-# ==================================================
-
+ # DEMOGRAPHIC INDICATORS
+ 
 WORLD_BANK_INDICATORS = {
     "SP.POP.65UP.TO.ZS": {
         "name": "Population aged 65 and above",
@@ -94,10 +93,8 @@ WORLD_BANK_INDICATORS = {
 }
 
 
-# ==================================================
-# RISK FACTOR INDICATORS
-# ==================================================
-
+ # RISK FACTOR INDICATORS
+ 
 RISK_FACTOR_INDICATORS = {
     "SH.STA.DIAB.ZS": {
         "name": "Diabetes prevalence",
@@ -151,10 +148,8 @@ RISK_FACTOR_INDICATORS = {
 }
 
 
-# ==================================================
-# FASTAPI APPLICATION
-# ==================================================
-
+ # FASTAPI APPLICATION
+ 
 app = FastAPI(
     title="Alzheimer's Research Platform",
     description=(
@@ -165,10 +160,8 @@ app = FastAPI(
 )
 
 
-# ==================================================
-# CORS
-# ==================================================
-
+ # CORS
+ 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -181,10 +174,8 @@ app.add_middleware(
 )
 
 
-# ==================================================
-# FRONTEND FILES
-# ==================================================
-
+ # FRONTEND FILES
+ 
 for route, directory_name in [
     ("/css", "css"),
     ("/js", "js"),
@@ -214,10 +205,8 @@ def home():
     )
 
 
-# ==================================================
-# DATABASE CONNECTION
-# ==================================================
-
+ # DATABASE CONNECTION
+ 
 def get_database():
 
     if not DATABASE_FILE.exists():
@@ -251,10 +240,8 @@ def table_exists(connection, table_name):
     ).fetchone()[0] > 0
 
 
-# ==================================================
-# HEALTH CHECK
-# ==================================================
-
+ # HEALTH CHECK
+ 
 @app.get("/api/health")
 def health_check():
 
@@ -264,10 +251,8 @@ def health_check():
     }
 
 
-# ==================================================
-# DATABASE STATUS
-# ==================================================
-
+ # DATABASE STATUS
+ 
 @app.get("/api/data/status")
 def data_status():
 
@@ -387,10 +372,390 @@ def explore_dataset(
         connection.close()
 
 
-# ==================================================
-# DASHBOARD OVERVIEW
-# ==================================================
+GP_LOCATION_CACHE = (
+    BASE_DIR / "data" / "processed" / "gp_practice_postcode_geocodes.json"
+)
 
+
+def load_gp_postcode_locations(postcodes):
+    """Resolve public GP practice postcodes to coordinates and admin codes."""
+    cached = {}
+    if GP_LOCATION_CACHE.exists():
+        try:
+            cached = json.loads(GP_LOCATION_CACHE.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            cached = {}
+
+    missing = [postcode for postcode in postcodes if postcode not in cached]
+    chunks = [missing[index:index + 100] for index in range(0, len(missing), 100)]
+
+    def fetch_chunk(chunk):
+        response = requests.post(
+            "https://api.postcodes.io/postcodes",
+            json={"postcodes": chunk},
+            timeout=25,
+        )
+        response.raise_for_status()
+        return response.json().get("result", [])
+
+    if chunks:
+        try:
+            with ThreadPoolExecutor(max_workers=8) as executor:
+                futures = [executor.submit(fetch_chunk, chunk) for chunk in chunks]
+                for future in as_completed(futures):
+                    for item in future.result():
+                        query = " ".join(str(item.get("query", "")).upper().split())
+                        if query and item.get("result"):
+                            cached[query] = item["result"]
+        except requests.RequestException as error:
+            raise HTTPException(
+                status_code=502,
+                detail=(
+                    "Could not retrieve GP postcode locations from Postcodes.io. "
+                    "Check the server's internet connection and try again."
+                ),
+            ) from error
+
+        try:
+            GP_LOCATION_CACHE.parent.mkdir(parents=True, exist_ok=True)
+            GP_LOCATION_CACHE.write_text(
+                json.dumps(cached, separators=(",", ":")), encoding="utf-8"
+            )
+        except OSError:
+            # Geocodes remain usable for this request when the cache is read-only.
+            pass
+
+    return cached
+
+
+@app.get("/api/data/nhs/practice-map")
+def nhs_practice_map():
+    """Aggregate GP dementia registers by postcode-derived authority area."""
+    raw_dir = BASE_DIR / "data" / "raw"
+    metadata_dir = BASE_DIR / "data" / "metadata"
+    practice_path = raw_dir / "gp_practice_dementia_measures.csv"
+    authority_path = raw_dir / "local_authority_diagnosis_rates.csv"
+    mapping_path = metadata_dir / "nhs_dementia_geography_mapping.csv"
+    if not practice_path.exists() or not authority_path.exists() or not mapping_path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail="The GP practice, NHS geography mapping, or local-authority rate source file is missing.",
+        )
+
+    with practice_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        practice_rows = list(csv.DictReader(handle))
+    with authority_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        authority_rows = list(csv.DictReader(handle))
+    with mapping_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        mapping_rows = list(csv.DictReader(handle))
+
+    # NHS publishes practice postcodes and ODS codes in a separate mapping file.
+    practice_locations = {
+        row.get("PRACTICE_CODE", "").strip(): row
+        for row in mapping_rows
+        if row.get("PRACTICE_CODE", "").strip()
+    }
+
+    if not practice_rows:
+        return {"date": None, "areas": []}
+
+    date_values = {
+        row.get("ACH_DATE", "") for row in practice_rows if row.get("ACH_DATE")
+    }
+    latest_date = max(
+        date_values,
+        key=lambda value: datetime.strptime(value, "%d-%b-%y"),
+    )
+    practice_rows = [row for row in practice_rows if row.get("ACH_DATE") == latest_date]
+
+    rates_dates = {
+        row.get("ACH_DATE", "") for row in authority_rows if row.get("ACH_DATE")
+    }
+    rates_latest_date = max(
+        rates_dates,
+        key=lambda value: datetime.strptime(value, "%d-%b-%y"),
+    )
+    authority_measures = {}
+    authority_names = {}
+    for row in authority_rows:
+        if row.get("ACH_DATE") != rates_latest_date:
+            continue
+        level = row.get("ORG_TYPE", "")
+        code = row.get("ONS_CODE", "")
+        if level not in {"LTLA", "UTLA", "GOR"} or not code:
+            continue
+        authority_measures.setdefault((level, code), {})[row.get("MEASURE", "")] = row.get("VALUE")
+        authority_names[(level, code)] = row.get("NAME", "")
+
+    practice_data = {}
+    postcodes = set()
+    for row in practice_rows:
+        practice_code = row.get("ODS_CODE", "").strip()
+        mapping = practice_locations.get(practice_code, {})
+        postcode = " ".join(mapping.get("PRACTICE_POSTCODE", "").upper().split())
+        if not practice_code or not postcode:
+            continue
+        postcodes.add(postcode)
+        practice = practice_data.setdefault(practice_code, {
+            "name": mapping.get("PRACTICE_NAME", row.get("NAME", "")),
+            "postcode": postcode,
+            "registered_65_plus": 0,
+            "young_onset": 0,
+            "patients_65_plus": 0,
+            "patients_under_65": 0,
+            "care_plans_received": 0,
+            "care_plans_declined": 0,
+            "medication_reviews": 0,
+        })
+        measure = row.get("MEASURE", "")
+        breakdown = row.get("BREAKDOWN", "")
+        try:
+            value = float(row.get("VALUE", ""))
+        except (TypeError, ValueError):
+            continue
+        if measure == "DEMENTIA_REGISTER" and breakdown == "DEMENTIA_REGISTER_65_PLUS":
+            practice["registered_65_plus"] = value
+        elif measure == "DEMENTIA_REGISTER" and breakdown == "DEMENTIA_REGISTER_0_64":
+            practice["young_onset"] = value
+        elif measure == "PAT_LIST" and breakdown == "PAT_LIST_65_PLUS":
+            practice["patients_65_plus"] = value
+        elif measure == "PAT_LIST" and breakdown == "PAT_LIST_0_64":
+            practice["patients_under_65"] = value
+        elif measure == "REVIEWS" and breakdown == "DIAG_RECEIVED_CARE_PLAN":
+            practice["care_plans_received"] = value
+        elif measure == "REVIEWS" and breakdown == "DIAG_DECLINED_CARE_PLAN":
+            practice["care_plans_declined"] = value
+        elif measure == "REVIEWS" and breakdown == "DIAG_RECEIVED_MED_REV":
+            practice["medication_reviews"] = value
+
+    try:
+        locations = load_gp_postcode_locations(sorted(postcodes))
+    except HTTPException:
+        raise
+    except Exception as error:
+        raise HTTPException(
+            status_code=502,
+            detail="GP postcode geocoding failed. Please retry the map request.",
+        ) from error
+
+    areas = {}
+    for practice in practice_data.values():
+        location = locations.get(practice["postcode"], {})
+        latitude = location.get("latitude")
+        longitude = location.get("longitude")
+        codes = location.get("codes") or {}
+        if latitude is None or longitude is None:
+            continue
+
+        if location.get("region") == "London":
+            key = ("GOR", "E12000007")
+            area_code = "E12000007"
+            level = "GOR"
+        else:
+            area_code = codes.get("admin_district")
+            level = "LTLA"
+            key = (level, area_code)
+            if not area_code or key not in authority_measures:
+                county_code = codes.get("admin_county")
+                county_key = ("UTLA", county_code)
+                if county_code and county_key in authority_measures:
+                    key = county_key
+                    area_code = county_code
+                    level = "UTLA"
+                elif area_code:
+                    # Keep the GP counts visible even if the NHS rate file lacks
+                    # a matching authority code; the map will show a neutral colour.
+                    key = ("LTLA", area_code)
+                    level = "LTLA"
+                else:
+                    continue
+
+        metrics = authority_measures.get(key, {})
+        name = authority_names.get(key, "London" if level == "GOR" else location.get("admin_district", "Area"))
+        area = areas.setdefault(key, {
+            "name": name,
+            "code": area_code,
+            "level": level,
+            "region": location.get("region"),
+            "trend_codes": set(),
+            "latitude_sum": 0.0,
+            "longitude_sum": 0.0,
+            "coordinate_count": 0,
+            "practice_count": 0,
+            "registered_65_plus_practices": 0.0,
+            "young_onset_practices": 0.0,
+            "patients_65_plus": 0.0,
+            "patients_under_65": 0.0,
+            "care_plans_received": 0.0,
+            "care_plans_declined": 0.0,
+            "medication_reviews": 0.0,
+            "estimated_65_plus": metrics.get("DEMENTIA_ESTIMATE_65_PLUS"),
+            "registered_65_plus_source": metrics.get("DEMENTIA_REGISTER_65_PLUS"),
+            "diagnosis_rate_65_plus": metrics.get("DIAG_RATE_65_PLUS"),
+            "rate_lower": metrics.get("DIAG_RATE_65_PLUS_LL"),
+            "rate_upper": metrics.get("DIAG_RATE_65_PLUS_UL"),
+        })
+        if codes.get("admin_district"):
+            area["trend_codes"].add(codes["admin_district"])
+        else:
+            area["trend_codes"].add(area_code)
+        area["latitude_sum"] += float(latitude)
+        area["longitude_sum"] += float(longitude)
+        area["coordinate_count"] += 1
+        area["practice_count"] += 1
+        area["registered_65_plus_practices"] += practice["registered_65_plus"]
+        area["young_onset_practices"] += practice["young_onset"]
+        area["patients_65_plus"] += practice["patients_65_plus"]
+        area["patients_under_65"] += practice["patients_under_65"]
+        area["care_plans_received"] += practice["care_plans_received"]
+        area["care_plans_declined"] += practice["care_plans_declined"]
+        area["medication_reviews"] += practice["medication_reviews"]
+
+    output = []
+    for area in areas.values():
+        count = area.pop("coordinate_count")
+        area["latitude"] = area.pop("latitude_sum") / count
+        area["longitude"] = area.pop("longitude_sum") / count
+        for key in (
+            "estimated_65_plus", "registered_65_plus_source", "diagnosis_rate_65_plus",
+            "rate_lower", "rate_upper",
+        ):
+            try:
+                area[key] = float(area[key]) if area[key] not in (None, "") else None
+            except (TypeError, ValueError):
+                area[key] = None
+        area["registered_total_practices"] = (
+            area["registered_65_plus_practices"] + area["young_onset_practices"]
+        )
+        area["practice_register_rate"] = (
+            100 * area["registered_total_practices"] /
+            (area["patients_65_plus"] + area["patients_under_65"])
+            if area["patients_65_plus"] + area["patients_under_65"] > 0 else None
+        )
+        area["data_date"] = latest_date
+        area["rate_date"] = rates_latest_date
+        area["map_key"] = f"{area['level']}:{area['code']}"
+        area["trend_codes"] = sorted(area["trend_codes"])
+        output.append(area)
+
+    return jsonable_encoder({
+        "date": latest_date,
+        "rate_date": rates_latest_date,
+        "area_count": len(output),
+        "geocoded_practices": sum(area["practice_count"] for area in output),
+        "areas": sorted(output, key=lambda area: area["name"]),
+        "sources": [
+            "NHS England GP practice dementia measures",
+            "NHS England GP practice geography mapping",
+            "NHS England local authority 65+ estimated diagnosis rates",
+            "Postcodes.io postcode geocoding",
+        ],
+    })
+
+
+@app.get("/api/data/nhs/local-area-trends")
+def nhs_local_area_trends(area_keys: list[str] = Query(default=[])):
+    """Return historic Fingertips QOF dementia prevalence for selected areas."""
+    if len(area_keys) > 6:
+        raise HTTPException(status_code=400, detail="Select up to six areas to compare.")
+
+    requested = {}
+    for key in area_keys:
+        try:
+            level, code = key.split(":", 1)
+        except ValueError as error:
+            raise HTTPException(status_code=400, detail="Invalid local-area selection.") from error
+        if level not in {"LTLA", "UTLA", "GOR"} or not re.fullmatch(r"[A-Z0-9]{5,12}", code):
+            raise HTTPException(status_code=400, detail="Invalid local-area selection.")
+        requested[key] = (level, code)
+
+    data_path = BASE_DIR / "data" / "raw" / "fingertips_dementia_data.csv"
+    if not data_path.exists():
+        raise HTTPException(status_code=404, detail="The Fingertips dementia source file is missing.")
+
+    london_codes = set()
+    location_cache = GP_LOCATION_CACHE
+    if location_cache.exists():
+        try:
+            cache = json.loads(location_cache.read_text(encoding="utf-8"))
+            london_codes = {
+                item.get("codes", {}).get("admin_district")
+                for item in cache.values()
+                if item.get("region") == "London"
+                and item.get("codes", {}).get("admin_district")
+            }
+        except (OSError, json.JSONDecodeError, AttributeError):
+            london_codes = set()
+
+    code_to_requested = {}
+    for key, (level, code) in requested.items():
+        member_codes = london_codes if (level, code) == ("GOR", "E12000007") else {code}
+        for member_code in member_codes:
+            code_to_requested.setdefault(member_code, []).append(key)
+
+    records = {key: [] for key in requested}
+    with data_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row.get("Indicator ID") != "247" or row.get("Age") != "All ages" or row.get("Sex") != "Persons":
+                continue
+            area_code = row.get("Area Code", "")
+            for key in code_to_requested.get(area_code, []):
+                try:
+                    count = float(row.get("Count", ""))
+                    denominator = float(row.get("Denominator", ""))
+                    value = float(row.get("Value", ""))
+                    period_sort = int(row.get("Time period Sortable", "0"))
+                except (TypeError, ValueError):
+                    continue
+                records[key].append({
+                    "time_period": row.get("Time period", ""),
+                    "time_period_sort": period_sort,
+                    "value": value,
+                    "count": count,
+                    "denominator": denominator,
+                    "area_name": row.get("Area Name", ""),
+                    "area_code": area_code,
+                })
+
+    output = []
+    area_labels = {}
+    for key, (level, code) in requested.items():
+        items = records.get(key, [])
+        if level == "GOR" and code == "E12000007":
+            combined = {}
+            for row in items:
+                period = (row["time_period"], row["time_period_sort"])
+                group = combined.setdefault(period, {"count": 0.0, "denominator": 0.0, "areas": set()})
+                group["count"] += row["count"]
+                group["denominator"] += row["denominator"]
+                group["areas"].add(row["area_code"])
+            items = [{
+                "time_period": period[0],
+                "time_period_sort": period[1],
+                "value": 100 * group["count"] / group["denominator"] if group["denominator"] else None,
+                "count": group["count"],
+                "denominator": group["denominator"],
+                "subareas_included": len(group["areas"]),
+            } for period, group in combined.items()]
+            label = "London (weighted across mapped boroughs)"
+        else:
+            items.sort(key=lambda row: row["time_period_sort"])
+            label = items[0]["area_name"] if items else code
+            items = [{**row, "subareas_included": 1} for row in items]
+        area_labels[key] = label
+        output.extend({"area_key": key, "area_name": label, **row} for row in items)
+
+    output.sort(key=lambda row: (row["time_period_sort"], row["area_name"]))
+    return jsonable_encoder({
+        "indicator": "Dementia: QOF prevalence",
+        "unit": "percent of registered population",
+        "areas": area_labels,
+        "rows": output,
+    })
+
+
+ # DASHBOARD OVERVIEW
+ 
 @app.get("/api/overview")
 def overview():
 
@@ -426,10 +791,8 @@ def overview():
         connection.close()
 
 
-# ==================================================
-# IHME COUNTRY LIST
-# ==================================================
-
+ # IHME COUNTRY LIST
+ 
 @app.get("/api/data/ihme/countries")
 def ihme_countries(
     search: str = Query(default="", max_length=100)
@@ -557,10 +920,8 @@ def dementia_growth_drivers():
         connection.close()
 
 
-# ==================================================
-# IHME HISTORICAL TRENDS
-# ==================================================
-
+ # IHME HISTORICAL TRENDS
+ 
 @app.get("/api/data/ihme/trends")
 def ihme_trends(
     country: str = "United Kingdom",
@@ -613,10 +974,8 @@ def ihme_trends(
         connection.close()
 
 
-# ==================================================
-# WORLD BANK COUNTRY LIST
-# ==================================================
-
+ # WORLD BANK COUNTRY LIST
+ 
 @app.get("/api/data/world-bank/countries")
 def world_bank_countries(
     search: str = Query(default="", max_length=100)
@@ -671,10 +1030,8 @@ def world_bank_countries(
         connection.close()
 
 
-# ==================================================
-# WORLD BANK DEMOGRAPHIC TRENDS
-# ==================================================
-
+ # WORLD BANK DEMOGRAPHIC TRENDS
+ 
 @app.get("/api/data/world-bank/trends")
 def world_bank_trends(
     country: str = Query(
@@ -747,10 +1104,8 @@ def world_bank_trends(
         connection.close()
 
 
-# ==================================================
-# RISK FACTOR: AVAILABLE INDICATORS
-# ==================================================
-
+ # RISK FACTOR: AVAILABLE INDICATORS
+ 
 @app.get("/api/data/risk-factors/indicators")
 def risk_factor_indicators():
 
@@ -820,10 +1175,8 @@ def risk_factor_indicators():
         connection.close()
 
 
-# ==================================================
-# RISK FACTOR: COUNTRIES
-# ==================================================
-
+ # RISK FACTOR: COUNTRIES
+ 
 @app.get("/api/data/risk-factors/countries")
 def risk_factor_countries(
     indicator: str = Query(..., min_length=1, max_length=30),
@@ -881,10 +1234,8 @@ def risk_factor_countries(
         connection.close()
 
 
-# ==================================================
-# RISK FACTOR: COUNTRY TRENDS
-# ==================================================
-
+ # RISK FACTOR: COUNTRY TRENDS
+ 
 @app.get("/api/data/risk-factors/trends")
 def risk_factor_trends(
     country: str = Query(..., min_length=1, max_length=150),
@@ -968,10 +1319,8 @@ def risk_factor_trends(
         connection.close()
 
 
-# ==================================================
-# RISK FACTOR: INTERNATIONAL AGGREGATES
-# ==================================================
-
+ # RISK FACTOR: INTERNATIONAL AGGREGATES
+ 
 @app.get("/api/data/risk-factors/aggregates")
 def risk_factor_aggregates(
     indicator: str = Query(..., min_length=1, max_length=30),
@@ -1032,10 +1381,8 @@ def risk_factor_aggregates(
         connection.close()
 
 
-# ==================================================
-# RISK FACTOR: AGGREGATE TRENDS
-# ==================================================
-
+ # RISK FACTOR: AGGREGATE TRENDS
+ 
 @app.get("/api/data/risk-factors/aggregate-trends")
 def risk_factor_aggregate_trends(
     aggregate: str = Query(..., min_length=1, max_length=150),
@@ -1105,10 +1452,8 @@ def risk_factor_aggregate_trends(
         connection.close()
 
 
-# ==================================================
-# AI-POWERED RESEARCH ASSISTANT
-# ==================================================
-
+ # AI-POWERED RESEARCH ASSISTANT
+ 
 @app.get("/api/assistant/status")
 def assistant_status():
     provider = os.getenv("AI_PROVIDER", "ollama").strip().lower()

@@ -843,10 +843,8 @@ function initialiseDemographicControls() {
 }
 
 
-// ============================================================
-// RISK FACTORS — WORLD BANK DATA
-// ============================================================
-
+ // RISK FACTORS — WORLD BANK DATA
+ 
 function getRiskRows(result) {
     if (Array.isArray(result)) {
         return result;
@@ -1503,10 +1501,8 @@ function debounce(callback, delay = 300) {
 }
 
 
-// ============================================================
-// GEOGRAPHIC ANALYSIS — COUNTRY HELPERS
-// ============================================================
-
+ // GEOGRAPHIC ANALYSIS — COUNTRY HELPERS
+ 
 function getGeographyMeasure() {
     return document.getElementById("geo-measure")?.value || "Prevalence";
 }
@@ -1555,10 +1551,8 @@ async function fetchIHMECountryTrend(country, measure, metric) {
 }
 
 
-// ============================================================
-// GEOGRAPHIC ANALYSIS — COUNTRY LIST
-// ============================================================
-
+ // GEOGRAPHIC ANALYSIS — COUNTRY LIST
+ 
 async function initialiseGeographyCountries() {
     const select = document.getElementById("geo-countries");
 
@@ -1625,10 +1619,8 @@ async function initialiseGeographyCountries() {
 }
 
 
-// ============================================================
-// GEOGRAPHIC ANALYSIS — COUNTRY RANKING DATA
-// ============================================================
-
+ // GEOGRAPHIC ANALYSIS — COUNTRY RANKING DATA
+ 
 async function fetchGeographyRankings(
     countries,
     measure,
@@ -1711,10 +1703,8 @@ async function fetchGeographyRankings(
 }
 
 
-// ============================================================
-// GEOGRAPHIC ANALYSIS — COUNTRY RANKING CHART
-// ============================================================
-
+ // GEOGRAPHIC ANALYSIS — COUNTRY RANKING CHART
+ 
 async function loadGeographyRanking() {
     const chartElement =
         document.getElementById("geo-ranking-chart");
@@ -1874,10 +1864,8 @@ async function loadGeographyRanking() {
 }
 
 
-// ============================================================
-// GEOGRAPHIC ANALYSIS — HISTORICAL COUNTRY COMPARISON
-// ============================================================
-
+ // GEOGRAPHIC ANALYSIS — HISTORICAL COUNTRY COMPARISON
+ 
 async function loadGeographyTrends() {
     const chartElement =
         document.getElementById("geo-trend-chart");
@@ -2041,10 +2029,8 @@ async function loadGeographyTrends() {
 }
 
 
-// ============================================================
-// GEOGRAPHIC ANALYSIS — COUNTRY SEARCH
-// ============================================================
-
+ // GEOGRAPHIC ANALYSIS — COUNTRY SEARCH
+ 
 function filterGeographyCountries() {
     const search = (
         document.getElementById("geo-country-search")?.value || ""
@@ -2089,10 +2075,8 @@ function filterGeographyCountries() {
 }
 
 
-// ============================================================
-// GEOGRAPHIC ANALYSIS — EVENT LISTENERS
-// ============================================================
-
+ // GEOGRAPHIC ANALYSIS — EVENT LISTENERS
+ 
 function initialiseGeographyControls() {
     const measure =
         document.getElementById("geo-measure");
@@ -2136,10 +2120,8 @@ function initialiseGeographyControls() {
 }
 
 
-// ============================================================
-// GEOGRAPHIC ANALYSIS — INITIALISATION
-// ============================================================
-
+ // GEOGRAPHIC ANALYSIS — INITIALISATION
+ 
 async function initialiseGeography() {
     if (!document.getElementById("geo-ranking-chart")) {
         console.info(
@@ -2148,6 +2130,8 @@ async function initialiseGeography() {
 
         return;
     }
+
+    initialisePracticeMap();
 
     try {
         await initialiseGeographyCountries();
@@ -2182,10 +2166,284 @@ async function initialiseGeography() {
 }
 
 
-// ============================================================
-// MORTALITY & IMPACT
-// ============================================================
+ // NHS GP PRACTICE MAP
+ 
+let practiceMap = null;
+let practiceMapAreas = [];
+const practiceAreaLayers = new Map();
 
+function escapeMapHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function mapNumber(value, decimals = 0) {
+    if (value === null || value === undefined || value === "") return "Not available";
+    const number = Number(value);
+    return Number.isFinite(number)
+        ? number.toLocaleString("en-GB", { maximumFractionDigits: decimals })
+        : "Not available";
+}
+
+function mapRateColor(rate, thresholds) {
+    if (rate === null || rate === undefined || rate === "") return "#87939e";
+    if (!Number.isFinite(Number(rate))) return "#87939e";
+    if (Number(rate) <= thresholds.low) return "#2b9b70";
+    if (Number(rate) <= thresholds.high) return "#d4a72c";
+    return "#d6534f";
+}
+
+function practiceMapTooltip(area) {
+    const rows = [
+        ["Area type", area.level === "GOR" ? "NHS region" : area.level === "UTLA" ? "Upper-tier authority" : "Local authority"],
+        ["GP practices represented", mapNumber(area.practice_count)],
+        ["Patients on GP dementia registers · all ages", mapNumber(area.registered_total_practices)],
+        ["Recorded aged 65+ · GP practice totals", mapNumber(area.registered_65_plus_practices)],
+        ["Recorded before age 65 · GP practice totals", mapNumber(area.young_onset_practices)],
+        ["Registered patient list · aged 65+", mapNumber(area.patients_65_plus)],
+        ["Registered patient list · under 65", mapNumber(area.patients_under_65)],
+        ["Register share of total practice list", area.practice_register_rate == null ? "Not available" : `${mapNumber(area.practice_register_rate, 2)}%`],
+        ["Care plans received · reporting year", mapNumber(area.care_plans_received)],
+        ["Care plans declined · reporting year", mapNumber(area.care_plans_declined)],
+        ["Medication reviews · reporting year", mapNumber(area.medication_reviews)],
+        ["NHS estimated diagnosis rate · age 65+", area.diagnosis_rate_65_plus == null ? "Not available" : `${mapNumber(area.diagnosis_rate_65_plus, 1)}%`],
+        ["NHS registered patients · age 65+", mapNumber(area.registered_65_plus_source)],
+        ["NHS estimate of dementia · age 65+", mapNumber(area.estimated_65_plus)],
+        ["NHS 65+ rate interval", area.rate_lower == null || area.rate_upper == null ? "Not available" : `${mapNumber(area.rate_lower, 1)}%–${mapNumber(area.rate_upper, 1)}%`]
+    ];
+    return `<strong class="practice-tooltip-title">${escapeMapHtml(area.name)}</strong>${rows.map(([label, value]) => `<span class="practice-tooltip-row"><span>${escapeMapHtml(label)}</span><b>${escapeMapHtml(value)}</b></span>`).join("")}`;
+}
+
+function renderPracticeMapLegend(thresholds, maxCount) {
+    const legend = document.getElementById("practice-map-legend");
+    if (!legend) return;
+    legend.innerHTML = `
+        <span class="practice-map-legend-item"><i class="practice-map-swatch" style="background:#2b9b70"></i>Lower rate ≤ ${mapNumber(thresholds.low, 1)}%</span>
+        <span class="practice-map-legend-item"><i class="practice-map-swatch" style="background:#d4a72c"></i>Middle rate ${mapNumber(thresholds.low, 1)}–${mapNumber(thresholds.high, 1)}%</span>
+        <span class="practice-map-legend-item"><i class="practice-map-swatch" style="background:#d6534f"></i>Higher rate &gt; ${mapNumber(thresholds.high, 1)}%</span>
+        <span class="practice-map-legend-item">Colour bands show relative thirds of mapped rates, not clinical thresholds.</span>
+        <span class="practice-map-legend-item"><span class="practice-map-size-key"><span style="width:10px;height:10px"></span><span style="width:18px;height:18px"></span><span style="width:26px;height:26px"></span></span>Circle size = dementia register count (largest area: ${mapNumber(maxCount)})</span>`;
+}
+
+function setPracticeMapAreaOptions(searchText = "") {
+    const select = document.getElementById("practice-map-area");
+    if (!select) return;
+    const previous = select.value;
+    const query = searchText.trim().toLocaleLowerCase("en-GB");
+    const areas = practiceMapAreas.filter(area => !query || area.name.toLocaleLowerCase("en-GB").includes(query));
+    select.replaceChildren(new Option("All mapped areas", ""));
+    areas.forEach(area => select.add(new Option(`${area.name} · ${area.level === "GOR" ? "region" : area.level === "UTLA" ? "upper tier" : "local authority"}`, area.map_key)));
+    if (areas.some(area => area.map_key === previous)) select.value = previous;
+}
+
+function focusPracticeMapArea(mapKey) {
+    if (!practiceMap || !mapKey) return;
+    practiceAreaLayers.forEach(marker => marker.setStyle({
+        color: "#f7fafc",
+        weight: 1.5,
+        fillOpacity: 0.82
+    }));
+    const area = practiceMapAreas.find(item => item.map_key === mapKey);
+    const marker = practiceAreaLayers.get(mapKey);
+    if (!area || !marker) return;
+    marker.setStyle({ color: "#111827", weight: 4, fillOpacity: 0.96 });
+    marker.bringToFront();
+    practiceMap.setView([area.latitude, area.longitude], Math.max(practiceMap.getZoom(), 9));
+    marker.openTooltip();
+    const select = document.getElementById("practice-map-area");
+    if (select) select.value = mapKey;
+}
+
+function initialisePracticeTrendSelector() {
+    const select = document.getElementById("practice-trend-areas");
+    if (!select) return;
+    select.replaceChildren();
+    const defaults = ["London", "Leeds", "Kingston upon Hull, City of"];
+    practiceMapAreas.forEach(area => {
+        const option = new Option(`${area.name} · ${area.level === "GOR" ? "region" : area.level === "UTLA" ? "upper tier" : "local authority"}`, area.map_key);
+        option.selected = defaults.includes(area.name);
+        select.add(option);
+    });
+    if (!select.selectedOptions.length) {
+        [...select.options].slice(0, 3).forEach(option => { option.selected = true; });
+    }
+    if (!select.dataset.bound) {
+        select.addEventListener("change", loadPracticeAreaTrends);
+        select.dataset.bound = "true";
+    }
+    loadPracticeAreaTrends();
+}
+
+async function loadPracticeAreaTrends() {
+    const select = document.getElementById("practice-trend-areas");
+    const status = document.getElementById("practice-local-trend-status");
+    const chart = document.getElementById("practice-local-trend-chart");
+    if (!select || !chart) return;
+    const areaKeys = [...select.selectedOptions].map(option => option.value);
+    if (!areaKeys.length) {
+        if (status) status.textContent = "Select one or more mapped areas to display their historical trend.";
+        return;
+    }
+    if (areaKeys.length > 6) {
+        if (status) status.textContent = "Select up to six areas to compare.";
+        return;
+    }
+    if (status) status.textContent = "Loading the selected Fingertips local-area trends…";
+    try {
+        const params = new URLSearchParams();
+        areaKeys.forEach(key => params.append("area_keys", key));
+        const response = await fetchJSON(`/api/data/nhs/local-area-trends?${params.toString()}`);
+        const groups = new Map();
+        (response.rows || []).forEach(row => {
+            if (!groups.has(row.area_key)) groups.set(row.area_key, []);
+            groups.get(row.area_key).push(row);
+        });
+        const traces = [...groups.entries()].map(([key, rows]) => {
+            rows.sort((a, b) => a.time_period_sort - b.time_period_sort);
+            return {
+                type: "scatter",
+                mode: "lines+markers",
+                name: response.areas[key] || key,
+                x: rows.map(row => row.time_period),
+                y: rows.map(row => Number(row.value)),
+                customdata: rows.map(row => [row.count, row.denominator, row.subareas_included]),
+                line: { width: 2.5 },
+                marker: { size: 6 },
+                hovertemplate: "<b>%{fullData.name}</b><br>%{x}<br>Recorded prevalence: %{y:.2f}%<br>Registered cases: %{customdata[0]:,.0f}<br>Registered population: %{customdata[1]:,.0f}<br>Areas combined: %{customdata[2]}<extra></extra>"
+            };
+        });
+        await Plotly.react(
+            chart,
+            traces,
+            {
+                ...getPlotlyLayout("Recorded dementia prevalence by local area", "Recorded prevalence (%)"),
+                hovermode: "closest",
+                legend: { orientation: "h", y: -0.24 }
+            },
+            getPlotlyConfig()
+        );
+        const periodLabels = new Map();
+        (response.rows || []).forEach(row => periodLabels.set(row.time_period_sort, row.time_period));
+        const periods = [...periodLabels.entries()].sort((a, b) => a[0] - b[0]);
+        const years = periods.length
+            ? `${periods[0][1]}–${periods[periods.length - 1][1]}`
+            : "no matching years";
+        if (status) status.textContent = `${response.indicator}: ${traces.length} selected area series, ${years}. Hover a point to see the recorded count and registered-population denominator.`;
+    } catch (error) {
+        console.error("Local Fingertips trend could not be loaded:", error);
+        if (status) status.textContent = `Local trend data could not be loaded: ${error.message}`;
+    }
+}
+
+async function initialisePracticeMap() {
+    const mapElement = document.getElementById("nhs-practice-map");
+    if (!mapElement) return;
+    const status = document.getElementById("practice-map-status");
+    if (typeof L === "undefined") {
+        if (status) status.textContent = "The map library could not load. Check your internet connection and refresh the page.";
+        return;
+    }
+
+    if (!practiceMap) {
+        practiceMap = L.map(mapElement, { scrollWheelZoom: false }).setView([53.8, -2.7], 6);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 18,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'
+        }).addTo(practiceMap);
+    }
+
+    if (status) status.textContent = "Locating GP practice postcodes and preparing area summaries. The first map load may take a little longer.";
+    try {
+        const response = await fetchJSON("/api/data/nhs/practice-map");
+        practiceMapAreas = response.areas || [];
+        practiceAreaLayers.clear();
+        practiceMap.eachLayer(layer => {
+            if (layer instanceof L.CircleMarker) practiceMap.removeLayer(layer);
+        });
+
+        const rates = practiceMapAreas
+            .filter(area => area.diagnosis_rate_65_plus !== null)
+            .map(area => Number(area.diagnosis_rate_65_plus))
+            .filter(Number.isFinite)
+            .sort((a, b) => a - b);
+        const quantile = fraction => rates.length
+            ? rates[Math.min(rates.length - 1, Math.floor((rates.length - 1) * fraction))]
+            : 0;
+        const thresholds = { low: quantile(1 / 3), high: quantile(2 / 3) };
+        const maxCount = Math.max(1, ...practiceMapAreas.map(area => Number(area.registered_total_practices) || 0));
+        renderPracticeMapLegend(thresholds, maxCount);
+
+        practiceMapAreas.forEach(area => {
+            const count = Number(area.registered_total_practices) || 0;
+            const radius = 6 + 23 * Math.sqrt(count / maxCount);
+            const marker = L.circleMarker([area.latitude, area.longitude], {
+                radius,
+                color: "#f7fafc",
+                weight: 1.5,
+                opacity: 0.95,
+                fillColor: mapRateColor(area.diagnosis_rate_65_plus, thresholds),
+                fillOpacity: 0.82
+            }).addTo(practiceMap);
+            marker.bindTooltip(practiceMapTooltip(area), {
+                direction: "top",
+                sticky: true,
+                opacity: 0.98,
+                className: "practice-map-tooltip"
+            });
+            marker.bindPopup(practiceMapTooltip(area), { maxWidth: 420 });
+            marker.on("click", () => focusPracticeMapArea(area.map_key));
+            practiceAreaLayers.set(area.map_key, marker);
+        });
+
+        setPracticeMapAreaOptions();
+        initialisePracticeTrendSelector();
+        const search = document.getElementById("practice-map-search");
+        const select = document.getElementById("practice-map-area");
+        search?.addEventListener("input", () => {
+            const query = search.value.trim().toLocaleLowerCase("en-GB");
+            setPracticeMapAreaOptions(search.value);
+            if (query.length < 2) return;
+            const matches = practiceMapAreas.filter(area => area.name.toLocaleLowerCase("en-GB").includes(query));
+            const exact = matches.find(area => area.name.toLocaleLowerCase("en-GB") === query);
+            const match = exact || (matches.length === 1 ? matches[0] : null);
+            if (match) focusPracticeMapArea(match.map_key);
+        });
+        if (search?.value.trim()) {
+            const query = search.value.trim().toLocaleLowerCase("en-GB");
+            setPracticeMapAreaOptions(search.value);
+            const matches = practiceMapAreas.filter(area => area.name.toLocaleLowerCase("en-GB").includes(query));
+            const exact = matches.find(area => area.name.toLocaleLowerCase("en-GB") === query);
+            const match = exact || (matches.length === 1 ? matches[0] : null);
+            if (match) focusPracticeMapArea(match.map_key);
+        }
+        select?.addEventListener("change", () => {
+            if (!select.value) {
+                practiceAreaLayers.forEach(marker => marker.setStyle({ color: "#f7fafc", weight: 1.5, fillOpacity: 0.82 }));
+                practiceMap.fitBounds(practiceMapAreas.map(area => [area.latitude, area.longitude]), { padding: [25, 25] });
+                return;
+            }
+            focusPracticeMapArea(select.value);
+        });
+
+        if (practiceMapAreas.length) {
+            practiceMap.fitBounds(practiceMapAreas.map(area => [area.latitude, area.longitude]), { padding: [25, 25] });
+        }
+        window.setTimeout(() => practiceMap?.invalidateSize(), 250);
+        if (status) status.textContent = `Mapped ${mapNumber(response.geocoded_practices)} GP practices across ${mapNumber(response.area_count)} areas. Practice measures: ${response.date || "date unavailable"}; diagnosis-rate estimates: ${response.rate_date || "date unavailable"}. Hover or select a circle for details.`;
+    } catch (error) {
+        console.error("NHS GP practice map could not be loaded:", error);
+        if (status) status.textContent = `The GP practice map could not be loaded: ${error.message}`;
+    }
+}
+
+
+ // MORTALITY & IMPACT
+ 
 function mortalityMeasureLabel() {
     return document.getElementById("mortality-measure")?.value || "Deaths";
 }
@@ -2314,10 +2572,8 @@ async function initialiseMortalityImpact() {
 }
 
 
-// ============================================================
-// FUTURE PREVALENCE TREND PROJECTION
-// ============================================================
-
+ // FUTURE PREVALENCE TREND PROJECTION
+ 
 function fitLinearProjection(rows) {
     const meanYear = rows.reduce((sum, row) => sum + Number(row.year), 0) / rows.length;
     const meanValue = rows.reduce((sum, row) => sum + Number(row.value), 0) / rows.length;
@@ -2472,10 +2728,8 @@ async function initialisePrevalenceProjection() {
 }
 
 
-// ============================================================
-// DATA EXPLORER
-// ============================================================
-
+ // DATA EXPLORER
+ 
 const dataExplorerState = {
     dataset: "",
     page: 1,
@@ -2755,10 +3009,8 @@ async function initialiseDataExplorer() {
 }
 
 
-// ============================================================
-// RESEARCH ASSISTANT PREVIEW
-// ============================================================
-
+ // RESEARCH ASSISTANT PREVIEW
+ 
 let assistantConversation = [];
 
 function setAssistantResponse(answer, source = "", citations = [], dataSources = []) {
@@ -3153,10 +3405,8 @@ function initialiseResearchAssistant() {
 }
 
 
-// ============================================================
-// DASHBOARD INITIALISATION
-// ============================================================
-
+ // DASHBOARD INITIALISATION
+ 
 function getIndexedSeries(rows, baselineYear) {
     const ordered = [...(rows || [])]
         .filter(row => Number.isFinite(Number(row.year)) && Number.isFinite(Number(row.value)))
@@ -3394,10 +3644,8 @@ async function initialiseDashboard() {
 }
 
 
-// ============================================================
-// START APPLICATION
-// ============================================================
-
+ // START APPLICATION
+ 
 document.addEventListener(
     "DOMContentLoaded",
     () => {
